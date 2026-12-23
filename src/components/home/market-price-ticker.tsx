@@ -33,7 +33,10 @@ export function MarketPriceTicker() {
 
   if (items.length === 0) {
     return (
-      <div className="w-full h-10 bg-[#0A0C10] border-b border-white/[0.06]" aria-hidden="true" />
+      <div
+        className="fixed top-[68px] inset-x-0 z-40 w-full h-7 bg-[#080A0E]/95 backdrop-blur-xl border-y border-white/[0.06]"
+        aria-hidden="true"
+      />
     );
   }
 
@@ -41,12 +44,12 @@ export function MarketPriceTicker() {
     <div
       role="region"
       aria-label="Live international agricultural market prices"
-      className="marquee-track relative z-30 w-full h-10 overflow-hidden bg-[#0A0C10] border-b border-white/[0.08] flex items-center"
+      className="marquee-track fixed top-[68px] inset-x-0 z-40 w-full h-7 overflow-hidden bg-[#080A0E]/95 backdrop-blur-xl border-y border-white/[0.07] flex items-center font-ticker"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0A0C10] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0A0C10] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#080A0E] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#080A0E] to-transparent" />
 
-      <div className="flex w-max items-center gap-8 animate-marquee-left hover:[animation-play-state:paused]">
+      <div className="flex w-max items-center gap-6 animate-marquee-left hover:[animation-play-state:paused]">
         {[...items, ...items].map((item, idx) => {
           const isUp = item.direction === "up";
           const isDown = item.direction === "down";
@@ -54,21 +57,21 @@ export function MarketPriceTicker() {
             <Link
               key={`${item.id}-${idx}`}
               href={item.href}
-              className="inline-flex items-center gap-2.5 text-xs whitespace-nowrap text-neutral-300 hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-[11px] tracking-[-0.01em] whitespace-nowrap text-neutral-300 hover:text-white transition-colors"
             >
               <span className="font-semibold text-white">{item.name}</span>
-              <span className="text-neutral-500">{item.symbol}</span>
+              <span className="text-[10px] text-neutral-500 uppercase">{item.symbol}</span>
               <span className="font-semibold text-white">
                 {item.priceDisplay}
                 {item.unit && <span className="text-neutral-400 font-normal">{item.unit}</span>}
               </span>
-              {item.direction !== "flat" && (
+              {item.direction !== "flat" ? (
                 <span
-                  className={`inline-flex items-center gap-1 font-semibold ${
+                  className={`inline-flex items-center gap-0.5 font-semibold ${
                     isUp ? "text-[#22C55E]" : "text-[#EF4444]"
                   }`}
                 >
-                  <span aria-hidden="true" className="text-[9px] leading-none">
+                  <span aria-hidden="true" className="text-[8px] leading-none">
                     {isUp ? "▲" : "▼"}
                   </span>
                   <span>
@@ -76,11 +79,10 @@ export function MarketPriceTicker() {
                     {item.changePct.toFixed(2)}%
                   </span>
                 </span>
+              ) : (
+                !isDown && <span className="text-neutral-500">0.00%</span>
               )}
-              {isDown === false && isUp === false && (
-                <span className="text-neutral-500">0.00%</span>
-              )}
-              <span className="ml-2 h-3 w-px bg-white/15" aria-hidden="true" />
+              <span className="ml-1.5 h-2.5 w-px bg-white/15" aria-hidden="true" />
             </Link>
           );
         })}

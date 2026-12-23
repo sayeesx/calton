@@ -37,15 +37,15 @@ export function EnquiryTrigger({
   if (!isAuthenticated) {
     return (
       <div className="space-y-2">
-        <Button asChild className="w-full">
+        <Button asChild variant="outline" className="w-full rounded-full h-11 font-semibold">
           <Link href="/register?role=buyer">
             <MessageSquare className="h-4 w-4" />
-            Register as Buyer to Enquire
+            Chat / Send Enquiry
           </Link>
         </Button>
-        <p className="text-xs text-navy-500 text-center">
+        <p className="text-[11px] text-neutral-500 text-center">
           Already registered?{" "}
-          <Link href="/login" className="text-forest-700 font-medium hover:underline">
+          <Link href="/login" className="text-[#0D99FF] font-semibold hover:underline">
             Sign in
           </Link>
         </p>
@@ -55,7 +55,7 @@ export function EnquiryTrigger({
 
   if (userRole === "supplier") {
     return (
-      <p className="text-xs text-navy-500 rounded-md border border-slate-200 bg-surface-subtle p-3">
+      <p className="text-xs text-neutral-600 rounded-xl border border-slate-200 bg-[#F7F8FA] p-3">
         Signed in as a Supplier. Switch to a Buyer account to send purchase enquiries or RFQs.
       </p>
     );
@@ -109,7 +109,11 @@ export function EnquiryTrigger({
 
   if (!open) {
     return (
-      <Button onClick={() => setOpen(true)} className="w-full">
+      <Button
+        onClick={() => setOpen(true)}
+        variant="outline"
+        className="w-full rounded-full h-11 font-semibold"
+      >
         <Send className="h-4 w-4" />
         Send Direct Enquiry
       </Button>

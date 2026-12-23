@@ -99,21 +99,6 @@ function latLonToVector3(lat: number, lon: number, radius = GLOBE_RADIUS): THREE
   );
 }
 
-/**
- * Computes real-time astronomical subsolar unit vector in Earth-local space from UTC time.
- * Produces authentic live day/night hemispheres matching where the Sun is right now.
- */
-function getRealTimeSunLocalDir(date: Date): THREE.Vector3 {
-  const startOfYear = new Date(Date.UTC(date.getUTCFullYear(), 0, 0));
-  const dayOfYear = (date.getTime() - startOfYear.getTime()) / 86400000;
-  // Approximate solar declination in degrees (-23.44 to +23.44)
-  const declinationDeg = -23.44 * Math.cos(((2 * Math.PI) / 365) * (dayOfYear + 10));
-  const utcHours = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
-  // Subsolar longitude: 0° at 12:00 UTC, moves west at 15°/hour
-  const subsolarLonDeg = (12 - utcHours) * 15;
-  return latLonToVector3(declinationDeg, subsolarLonDeg, 1).normalize();
-}
-
 function createSoftGlowSpriteTexture(): THREE.CanvasTexture {
   const size = 64;
   const canvas = document.createElement("canvas");
@@ -130,6 +115,10 @@ function createSoftGlowSpriteTexture(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(canvas);
 }
 
+/**
+ * Builds crisp 4096x2048 Earth landmass mask and clean white / light-grey pinpoint city lights
+ * (zero orange/fire bloom, evenly readable across the entire globe).
+ */
 function buildEarthTextures(): {
   landTex: THREE.CanvasTexture;
   lightsTex: THREE.CanvasTexture;
@@ -186,27 +175,24 @@ function buildEarthTextures(): {
     const cy = ((90 - hub.lat) / 180) * H;
     const wt = hub.weight ?? 1.0;
 
-    const grad = cctx.createRadialGradient(cx, cy, 0, cx, cy, 30 * wt);
-    grad.addColorStop(0, "rgba(255, 246, 210, 1)");
-    grad.addColorStop(0.22, "rgba(255, 206, 114, 0.78)");
-    grad.addColorStop(0.55, "rgba(235, 148, 48, 0.22)");
-    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-    cctx.fillStyle = grad;
+    // Crisp central white hub dot (no orange/fire bloom)
+    cctx.fillStyle = "rgba(255, 255, 255, 0.96)";
     cctx.beginPath();
-    cctx.arc(cx, cy, 30 * wt, 0, Math.PI * 2);
+    cctx.arc(cx, cy, 2.2 * Math.min(1.4, wt), 0, Math.PI * 2);
     cctx.fill();
 
-    const count = Math.round(40 * wt);
+    // Clean surrounding white and light-grey city dots
+    const count = Math.round(34 * wt);
     for (let i = 0; i < count; i++) {
       const ang = rand() * Math.PI * 2;
-      const dist = Math.pow(rand(), 1.65) * 62 * wt;
+      const dist = Math.pow(rand(), 1.55) * 56 * wt;
       const px = cx + Math.cos(ang) * dist;
       const py = cy + Math.sin(ang) * dist * 0.72;
-      const size = 1.2 + rand() * 2.6;
+      const size = 1.0 + rand() * 1.9;
       cctx.fillStyle =
-        rand() > 0.35
-          ? `rgba(255, 236, 178, ${(0.55 + rand() * 0.45).toFixed(2)})`
-          : `rgba(255, 190, 95, ${(0.45 + rand() * 0.4).toFixed(2)})`;
+        rand() > 0.42
+          ? `rgba(255, 255, 255, ${(0.65 + rand() * 0.35).toFixed(2)})`
+          : `rgba(216, 224, 234, ${(0.5 + rand() * 0.35).toFixed(2)})`;
       cctx.beginPath();
       cctx.arc(px, py, size, 0, Math.PI * 2);
       cctx.fill();
@@ -230,13 +216,11 @@ function buildEarthTextures(): {
 
 const EARTH_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
-  varying vec3 vNormalLocal;
   varying vec3 vNormalWorld;
   varying vec3 vViewDir;
 
   void main() {
     vUv = uv;
-    vNormalLocal = normalize(normal);
     vec4 worldPos = modelMatrix * vec4(position, 1.0);
     vNormalWorld = normalize(mat3(modelMatrix) * normal);
     vViewDir = normalize(cameraPosition - worldPos.xyz);
@@ -244,14 +228,12 @@ const EARTH_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-// Real-time astronomical Day/Night shader in Figma Blue + Golden City Lights + Reduced Ozone Rim
+// Evenly lit Figma Blue Earth — no dark night hemisphere, crisp white/light-grey city dots, subtle rim
 const EARTH_FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uLandTex;
   uniform sampler2D uLightsTex;
-  uniform vec3 uSunLocalDir;
 
   varying vec2 vUv;
-  varying vec3 vNormalLocal;
   varying vec3 vNormalWorld;
   varying vec3 vViewDir;
 
@@ -262,48 +244,32 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
   }
 
   void main() {
-    vec3 Nlocal = normalize(vNormalLocal);
-    vec3 Nworld = normalize(vNormalWorld);
+    vec3 N = normalize(vNormalWorld);
     vec3 V = normalize(vViewDir);
-    vec3 Llocal = normalize(uSunLocalDir);
 
     float landMask = texture2D(uLandTex, vUv).r;
-    vec3 cityLights = texture2D(uLightsTex, vUv).rgb;
+    vec3 cityDots = texture2D(uLightsTex, vUv).rgb;
 
-    // True astronomical day/night factor in Earth-fixed coordinates
-    float ndotl = dot(Nlocal, Llocal);
-    float dayFactor = smoothstep(-0.14, 0.28, ndotl);
-    float nightFactor = 1.0 - smoothstep(-0.18, 0.16, ndotl);
-    // Subtle natural twilight terminator glow
-    float twilight = exp(-pow(ndotl * 6.5, 2.0));
+    // Soft uniform spherical shading — zero dark night side
+    vec3 keyDir = normalize(vec3(-0.35, 0.45, 0.82));
+    float softLight = 0.62 + 0.38 * max(dot(N, keyDir), 0.0);
 
     float grainA = hash12(floor(vUv * vec2(2400.0, 1200.0)));
     float grainB = hash12(floor(vUv * vec2(1200.0, 600.0)));
-    float stipple = mix(0.86, 1.14, grainA * 0.65 + grainB * 0.35);
+    float stipple = mix(0.88, 1.12, grainA * 0.65 + grainB * 0.35);
 
-    // Day side: crisp Figma Blue continents + deep realistic cobalt ocean
-    vec3 oceanDay = mix(vec3(0.015, 0.08, 0.19), vec3(0.04, 0.30, 0.62), pow(max(ndotl, 0.0), 0.72));
-    vec3 landDay = mix(vec3(0.03, 0.32, 0.62), vec3(0.051, 0.60, 1.0), pow(max(ndotl, 0.0), 0.5));
-    landDay *= stipple;
+    // Rich uniformly illuminated ocean + Figma Blue continents
+    vec3 ocean = vec3(0.022, 0.115, 0.255) * softLight;
+    vec3 land = vec3(0.046, 0.48, 0.88) * softLight * stipple;
 
-    // Night side: deep realistic night ocean + subtly visible dark landmass
-    vec3 oceanNight = vec3(0.004, 0.008, 0.016);
-    vec3 landNight = vec3(0.018, 0.038, 0.068) * stipple;
+    vec3 surface = mix(ocean, land, landMask);
 
-    vec3 dayColor = mix(oceanDay, landDay, landMask);
-    vec3 nightColor = mix(oceanNight, landNight, landMask);
-    vec3 surface = mix(nightColor, dayColor, dayFactor);
+    // Crisp white / light-grey city light dots across the landmass (zero fire/amber glow)
+    surface = mix(surface, vec3(0.95, 0.97, 1.0), clamp(cityDots.r * 0.95, 0.0, 0.95));
 
-    // Subtle twilight band along the live day/night terminator
-    surface += vec3(0.06, 0.18, 0.36) * twilight * 0.32;
-
-    // Warm golden city lights strictly illuminating the night & twilight hemisphere
-    surface += cityLights * mix(0.08, 2.15, nightFactor);
-
-    // Reduced, natural whisper-thin atmospheric edge (no heavy ozone ring)
-    float fresnel = pow(1.0 - max(dot(Nworld, V), 0.0), 4.6);
-    float rimLit = mix(0.05, 0.55, dayFactor);
-    surface += vec3(0.051, 0.60, 1.0) * fresnel * rimLit * 0.26;
+    // Whisper-thin subtle horizon rim (minimal ozone)
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.8);
+    surface += vec3(0.051, 0.60, 1.0) * fresnel * 0.20;
 
     gl_FragColor = vec4(surface, 1.0);
   }
@@ -357,14 +323,11 @@ export function ThreeGlobeCanvas() {
     const { landTex, lightsTex } = buildEarthTextures();
     const glowSpriteTex = createSoftGlowSpriteTexture();
 
-    const sunUniform = { value: getRealTimeSunLocalDir(new Date()) };
-
     const earthGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 112, 112);
     const earthMat = new THREE.ShaderMaterial({
       uniforms: {
         uLandTex: { value: landTex },
         uLightsTex: { value: lightsTex },
-        uSunLocalDir: sunUniform,
       },
       vertexShader: EARTH_VERTEX_SHADER,
       fragmentShader: EARTH_FRAGMENT_SHADER,
@@ -488,9 +451,6 @@ export function ThreeGlobeCanvas() {
     }
     syncLiveRoutes();
     const routeTimer = setInterval(syncLiveRoutes, 30_000);
-    const sunTimer = setInterval(() => {
-      sunUniform.value.copy(getRealTimeSunLocalDir(new Date()));
-    }, 30_000);
 
     // Subtle deep-space starfield
     const STAR_COUNT = 180;
@@ -618,7 +578,6 @@ export function ThreeGlobeCanvas() {
     return () => {
       disposed = true;
       clearInterval(routeTimer);
-      clearInterval(sunTimer);
       cancelAnimationFrame(rafId);
       observer.disconnect();
       domEl.removeEventListener("pointerdown", onPointerDown);
@@ -647,7 +606,7 @@ export function ThreeGlobeCanvas() {
     <div
       ref={mountRef}
       role="img"
-      aria-label="Interactive 3D Earth globe with real-time day and night lighting and live agricultural trade routes"
+      aria-label="Interactive 3D Earth globe with white city light dots and live agricultural trade routes"
       className="h-full w-full touch-pan-y select-none"
     />
   );

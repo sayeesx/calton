@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, X, Pause, Play } from "lucide-react";
+import { Search, ArrowRight, X } from "lucide-react";
 
 const ROTATING_PHRASES = [
   "global exporter",
@@ -21,11 +21,9 @@ export function ShopifyHero({
 }) {
   const hasVideo = hasWebm || hasMp4;
   const router = useRouter();
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [index, setIndex] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [paused, setPaused] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -53,18 +51,6 @@ export function ShopifyHero({
     };
   }, []);
 
-  function togglePlayback() {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      v.play().catch(() => {});
-      setPaused(false);
-    } else {
-      v.pause();
-      setPaused(true);
-    }
-  }
-
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
     const trimmed = query.trim();
@@ -74,12 +60,11 @@ export function ShopifyHero({
   const videoBase = isMobile ? "/videos/wezten-hero-mobile" : "/videos/wezten-hero-desktop";
 
   return (
-    <section className="relative min-h-[90svh] sm:min-h-[94svh] w-full flex flex-col justify-end overflow-hidden bg-black text-white">
+    <section className="relative min-h-[calc(100svh-96px)] w-full flex flex-col justify-end overflow-hidden bg-black text-white">
       {/* Raw, unfiltered full-bleed CDN hero video — zero tinted overlay filters */}
       <div className="absolute inset-0 z-0">
         {hasVideo && !reducedMotion ? (
           <video
-            ref={videoRef}
             key={videoBase}
             autoPlay
             muted
@@ -104,7 +89,7 @@ export function ShopifyHero({
       </div>
 
       {/* Hero Foreground Content — crisp shadow on text only, zero veil on video */}
-      <div className="container-page relative z-10 pt-32 pb-20 sm:pb-24 lg:pb-28">
+      <div className="container-page relative z-10 pt-24 pb-16 sm:pb-20 lg:pb-24">
         <div className="max-w-4xl">
           <h1 className="text-[44px] leading-[1.03] sm:text-[64px] lg:text-[84px] font-normal tracking-[-0.03em] text-white [text-shadow:0_4px_24px_rgba(0,0,0,0.65)]">
             <span className="block">Be the next</span>
@@ -178,17 +163,6 @@ export function ShopifyHero({
                   <X className="h-4 w-4" />
                 </button>
               </form>
-            )}
-
-            {hasVideo && !reducedMotion && (
-              <button
-                type="button"
-                onClick={togglePlayback}
-                aria-label={paused ? "Play background video" : "Pause background video"}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-black/45 text-white backdrop-blur-md hover:bg-black/70 transition-colors shrink-0"
-              >
-                {paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-              </button>
             )}
           </div>
         </div>

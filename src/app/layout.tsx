@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/env";
 import { Navbar } from "@/components/layout/navbar";
@@ -10,6 +10,13 @@ import { JsonLd } from "@/components/seo/json-ld";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const tickerFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ticker",
   display: "swap",
 });
 
@@ -64,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${tickerFont.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface text-navy-900 font-sans antialiased">
         <JsonLd data={orgJsonLd} />
         <JsonLd data={siteJsonLd} />

@@ -14,6 +14,7 @@ test.describe("SEO, Public Pages & Access Control", () => {
     expect(videoRes.status()).toBe(200);
     expect(videoRes.headers()["cache-control"]).toContain("immutable");
     await expect(page.locator("text=Munnar Spice Estates")).toHaveCount(0);
+    await expect(page.locator('button[aria-label="Pause background video"]')).toHaveCount(0);
     await expect(
       page.locator('[aria-label="Live international agricultural market prices"]')
     ).toBeVisible();
@@ -64,9 +65,18 @@ test.describe("SEO, Public Pages & Access Control", () => {
     // Reset to desktop for remaining SEO assertions
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    // Product detail page via direct SEO URL
+    // Product detail page via direct SEO URL (Alibaba-inspired 3-col B2B layout)
     await page.goto("/products/indian-black-pepper");
     await expect(page.locator("h1")).toContainText("Indian Black Pepper");
+    await expect(page.getByRole("button", { name: "Wholesale" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Export Specifications" })).toBeVisible();
+    await expect(page.locator("text=Key attributes")).toBeVisible();
+    await expect(page.locator("text=At a glance")).toBeVisible();
+    await expect(page.locator("text=Other recommendations for your business")).toBeVisible();
+    const pdpOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(pdpOverflow).toBe(false);
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical).toContain("/products/indian-black-pepper");
 

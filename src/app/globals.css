@@ -20,6 +20,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-size-adjust: 100%;
     overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   body {
@@ -29,6 +31,8 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     font-variant-numeric: tabular-nums;
     overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   button,
@@ -40,20 +44,15 @@
     font-family: inherit;
   }
 
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
-  ::-webkit-scrollbar-track {
-    background: #000000;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #2b313a;
-    border-radius: 9999px;
-    border: 2px solid #000000;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #0d99ff;
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 }
 

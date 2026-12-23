@@ -81,11 +81,9 @@ export default async function HomePage() {
   );
 
   return (
-    <div className="bg-black text-white">
-      {/* Real-time International Commodity Price Ticker directly below fixed 68px navbar */}
-      <div className="pt-[68px]">
-        <MarketPriceTicker />
-      </div>
+    <div className="bg-black text-white pt-[96px]">
+      {/* Fixed slim real-time international commodity price ticker pinned beneath 68px navbar */}
+      <MarketPriceTicker />
 
       {/* Section 1: Raw Unfiltered Cinematic Hero Video Reel + Rotating Headline */}
       <ShopifyHero hasWebm={hasWebm} hasMp4={hasMp4} />

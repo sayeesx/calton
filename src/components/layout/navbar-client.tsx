@@ -83,7 +83,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
     <header
       ref={navRef}
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 border-0 ${
-        solidBg ? "bg-black/92 backdrop-blur-xl" : "bg-transparent"
+        solidBg ? "bg-black/95 backdrop-blur-xl" : "bg-black/90 backdrop-blur-xl"
       }`}
     >
       <div className="container-page flex h-[68px] items-center justify-between gap-4">

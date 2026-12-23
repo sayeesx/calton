@@ -44,16 +44,16 @@ export function BlueGlobeSection() {
             </p>
           </Reveal>
           <Reveal delayMs={150}>
-            <div className="pt-3 flex flex-wrap gap-3">
+            <div className="pt-3 flex flex-wrap gap-2.5">
               <Link
                 href="/suppliers"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#0D99FF] px-6 text-sm font-semibold text-white hover:bg-[#007BE5] transition-colors"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#0D99FF] px-4 text-xs sm:text-[13px] font-semibold text-white hover:bg-[#007BE5] transition-colors"
               >
-                Explore Verified Suppliers <ArrowRight strokeWidth={1.75} className="h-4 w-4" />
+                Explore Verified Suppliers <ArrowRight strokeWidth={1.75} className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/guides"
-                className="inline-flex h-11 items-center justify-center rounded-full ring-1 ring-white/20 px-6 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
+                className="inline-flex h-9 items-center justify-center rounded-full ring-1 ring-white/20 px-4 text-xs sm:text-[13px] font-semibold text-white hover:bg-white/10 transition-colors"
               >
                 Read Export Guides
               </Link>

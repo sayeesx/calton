@@ -37,9 +37,9 @@ export function EnquiryTrigger({
   if (!isAuthenticated) {
     return (
       <div className="space-y-2">
-        <Button asChild variant="outline" className="w-full rounded-full h-11 font-semibold">
+        <Button asChild variant="outline" className="w-full rounded-full h-9 text-xs font-semibold">
           <Link href="/register?role=buyer">
-            <MessageSquare className="h-4 w-4" />
+            <MessageSquare className="h-3.5 w-3.5" />
             Chat / Send Enquiry
           </Link>
         </Button>
@@ -112,9 +112,9 @@ export function EnquiryTrigger({
       <Button
         onClick={() => setOpen(true)}
         variant="outline"
-        className="w-full rounded-full h-11 font-semibold"
+        className="w-full rounded-full h-9 text-xs font-semibold"
       >
-        <Send className="h-4 w-4" />
+        <Send className="h-3.5 w-3.5" />
         Send Direct Enquiry
       </Button>
     );

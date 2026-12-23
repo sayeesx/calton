@@ -154,15 +154,15 @@ export function GrowGlobalSection() {
                       type="button"
                       aria-label={m.country}
                       onClick={() => setSelectedIdx(idx)}
-                      className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-all shrink-0 ${
+                      className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition-all shrink-0 ${
                         isActive
-                          ? "bg-white text-black shadow-lg"
+                          ? "bg-white text-black"
                           : "bg-white/[0.06] text-neutral-300 hover:bg-white/[0.12] ring-1 ring-white/[0.08]"
                       }`}
                     >
                       <Flag
                         title={m.country}
-                        className="h-5 w-7 rounded-[3px] object-cover shadow-xs shrink-0"
+                        className="h-5 w-7 rounded-[3px] object-cover shrink-0"
                       />
                       <span className="hidden lg:inline text-xs font-semibold truncate">
                         {m.country.split(" ")[0]}
@@ -175,7 +175,7 @@ export function GrowGlobalSection() {
               {/* Column 2: Floating Crisp Product Card + Real Flag Port Pill */}
               <div className="lg:col-span-5 flex justify-center">
                 <div className="relative w-full max-w-[320px]">
-                  <div className="rounded-2xl bg-white p-4 text-navy-900 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
+                  <div className="rounded-2xl bg-white p-4 text-navy-900 border border-slate-200">
                     <div className="aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -197,14 +197,14 @@ export function GrowGlobalSection() {
                     </div>
                     <Link
                       href={active.productSlug}
-                      className="mt-4 flex h-11 w-full items-center justify-center rounded-xl bg-[#0D99FF] text-sm font-semibold text-white hover:bg-[#007BE5] transition-colors"
+                      className="mt-3.5 flex h-9 w-full items-center justify-center rounded-xl bg-[#0D99FF] text-xs font-semibold text-white hover:bg-[#007BE5] transition-colors"
                     >
                       View Export Specs
                     </Link>
                   </div>
 
                   {/* Floating Port Pill with Real SVG Flag */}
-                  <div className="mt-3 sm:mt-0 sm:absolute sm:-right-12 sm:top-1/2 sm:-translate-y-1/2 inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-navy-900 shadow-2xl border border-slate-200">
+                  <div className="mt-3 sm:mt-0 sm:absolute sm:-right-12 sm:top-1/2 sm:-translate-y-1/2 inline-flex items-center gap-2.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-navy-900 border border-slate-200">
                     <ActiveFlag
                       title={active.country}
                       className="h-4 w-6 rounded-[2px] object-cover shrink-0"
@@ -216,7 +216,7 @@ export function GrowGlobalSection() {
 
               {/* Column 3: Packaging Selector & Compliance Checklist */}
               <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-row items-start sm:items-center gap-4 justify-end">
-                <div className="w-full sm:w-[270px] rounded-2xl bg-white p-3.5 text-navy-900 shadow-2xl space-y-1.5">
+                <div className="w-full sm:w-[270px] rounded-2xl bg-white p-3.5 text-navy-900 border border-slate-200 space-y-1.5">
                   {PACK_OPTIONS.map((opt) => (
                     <div
                       key={opt.name}
@@ -279,7 +279,7 @@ export function GrowGlobalSection() {
               </div>
               <Link
                 href="/trade-intelligence"
-                className="inline-flex items-center gap-2 justify-center rounded-full bg-[#0D99FF] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#007BE5] transition-colors shrink-0"
+                className="inline-flex h-9 items-center gap-1.5 justify-center rounded-full bg-[#0D99FF] px-4 text-xs font-semibold text-white hover:bg-[#007BE5] transition-colors shrink-0"
               >
                 Explore Trade Intelligence <ArrowRight strokeWidth={1.75} className="h-3.5 w-3.5" />
               </Link>

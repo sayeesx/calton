@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { eq, and, ilike, or, desc, sql } from "drizzle-orm";
-import { Clock, Plus, Search } from "lucide-react";
+import { Clock, ArrowRight, Search } from "lucide-react";
 import { withRlsContext } from "@/db";
 import { products, productCategories, companies, productAvailability } from "@/db/schema";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
@@ -165,11 +165,11 @@ export default async function ProductsPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* Clean Minimal Search Bar */}
+        {/* Clean Minimal Search Bar — zero shadows */}
         <form
           method="GET"
           action="/products"
-          className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-2xl bg-white p-3 shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-slate-100"
+          className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-2xl bg-white p-3 border border-slate-200"
         >
           <div className="lg:col-span-2 relative">
             <Search
@@ -181,13 +181,13 @@ export default async function ProductsPage({ searchParams }: Props) {
               name="q"
               defaultValue={q}
               placeholder="Search black pepper, cardamom, W320, HS code..."
-              className="h-10 w-full rounded-xl border border-slate-200 bg-[#F7F8FA] pl-10 pr-3 text-sm text-[#111318] placeholder:text-neutral-400 focus:bg-white focus:border-[#0D99FF] focus:outline-none"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-[#F7F8FA] pl-10 pr-3 text-sm text-[#111318] placeholder:text-neutral-400 focus:bg-white focus:border-[#0D99FF] focus:outline-none"
             />
           </div>
           <select
             name="category"
             defaultValue={category}
-            className="h-10 rounded-xl border border-slate-200 bg-[#F7F8FA] px-3 text-sm text-[#111318] focus:bg-white focus:border-[#0D99FF] focus:outline-none"
+            className="h-9 rounded-xl border border-slate-200 bg-[#F7F8FA] px-3 text-sm text-[#111318] focus:bg-white focus:border-[#0D99FF] focus:outline-none"
           >
             <option value="">All Categories</option>
             {categories.map((c) => (
@@ -201,7 +201,7 @@ export default async function ProductsPage({ searchParams }: Props) {
             name="hs"
             defaultValue={hs}
             placeholder="HS Code (e.g. 090411)"
-            className="h-10 rounded-xl border border-slate-200 bg-[#F7F8FA] px-3 text-sm text-[#111318] focus:bg-white focus:border-[#0D99FF] focus:outline-none"
+            className="h-9 rounded-xl border border-slate-200 bg-[#F7F8FA] px-3 text-sm text-[#111318] focus:bg-white focus:border-[#0D99FF] focus:outline-none"
           />
           <div className="flex gap-2">
             <Button type="submit" className="flex-1 rounded-xl">
@@ -215,9 +215,9 @@ export default async function ProductsPage({ searchParams }: Props) {
           </div>
         </form>
 
-        {/* Clean Minimal Card Grid matching reference: 2-col mobile, 3-col tablet, 4-col desktop */}
+        {/* Clean Minimal Card Grid: zero inner padding around image, arrow action button, zero shadows */}
         {items.length === 0 ? (
-          <div className="mt-10 rounded-2xl bg-white p-10 text-center shadow-[0_2px_10px_rgba(15,23,42,0.04)] border border-slate-100">
+          <div className="mt-10 rounded-2xl bg-white p-10 text-center border border-slate-200">
             <p className="text-base font-semibold text-[#111318]">No matching products found</p>
             <p className="mt-1 text-sm text-neutral-500">
               Adjust your search filters or publish a Buyer RFQ to invite quotations directly.
@@ -243,65 +243,73 @@ export default async function ProductsPage({ searchParams }: Props) {
               return (
                 <div
                   key={p.id}
-                  className="group flex flex-col justify-between rounded-2xl bg-white p-3.5 sm:p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-slate-100 hover:shadow-[0_10px_28px_rgba(15,23,42,0.09)] transition-all duration-200"
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white border border-slate-200/90 hover:border-[#0D99FF] transition-colors duration-200"
                 >
-                  <div>
-                    {/* Clean Studio Product Image */}
-                    <Link
-                      href={`/products/${p.slug}`}
-                      className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F7F8FA]"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={imgSrc}
-                        alt={p.name}
-                        width={480}
-                        height={360}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                      {p.isSample && (
-                        <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-neutral-700 shadow-xs">
-                          Sample
-                        </span>
-                      )}
-                    </Link>
-
-                    {/* Title & Compact Lead-Time + MOQ Metadata Row */}
-                    <h2 className="mt-3 text-sm sm:text-[16px] font-semibold leading-snug text-[#111318] line-clamp-2">
-                      <Link href={`/products/${p.slug}`} className="hover:text-[#0D99FF] transition-colors">
-                        {p.name}
-                      </Link>
-                    </h2>
-
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
-                      <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                      <span className="truncate">
-                        {dispatchLabel} · MOQ {p.moq} {p.unit}
+                  {/* Full-bleed Studio Product Image — zero inner card padding */}
+                  <Link
+                    href={`/products/${p.slug}`}
+                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F7F8FA]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={imgSrc}
+                      alt={p.name}
+                      width={480}
+                      height={360}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    {p.isSample && (
+                      <span className="absolute top-2.5 left-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-slate-200">
+                        Sample
                       </span>
-                    </p>
-                  </div>
+                    )}
+                  </Link>
 
-                  {/* Bottom Price + Circular Figma Blue "+" Action Button */}
-                  <div className="mt-4 flex items-center justify-between gap-2 pt-1">
-                    <div className="min-w-0">
-                      <p className="text-sm sm:text-[17px] font-bold tracking-tight text-[#111318] truncate">
-                        {p.indicativePrice
-                          ? `${formatCurrency(p.indicativePrice, p.currency)}`
-                          : "On RFQ"}
-                      </p>
-                      <p className="text-[11px] text-neutral-400 truncate">
-                        {p.indicativePrice ? `per ${p.unit}` : p.hsCode ? `HS ${p.hsCode}` : p.originCountryCode}
+                  <div className="flex flex-1 flex-col justify-between p-3.5">
+                    <div>
+                      <h2 className="text-sm sm:text-[15px] font-semibold leading-snug text-[#111318] line-clamp-2">
+                        <Link
+                          href={`/products/${p.slug}`}
+                          className="hover:text-[#0D99FF] transition-colors"
+                        >
+                          {p.name}
+                        </Link>
+                      </h2>
+
+                      <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
+                        <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
+                        <span className="truncate">
+                          {dispatchLabel} · MOQ {p.moq} {p.unit}
+                        </span>
                       </p>
                     </div>
 
-                    <Link
-                      href={`/products/${p.slug}`}
-                      aria-label={`Inspect and enquire about ${p.name}`}
-                      className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-[#0D99FF] text-white shadow-sm hover:bg-[#007BE5] transition-all active:scale-95"
-                    >
-                      <Plus strokeWidth={2.25} className="h-5 w-5" />
-                    </Link>
+                    {/* Bottom Price + Compact Circular Figma Blue Arrow Action Button */}
+                    <div className="mt-3.5 flex items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
+                          {p.indicativePrice
+                            ? `${formatCurrency(p.indicativePrice, p.currency)}`
+                            : "On RFQ"}
+                        </p>
+                        <p className="text-[11px] text-neutral-400 truncate">
+                          {p.indicativePrice
+                            ? `per ${p.unit}`
+                            : p.hsCode
+                            ? `HS ${p.hsCode}`
+                            : p.originCountryCode}
+                        </p>
+                      </div>
+
+                      <Link
+                        href={`/products/${p.slug}`}
+                        aria-label={`Inspect and enquire about ${p.name}`}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0D99FF] text-white hover:bg-[#007BE5] transition-colors active:scale-95"
+                      >
+                        <ArrowRight strokeWidth={2} className="h-4 w-4" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               );

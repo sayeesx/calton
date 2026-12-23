@@ -71,7 +71,7 @@ export function RfqEngineShowcase({
           {/* Right Column: Clean High-Precision RFQ Workspace Preview (Zero Clutter) */}
           <div className="lg:col-span-7">
             <Reveal delayMs={100}>
-              <div className="mx-auto max-w-xl rounded-2xl bg-white text-navy-900 shadow-[0_28px_80px_rgba(0,0,0,0.55)] ring-1 ring-black/5 overflow-hidden">
+              <div className="mx-auto max-w-xl rounded-2xl bg-white text-navy-900 border border-slate-200 overflow-hidden">
                 <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-5 py-3.5">
                   <div className="flex items-center gap-2">
                     <FileSpreadsheet strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF]" />
@@ -116,7 +116,7 @@ export function RfqEngineShowcase({
 
                     <Link
                       href="/register?role=buyer"
-                      className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#0D99FF] text-xs font-semibold text-white hover:bg-[#007BE5] transition-colors"
+                      className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-full bg-[#0D99FF] text-xs font-semibold text-white hover:bg-[#007BE5] transition-colors"
                     >
                       Publish a Live RFQ <ArrowRight strokeWidth={1.75} className="h-3.5 w-3.5" />
                     </Link>

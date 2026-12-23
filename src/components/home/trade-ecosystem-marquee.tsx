@@ -79,7 +79,7 @@ export function TradeEcosystemMarquee() {
             >
               <Flag
                 title={name}
-                className="h-7 w-10 rounded-[4px] object-cover shadow-xs shrink-0"
+                className="h-7 w-10 rounded-[4px] object-cover shrink-0"
               />
               <div className="min-w-0">
                 <p className="text-sm font-medium text-white truncate">{name}</p>

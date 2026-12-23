@@ -114,7 +114,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
               </button>
 
               {openMenu === "why" && (
-                <div className="absolute left-0 top-full mt-3 w-[360px] rounded-2xl bg-[#111318] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/10">
+                <div className="absolute left-0 top-full mt-3 w-[360px] rounded-2xl bg-[#111318] p-2.5 ring-1 ring-white/15">
                   <div className="space-y-0.5">
                     <Link
                       href="/about"
@@ -175,7 +175,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
               </button>
 
               {openMenu === "marketplace" && (
-                <div className="absolute left-0 top-full mt-3 w-[440px] rounded-2xl bg-[#111318] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.75)] ring-1 ring-white/10 grid grid-cols-2 gap-1.5">
+                <div className="absolute left-0 top-full mt-3 w-[440px] rounded-2xl bg-[#111318] p-3 ring-1 ring-white/15 grid grid-cols-2 gap-1.5">
                   <Link
                     href="/products"
                     className="col-span-2 flex items-center justify-between rounded-xl bg-white/[0.06] p-3 hover:bg-white/[0.1] transition-colors"
@@ -236,7 +236,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
             <>
               <Link
                 href={dashboardHref}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-black hover:bg-neutral-100 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs sm:text-[13px] font-semibold text-black hover:bg-neutral-100 transition-colors"
               >
                 {user.primaryRole === "admin" ? (
                   <ShieldCheck strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF]" />
@@ -257,13 +257,13 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
             <>
               <Link
                 href="/login"
-                className="rounded-full px-4 py-2 text-sm font-medium text-white/95 hover:text-white transition-colors"
+                className="rounded-full px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-white/95 hover:text-white transition-colors"
               >
                 Log in
               </Link>
               <Link
                 href="/register"
-                className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-neutral-100 transition-colors"
+                className="rounded-full bg-white px-4 py-1.5 text-xs sm:text-[13px] font-semibold text-black hover:bg-neutral-100 transition-colors"
               >
                 Start for free
               </Link>
@@ -343,13 +343,13 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
               <>
                 <Link
                   href="/register"
-                  className="flex h-12 items-center justify-center rounded-full bg-white text-sm font-semibold text-black"
+                  className="flex h-10 items-center justify-center rounded-full bg-white text-sm font-semibold text-black"
                 >
                   Start for free
                 </Link>
                 <Link
                   href="/login"
-                  className="flex h-12 items-center justify-center rounded-full bg-[#111318] text-sm font-semibold text-white"
+                  className="flex h-10 items-center justify-center rounded-full bg-[#111318] text-sm font-semibold text-white"
                 >
                   Log in
                 </Link>

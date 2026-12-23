@@ -10,9 +10,10 @@ import {
   CheckCircle2,
   ChevronRight,
   Info,
-  Plus,
+  ArrowRight,
   Ship,
   BarChart3,
+  Sparkles,
 } from "lucide-react";
 import { IN, AE, SA, DE, NL, GB, US } from "country-flag-icons/react/3x2";
 import { withRlsContext } from "@/db";
@@ -246,7 +247,7 @@ export default async function ProductDetailPage({
     supplierProfile?.iecNumber ? "IEC Registered" : null,
     supplierProfile?.fssaiLicense ? "FSSAI Licensed" : null,
     supplierProfile?.gstin ? "GSTIN Verified" : null,
-    "Export Documentation",
+    "Export Packaging",
   ].filter(Boolean) as string[];
 
   const targetCountries =
@@ -261,7 +262,7 @@ export default async function ProductDetailPage({
     .join("");
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] pb-16 pt-6">
+    <div className="min-h-screen bg-[#F5F7FA] pb-16 pt-6">
       <JsonLd data={productJsonLd} />
 
       <div className="container-page">
@@ -275,15 +276,15 @@ export default async function ProductDetailPage({
         />
 
         {product.isSample && (
-          <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
+          <div className="mb-5 rounded-xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50/70 px-4 py-2.5 text-xs text-amber-950">
             <strong>Sample Demonstration Listing:</strong> Illustrates structured B2B agricultural
             specifications and is not a live commercial offer.
           </div>
         )}
 
-        {/* Alibaba B2B 3-Column Product Detail Grid */}
+        {/* Professional Alibaba-Inspired 3-Column Product Detail Grid — zero shadows, rich subtle gradients */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT COLUMN (4 cols): Product Image Gallery + Light-Blue Verified Supplier Card */}
+          {/* LEFT COLUMN (4 cols): Studio Product Gallery + Colourful Gradient Verified Supplier Card */}
           <div className="lg:col-span-4 space-y-5">
             <ProductDetailGallery
               images={galleryImages}
@@ -291,11 +292,11 @@ export default async function ProductDetailPage({
               isSample={product.isSample}
             />
 
-            {/* Verified Supplier Summary Card (Soft Sky-Blue Surface matching Reference) */}
-            <div className="rounded-2xl bg-[#EFF6FF] border border-[#DBEAFE] p-4 sm:p-5 space-y-4">
+            {/* Verified Supplier Summary Card (Alibaba Sky-to-Indigo Gradient Card) */}
+            <div className="rounded-2xl bg-gradient-to-br from-[#E6F3FF] via-[#EFF6FF] to-[#EEF2FF] border border-[#BFDBFE] p-4 sm:p-5 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white border border-blue-100 text-sm font-bold text-[#0062B8] shadow-xs">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0D99FF] to-[#1D4ED8] text-sm font-bold text-white">
                     {initials || "WZ"}
                   </div>
                   <div className="min-w-0">
@@ -305,7 +306,7 @@ export default async function ProductDetailPage({
                     >
                       {company.name}
                     </Link>
-                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-neutral-600">
+                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-neutral-700">
                       <CountryFlag code={company.countryCode} className="h-3 w-4 rounded-[2px]" />
                       <span>
                         {[company.city, company.countryCode].filter(Boolean).join(", ")}
@@ -327,19 +328,19 @@ export default async function ProductDetailPage({
                 </div>
 
                 {company.verificationStatus === "verified" ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-[#0D99FF] shadow-xs border border-blue-100">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-gradient-to-r from-[#0D99FF] to-[#2563EB] px-2.5 py-1 text-[11px] font-bold text-white">
                     <ShieldCheck strokeWidth={2} className="h-3.5 w-3.5" />
                     Verified
                   </span>
                 ) : (
-                  <span className="inline-flex shrink-0 items-center rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-700 border border-amber-200">
+                  <span className="inline-flex shrink-0 items-center rounded-lg bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-900 border border-amber-200">
                     Pending
                   </span>
                 )}
               </div>
 
               {/* Clean White Metrics Strip — 100% Real Database Fields */}
-              <div className="grid grid-cols-3 gap-2 rounded-xl bg-white p-3.5 border border-blue-100/80">
+              <div className="grid grid-cols-3 gap-2 rounded-xl bg-white p-3.5 border border-[#DBEAFE]">
                 <div>
                   <p className="text-sm font-bold text-[#111318]">
                     {company.yearEstablished || "—"}
@@ -347,7 +348,7 @@ export default async function ProductDetailPage({
                   <p className="text-[11px] text-neutral-500">Established</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#111318]">
+                  <p className="text-sm font-bold text-[#047857]">
                     {supplierProfile?.exportExperienceYears != null
                       ? `${supplierProfile.exportExperienceYears} yrs`
                       : "Active"}
@@ -355,30 +356,33 @@ export default async function ProductDetailPage({
                   <p className="text-[11px] text-neutral-500">Export exp.</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#111318]">
+                  <p className="text-sm font-bold text-[#1D4ED8]">
                     {certs.length > 0 ? `${certs.length} certs` : `${complianceItems.length} docs`}
                   </p>
                   <p className="text-[11px] text-neutral-500">Compliance</p>
                 </div>
               </div>
 
-              {/* Compliance Capabilities Row */}
+              {/* Colourful Compliance Capability Checkmarks */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-neutral-700">
                 {complianceItems.map((item) => (
                   <span key={item} className="inline-flex items-center gap-1">
-                    <CheckCircle2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF]" />
+                    <CheckCircle2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#059669]" />
                     {item}
                   </span>
                 ))}
               </div>
 
-              {/* Bottom Supplier Profile Link Bar */}
+              {/* Alibaba-style Warm Highlight Footer Bar for Supplier Verification */}
               <Link
                 href={`/suppliers/${company.slug}`}
-                className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5 text-xs font-semibold text-[#111318] border border-blue-100/80 hover:border-[#0D99FF] transition-colors"
+                className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#FFF7ED] via-white to-[#EFF6FF] px-3.5 py-2.5 text-xs font-semibold border border-[#FDE68A] hover:border-[#0D99FF] transition-colors"
               >
-                <span className="text-[#0062B8]">Supplier verification &amp; catalogue</span>
-                <span className="inline-flex items-center gap-0.5 text-neutral-600">
+                <span className="inline-flex items-center gap-1.5 text-[#C2410C]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#EA580C]" />
+                  Supplier vetting &amp; full catalogue
+                </span>
+                <span className="inline-flex items-center gap-0.5 text-[#111318]">
                   View profile <ChevronRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
@@ -419,8 +423,8 @@ export default async function ProductDetailPage({
               rfqHref={rfqHref}
             />
 
-            {/* Below-Fold "At a glance" Card (Matching Screenshot 2) */}
-            <div className="rounded-2xl bg-white border border-slate-200/80 p-5 sm:p-6 shadow-[0_2px_12px_rgba(15,23,42,0.03)] space-y-4">
+            {/* Below-Fold "At a glance" Card with Warm Accent Market Research Banner */}
+            <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-semibold text-[#111318]">At a glance</h2>
                 <Info strokeWidth={1.75} className="h-4 w-4 text-neutral-400" />
@@ -455,41 +459,41 @@ export default async function ProductDetailPage({
               </ul>
 
               <div className="pt-2 border-t border-slate-100 space-y-2">
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-[#0062B8]">
-                  <BarChart3 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF]" />
-                  Further market research for {category.name}
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-[#C2410C]">
+                  <BarChart3 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#EA580C]" />
+                  Further market analysis &amp; trade intelligence
                 </p>
                 <Link
                   href="/trade-intelligence"
-                  className="flex items-center justify-between rounded-xl bg-[#F7F8FA] px-4 py-3 text-xs sm:text-sm font-medium text-[#111318] hover:bg-[#EBF7FF] hover:text-[#0062B8] transition-colors"
+                  className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#FFF7ED] via-[#F8FAFC] to-[#EFF6FF] border border-[#E2E8F0] px-4 py-2.5 text-xs sm:text-[13px] font-medium text-[#111318] hover:border-[#0D99FF] transition-colors"
                 >
                   <span>
                     Explore country-wise import demand &amp; official trade statistics
                     {product.hsCode ? ` (HS ${product.hsCode})` : ""}
                   </span>
-                  <ChevronRight className="h-4 w-4 shrink-0 text-neutral-400" />
+                  <ChevronRight className="h-4 w-4 shrink-0 text-neutral-500" />
                 </Link>
               </div>
             </div>
           </div>
 
-          {/* RIGHT COLUMN (3 cols): Sticky Logistics, Trade Safeguards & CTA Card */}
+          {/* RIGHT COLUMN (3 cols): Sticky Colourful Trade & Logistics Action Sidebar */}
           <div className="lg:col-span-3 lg:sticky lg:top-[84px]">
-            <div className="rounded-2xl bg-white border border-slate-200/80 shadow-[0_6px_28px_rgba(15,23,42,0.06)] p-5 space-y-5">
-              {/* Shipping & Dispatch Section */}
-              <div className="space-y-3">
+            <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+              {/* Subtle Gradient Top Dispatch Header */}
+              <div className="bg-gradient-to-br from-[#F0F9FF] via-[#EFF6FF] to-[#F5F3FF] border-b border-slate-200/80 p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-[#111318]">Export Dispatch</h2>
+                  <h2 className="text-sm font-semibold text-[#111318]">Shipping &amp; Dispatch</h2>
                   <Link
                     href="/trade-intelligence"
-                    className="inline-flex items-center gap-0.5 text-xs font-medium text-neutral-500 hover:text-[#0D99FF]"
+                    className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#0D99FF] hover:underline"
                   >
                     Corridors <ChevronRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
 
-                <div className="rounded-xl bg-[#F7F8FA] p-3.5 space-y-2 border border-slate-100">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#EBF7FF] px-2 py-0.5 text-[11px] font-semibold text-[#0062B8]">
+                <div className="rounded-xl bg-white/90 p-3.5 space-y-2 border border-[#DBEAFE]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#047857] border border-[#A7F3D0]">
                     <Clock strokeWidth={2} className="h-3 w-3" />
                     {availability?.leadTimeDays
                       ? `${availability.leadTimeDays}-day dispatch`
@@ -501,20 +505,20 @@ export default async function ProductDetailPage({
                   </p>
                   <p className="text-xs text-neutral-600">
                     Available stock:{" "}
-                    <span className="font-medium text-[#111318]">
+                    <span className="font-semibold text-[#111318]">
                       {product.availableQuantity
                         ? `${product.availableQuantity} ${product.unit}`
                         : "Made to order"}
                     </span>
                   </p>
                   <div className="pt-1 flex items-center gap-2">
-                    <span className="text-[11px] text-neutral-500">Target markets:</span>
+                    <span className="text-[11px] text-neutral-500">Markets:</span>
                     <div className="flex items-center gap-1.5">
                       {targetCountries.slice(0, 5).map((code) => (
                         <CountryFlag
                           key={code}
                           code={code}
-                          className="h-3.5 w-5 rounded-[2px] shadow-xs"
+                          className="h-3.5 w-5 rounded-[2px]"
                         />
                       ))}
                     </div>
@@ -522,78 +526,86 @@ export default async function ProductDetailPage({
                 </div>
               </div>
 
-              {/* Wezten B2B Trade Verification Stack (Honest Asset-Light Guarantees) */}
-              <div className="space-y-3 border-t border-slate-100 pt-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#111318]">
-                    Wezten Trade Standards
-                  </h3>
-                  <Link href="/about" aria-label="Learn about Wezten trade verification">
-                    <ChevronRight className="h-4 w-4 text-neutral-400 hover:text-[#0D99FF]" />
+              <div className="p-5 space-y-5">
+                {/* Colourful Multi-Accent Trade Safeguards */}
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xs font-semibold uppercase tracking-wide text-[#111318]">
+                      Wezten Trade Safeguards
+                    </h3>
+                    <Link href="/about" aria-label="Learn about Wezten trade verification">
+                      <ChevronRight className="h-4 w-4 text-neutral-400 hover:text-[#0D99FF]" />
+                    </Link>
+                  </div>
+
+                  <div className="space-y-3 text-xs">
+                    <div className="flex items-start gap-2.5">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#059669]">
+                        <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <p className="font-semibold text-[#111318]">Admin-Verified Exporter</p>
+                        <p className="text-neutral-500 leading-relaxed mt-0.5">
+                          IEC, GSTIN &amp; FSSAI business credentials reviewed before approval.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0D99FF]">
+                        <FileSpreadsheet strokeWidth={1.75} className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <p className="font-semibold text-[#111318]">Structured RFQ &amp; Quotes</p>
+                        <p className="text-neutral-500 leading-relaxed mt-0.5">
+                          Compare confidential supplier quotations with Incoterms atomically.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-2.5">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F5F3FF] text-[#6D28D9]">
+                        <Lock strokeWidth={1.75} className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <p className="font-semibold text-[#111318]">Private RLS Messaging</p>
+                        <p className="text-neutral-500 leading-relaxed mt-0.5">
+                          Role-gated buyer-supplier threads enforced at database level.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Compact Vibrant Gradient CTA + Secondary Pill Buttons (Zero Shadows) */}
+                <div className="space-y-2 border-t border-slate-100 pt-4">
+                  <Link
+                    href={rfqHref}
+                    className="flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D99FF] to-[#2563EB] px-4 text-xs sm:text-[13px] font-semibold text-white hover:from-[#007BE5] hover:to-[#1D4ED8] transition-colors"
+                  >
+                    Request Quotation (RFQ)
+                  </Link>
+
+                  <EnquiryTrigger
+                    supplierCompanyId={company.id}
+                    supplierName={company.name}
+                    productId={product.id}
+                    productName={product.name}
+                    isAuthenticated={Boolean(user)}
+                    userRole={user?.primaryRole}
+                  />
+
+                  <Link
+                    href={`/suppliers/${company.slug}`}
+                    className="flex h-9 w-full items-center justify-center rounded-full bg-[#F7F8FA] px-4 text-xs font-semibold text-[#111318] border border-slate-200 hover:border-[#0D99FF] hover:text-[#0D99FF] transition-colors"
+                  >
+                    View Supplier Profile
                   </Link>
                 </div>
-
-                <div className="space-y-3 text-xs">
-                  <div className="flex items-start gap-2.5">
-                    <ShieldCheck strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-[#111318]">Admin-Verified Exporter</p>
-                      <p className="text-neutral-500 leading-relaxed mt-0.5">
-                        IEC, GSTIN &amp; FSSAI business credentials reviewed before approval.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <FileSpreadsheet strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-[#111318]">Structured RFQ &amp; Quotes</p>
-                      <p className="text-neutral-500 leading-relaxed mt-0.5">
-                        Compare confidential supplier quotations with Incoterms atomically.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Lock strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-[#111318]">Private RLS Messaging</p>
-                      <p className="text-neutral-500 leading-relaxed mt-0.5">
-                        Role-gated buyer-supplier threads enforced at database level.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Primary Figma Blue Pill CTA + Secondary Enquiry & Supplier Actions */}
-              <div className="space-y-2.5 border-t border-slate-100 pt-4">
-                <Link
-                  href={rfqHref}
-                  className="flex h-11 w-full items-center justify-center rounded-full bg-[#0D99FF] px-5 text-sm font-semibold text-white shadow-sm hover:bg-[#007BE5] transition-colors"
-                >
-                  Request Quotation (RFQ)
-                </Link>
-
-                <EnquiryTrigger
-                  supplierCompanyId={company.id}
-                  supplierName={company.name}
-                  productId={product.id}
-                  productName={product.name}
-                  isAuthenticated={Boolean(user)}
-                  userRole={user?.primaryRole}
-                />
-
-                <Link
-                  href={`/suppliers/${company.slug}`}
-                  className="flex h-10 w-full items-center justify-center rounded-full bg-[#F7F8FA] px-4 text-xs font-semibold text-[#111318] border border-slate-200 hover:border-[#0D99FF] hover:text-[#0D99FF] transition-colors"
-                >
-                  View Supplier Profile
-                </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Section: "Other recommendations for your business" (Matching Screenshot 2) */}
+        {/* Bottom Section: "Other recommendations for your business" — Flush Image Cards + Arrow Button */}
         {related.length > 0 && (
           <section className="mt-14">
             <div className="flex items-center justify-between gap-4 mb-5">
@@ -621,61 +633,64 @@ export default async function ProductDetailPage({
                 return (
                   <div
                     key={item.id}
-                    className="group flex flex-col justify-between rounded-2xl bg-white p-3.5 sm:p-4 shadow-[0_2px_12px_rgba(15,23,42,0.05)] border border-slate-100 hover:shadow-[0_10px_28px_rgba(15,23,42,0.09)] transition-all"
+                    className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white border border-slate-200/90 hover:border-[#0D99FF] transition-colors"
                   >
-                    <div>
-                      <Link
-                        href={`/products/${item.slug}`}
-                        className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#F7F8FA]"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={imgSrc}
-                          alt={item.name}
-                          width={480}
-                          height={360}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </Link>
-                      <h3 className="mt-3 text-sm sm:text-[15px] font-semibold leading-snug text-[#111318] line-clamp-2">
-                        <Link
-                          href={`/products/${item.slug}`}
-                          className="hover:text-[#0D99FF] transition-colors"
-                        >
-                          {item.name}
-                        </Link>
-                      </h3>
-                      <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
-                        <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                        <span className="truncate">
-                          {dispatchText} · MOQ {item.moq} {item.unit}
-                        </span>
-                      </p>
-                    </div>
+                    <Link
+                      href={`/products/${item.slug}`}
+                      className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F7F8FA]"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={imgSrc}
+                        alt={item.name}
+                        width={480}
+                        height={360}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </Link>
 
-                    <div className="mt-4 flex items-center justify-between gap-2 pt-1">
-                      <div className="min-w-0">
-                        <p className="text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
-                          {item.indicativePrice
-                            ? formatCurrency(item.indicativePrice, item.currency)
-                            : "On RFQ"}
-                        </p>
-                        <p className="text-[11px] text-neutral-400 truncate">
-                          {item.indicativePrice
-                            ? `per ${item.unit}`
-                            : item.hsCode
-                            ? `HS ${item.hsCode}`
-                            : item.originCountryCode}
+                    <div className="flex flex-1 flex-col justify-between p-3.5">
+                      <div>
+                        <h3 className="text-sm sm:text-[15px] font-semibold leading-snug text-[#111318] line-clamp-2">
+                          <Link
+                            href={`/products/${item.slug}`}
+                            className="hover:text-[#0D99FF] transition-colors"
+                          >
+                            {item.name}
+                          </Link>
+                        </h3>
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
+                          <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
+                          <span className="truncate">
+                            {dispatchText} · MOQ {item.moq} {item.unit}
+                          </span>
                         </p>
                       </div>
-                      <Link
-                        href={`/products/${item.slug}`}
-                        aria-label={`Inspect and enquire about ${item.name}`}
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0D99FF] text-white shadow-sm hover:bg-[#007BE5] transition-all active:scale-95"
-                      >
-                        <Plus strokeWidth={2.25} className="h-5 w-5" />
-                      </Link>
+
+                      <div className="mt-3.5 flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
+                            {item.indicativePrice
+                              ? formatCurrency(item.indicativePrice, item.currency)
+                              : "On RFQ"}
+                          </p>
+                          <p className="text-[11px] text-neutral-400 truncate">
+                            {item.indicativePrice
+                              ? `per ${item.unit}`
+                              : item.hsCode
+                              ? `HS ${item.hsCode}`
+                              : item.originCountryCode}
+                          </p>
+                        </div>
+                        <Link
+                          href={`/products/${item.slug}`}
+                          aria-label={`Inspect and enquire about ${item.name}`}
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0D99FF] text-white hover:bg-[#007BE5] transition-colors active:scale-95"
+                        >
+                          <ArrowRight strokeWidth={2} className="h-4 w-4" />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 );

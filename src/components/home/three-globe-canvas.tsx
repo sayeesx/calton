@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
+import { geoEquirectangular, geoPath } from "d3-geo";
 import landAtlas from "world-atlas/land-50m.json";
 import type { LiveTradeRoute } from "@/app/api/trade/routes/route";
 
@@ -14,7 +15,7 @@ interface GeoCoord {
 }
 
 const CITY_CLUSTERS: GeoCoord[] = [
-  // India
+  // India & South Asia
   { lat: 9.93, lon: 76.26, weight: 1.4 },
   { lat: 11.25, lon: 75.78, weight: 0.9 },
   { lat: 19.07, lon: 72.87, weight: 1.8 },
@@ -26,7 +27,7 @@ const CITY_CLUSTERS: GeoCoord[] = [
   { lat: 13.08, lon: 80.27, weight: 1.3 },
   { lat: 17.38, lon: 78.48, weight: 1.2 },
   { lat: 22.57, lon: 88.36, weight: 1.3 },
-  // GCC
+  // GCC & Middle East
   { lat: 25.2, lon: 55.27, weight: 1.7 },
   { lat: 24.45, lon: 54.37, weight: 1.1 },
   { lat: 24.71, lon: 46.67, weight: 1.5 },
@@ -53,19 +54,14 @@ const CITY_CLUSTERS: GeoCoord[] = [
   { lat: 43.29, lon: 5.36, weight: 1.1 },
   { lat: 45.46, lon: 9.19, weight: 1.7 },
   { lat: 41.9, lon: 12.49, weight: 1.3 },
-  { lat: 40.85, lon: 14.26, weight: 1.1 },
   { lat: 40.41, lon: -3.7, weight: 1.4 },
   { lat: 41.38, lon: 2.17, weight: 1.3 },
   { lat: 38.72, lon: -9.13, weight: 1.1 },
   { lat: 48.2, lon: 16.37, weight: 1.2 },
-  { lat: 50.07, lon: 14.43, weight: 1.1 },
   { lat: 52.22, lon: 21.01, weight: 1.2 },
   { lat: 41.0, lon: 28.97, weight: 1.5 },
-  { lat: 37.98, lon: 23.72, weight: 1.0 },
   { lat: 30.04, lon: 31.23, weight: 1.5 },
-  { lat: 36.75, lon: 3.05, weight: 1.0 },
-  { lat: 33.57, lon: -7.58, weight: 1.0 },
-  // Americas & APAC
+  // North America & East Asia
   { lat: 40.71, lon: -74.0, weight: 2.0 },
   { lat: 42.36, lon: -71.05, weight: 1.4 },
   { lat: 38.9, lon: -77.03, weight: 1.4 },
@@ -75,7 +71,21 @@ const CITY_CLUSTERS: GeoCoord[] = [
   { lat: 1.35, lon: 103.81, weight: 1.5 },
   { lat: 35.67, lon: 139.65, weight: 1.8 },
   { lat: 22.31, lon: 114.16, weight: 1.5 },
-  { lat: -23.55, lon: -46.63, weight: 1.4 },
+  // Southern Hemisphere Trade Hubs (South America, Africa, SE Asia, Oceania)
+  { lat: -23.55, lon: -46.63, weight: 1.6 },
+  { lat: -22.9, lon: -43.17, weight: 1.2 },
+  { lat: -34.6, lon: -58.38, weight: 1.4 },
+  { lat: -33.44, lon: -70.66, weight: 1.1 },
+  { lat: -12.04, lon: -77.04, weight: 1.0 },
+  { lat: -26.2, lon: 28.04, weight: 1.3 },
+  { lat: -33.92, lon: 18.42, weight: 1.1 },
+  { lat: -1.29, lon: 36.82, weight: 1.1 },
+  { lat: 6.52, lon: 3.37, weight: 1.3 },
+  { lat: -6.2, lon: 106.84, weight: 1.5 },
+  { lat: -33.86, lon: 151.2, weight: 1.5 },
+  { lat: -37.81, lon: 144.96, weight: 1.3 },
+  { lat: -27.47, lon: 153.02, weight: 1.0 },
+  { lat: -36.84, lon: 174.76, weight: 1.0 },
 ];
 
 const FALLBACK_ROUTES: LiveTradeRoute[] = [
@@ -99,7 +109,7 @@ function latLonToVector3(lat: number, lon: number, radius = GLOBE_RADIUS): THREE
   );
 }
 
-function createSoftGlowSpriteTexture(): THREE.CanvasTexture {
+function createStarSpriteTexture(): THREE.CanvasTexture {
   const size = 64;
   const canvas = document.createElement("canvas");
   canvas.width = size;
@@ -107,8 +117,7 @@ function createSoftGlowSpriteTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d")!;
   const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   g.addColorStop(0, "rgba(255, 255, 255, 1)");
-  g.addColorStop(0.28, "rgba(235, 244, 255, 0.82)");
-  g.addColorStop(0.62, "rgba(13, 153, 255, 0.18)");
+  g.addColorStop(0.35, "rgba(226, 232, 240, 0.7)");
   g.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
@@ -116,8 +125,9 @@ function createSoftGlowSpriteTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Builds crisp 4096x2048 Earth landmass mask and clean white / light-grey pinpoint city lights
- * (zero orange/fire bloom, evenly readable across the entire globe).
+ * Renders cartographically accurate Northern & Southern hemispheres using d3-geo
+ * equirectangular spherical projection (proper ±180° antimeridian cutting and Antarctica polar cap)
+ * plus crisp white & light-grey city dots aligned to the exact same projection.
  */
 function buildEarthTextures(): {
   landTex: THREE.CanvasTexture;
@@ -136,25 +146,18 @@ function buildEarthTextures(): {
   const topology = landAtlas as unknown as Topology<{ land: GeometryCollection }>;
   const geo = feature(topology, topology.objects.land);
 
-  const drawRing = (ring: number[][]) => {
-    if (!ring.length) return;
-    lctx.moveTo(((ring[0][0] + 180) / 360) * W, ((90 - ring[0][1]) / 180) * H);
-    for (let i = 1; i < ring.length; i++) {
-      lctx.lineTo(((ring[i][0] + 180) / 360) * W, ((90 - ring[i][1]) / 180) * H);
-    }
-    lctx.closePath();
-  };
+  const projection = geoEquirectangular().fitExtent(
+    [
+      [0, 0],
+      [W, H],
+    ],
+    { type: "Sphere" }
+  );
+  const pathGenerator = geoPath(projection, lctx);
 
   lctx.fillStyle = "#FFFFFF";
   lctx.beginPath();
-  for (const feat of geo.features) {
-    const g = feat.geometry;
-    if (g.type === "Polygon") {
-      g.coordinates.forEach(drawRing);
-    } else if (g.type === "MultiPolygon") {
-      g.coordinates.forEach((poly) => poly.forEach(drawRing));
-    }
-  }
+  pathGenerator(geo);
   lctx.fill();
 
   const lightsCanvas = document.createElement("canvas");
@@ -171,24 +174,25 @@ function buildEarthTextures(): {
   };
 
   for (const hub of CITY_CLUSTERS) {
-    const cx = ((hub.lon + 180) / 360) * W;
-    const cy = ((90 - hub.lat) / 180) * H;
+    const projected = projection([hub.lon, hub.lat]);
+    if (!projected) continue;
+    const [cx, cy] = projected;
     const wt = hub.weight ?? 1.0;
 
-    // Crisp central white hub dot (no orange/fire bloom)
+    // Crisp central white hub dot (zero orange/fire bloom)
     cctx.fillStyle = "rgba(255, 255, 255, 0.96)";
     cctx.beginPath();
     cctx.arc(cx, cy, 2.2 * Math.min(1.4, wt), 0, Math.PI * 2);
     cctx.fill();
 
     // Clean surrounding white and light-grey city dots
-    const count = Math.round(34 * wt);
+    const count = Math.round(32 * wt);
     for (let i = 0; i < count; i++) {
       const ang = rand() * Math.PI * 2;
-      const dist = Math.pow(rand(), 1.55) * 56 * wt;
+      const dist = Math.pow(rand(), 1.55) * 52 * wt;
       const px = cx + Math.cos(ang) * dist;
       const py = cy + Math.sin(ang) * dist * 0.72;
-      const size = 1.0 + rand() * 1.9;
+      const size = 1.0 + rand() * 1.8;
       cctx.fillStyle =
         rand() > 0.42
           ? `rgba(255, 255, 255, ${(0.65 + rand() * 0.35).toFixed(2)})`
@@ -199,6 +203,7 @@ function buildEarthTextures(): {
     }
   }
 
+  // Mask city dots cleanly onto accurate landmasses
   cctx.globalCompositeOperation = "destination-in";
   cctx.drawImage(landCanvas, 0, 0);
   cctx.globalCompositeOperation = "source-over";
@@ -228,7 +233,7 @@ const EARTH_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-// Evenly lit Figma Blue Earth — no dark night hemisphere, crisp white/light-grey city dots, subtle rim
+// Evenly lit Figma Blue Earth — accurate Northern & Southern hemispheres, crisp white/light-grey city dots
 const EARTH_FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uLandTex;
   uniform sampler2D uLightsTex;
@@ -250,28 +255,65 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
     float landMask = texture2D(uLandTex, vUv).r;
     vec3 cityDots = texture2D(uLightsTex, vUv).rgb;
 
-    // Soft uniform spherical shading — zero dark night side
-    vec3 keyDir = normalize(vec3(-0.35, 0.45, 0.82));
-    float softLight = 0.62 + 0.38 * max(dot(N, keyDir), 0.0);
+    // Soft uniform spherical shading — zero dark night hemisphere
+    vec3 keyDir = normalize(vec3(-0.32, 0.42, 0.85));
+    float softLight = 0.64 + 0.36 * max(dot(N, keyDir), 0.0);
 
     float grainA = hash12(floor(vUv * vec2(2400.0, 1200.0)));
     float grainB = hash12(floor(vUv * vec2(1200.0, 600.0)));
     float stipple = mix(0.88, 1.12, grainA * 0.65 + grainB * 0.35);
 
-    // Rich uniformly illuminated ocean + Figma Blue continents
     vec3 ocean = vec3(0.022, 0.115, 0.255) * softLight;
     vec3 land = vec3(0.046, 0.48, 0.88) * softLight * stipple;
 
     vec3 surface = mix(ocean, land, landMask);
 
-    // Crisp white / light-grey city light dots across the landmass (zero fire/amber glow)
-    surface = mix(surface, vec3(0.95, 0.97, 1.0), clamp(cityDots.r * 0.95, 0.0, 0.95));
+    // Crisp white / light-grey city dots across all continents (zero fire/amber glow)
+    surface = mix(surface, vec3(0.96, 0.97, 1.0), clamp(cityDots.r * 0.95, 0.0, 0.95));
 
-    // Whisper-thin subtle horizon rim (minimal ozone)
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 4.8);
-    surface += vec3(0.051, 0.60, 1.0) * fresnel * 0.20;
+    // Whisper-thin horizon edge
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 5.0);
+    surface += vec3(0.051, 0.60, 1.0) * fresnel * 0.18;
 
     gl_FragColor = vec4(surface, 1.0);
+  }
+`;
+
+// Smooth GPU laser/comet beam shader directly along TubeGeometry UV.x (zero blocky dots/origin blobs)
+const BEAM_VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const BEAM_FRAGMENT_SHADER = /* glsl */ `
+  uniform float uPhase;
+  uniform float uIsLive;
+  varying vec2 vUv;
+
+  void main() {
+    float t = vUv.x;
+    // Soft fade right at the origin and destination port anchors
+    float edgeFade = smoothstep(0.0, 0.06, t) * smoothstep(1.0, 0.94, t);
+
+    // Distance behind the moving beam head (with seamless wrap-around)
+    float d = mod(uPhase - t + 1.0, 1.0);
+
+    // Sharp glowing head + silky tapering tail
+    float head = exp(-pow(d / 0.022, 2.0));
+    float tail = exp(-d * 7.5) * smoothstep(0.42, 0.0, d);
+    float pulse = clamp(head * 1.15 + tail * 0.82, 0.0, 1.0);
+
+    float baseTrack = mix(0.12, 0.22, uIsLive);
+    float alpha = (baseTrack + pulse * 0.88) * edgeFade;
+
+    vec3 railColor = vec3(0.38, 0.78, 1.0);
+    vec3 beamColor = mix(vec3(0.051, 0.60, 1.0), vec3(1.0, 1.0, 1.0), clamp(head + tail * 0.55, 0.0, 1.0));
+    vec3 color = mix(railColor, beamColor, pulse);
+
+    gl_FragColor = vec4(color, alpha);
   }
 `;
 
@@ -313,7 +355,7 @@ export function ThreeGlobeCanvas() {
     camera.position.set(0, 0.04, 3.95);
 
     const globeGroup = new THREE.Group();
-    globeGroup.rotation.x = 0.38;
+    globeGroup.rotation.x = 0.34;
     globeGroup.rotation.y = -2.02;
     scene.add(globeGroup);
 
@@ -321,7 +363,7 @@ export function ThreeGlobeCanvas() {
     globeGroup.add(arcsGroup);
 
     const { landTex, lightsTex } = buildEarthTextures();
-    const glowSpriteTex = createSoftGlowSpriteTexture();
+    const starSpriteTex = createStarSpriteTexture();
 
     const earthGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 112, 112);
     const earthMat = new THREE.ShaderMaterial({
@@ -334,8 +376,8 @@ export function ThreeGlobeCanvas() {
     });
     globeGroup.add(new THREE.Mesh(earthGeo, earthMat));
 
-    // Whisper-thin reduced ozone rim (barely perceptible crisp horizon line)
-    const atmoGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.022, 64, 64);
+    // Whisper-thin reduced ozone rim
+    const atmoGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.018, 64, 64);
     const atmoMat = new THREE.ShaderMaterial({
       vertexShader: /* glsl */ `
         varying vec3 vNormal;
@@ -351,8 +393,8 @@ export function ThreeGlobeCanvas() {
         varying vec3 vNormal;
         varying vec3 vView;
         void main() {
-          float rim = pow(0.58 - dot(vNormal, vView), 4.2);
-          gl_FragColor = vec4(0.051, 0.60, 1.0, clamp(rim * 0.16, 0.0, 0.14));
+          float rim = pow(0.56 - dot(vNormal, vView), 4.6);
+          gl_FragColor = vec4(0.051, 0.60, 1.0, clamp(rim * 0.14, 0.0, 0.12));
         }
       `,
       blending: THREE.AdditiveBlending,
@@ -362,20 +404,19 @@ export function ThreeGlobeCanvas() {
     });
     scene.add(new THREE.Mesh(atmoGeo, atmoMat));
 
-    interface AnimatedArc {
-      curve: THREE.CatmullRomCurve3;
-      trailMesh: THREE.Points;
-      trailPositions: Float32Array;
-      phase: number;
+    interface AnimatedBeam {
+      uniformPhase: { value: number };
       speed: number;
     }
 
-    let animatedArcs: AnimatedArc[] = [];
+    let animatedBeams: AnimatedBeam[] = [];
     let arcGeos: THREE.BufferGeometry[] = [];
     let arcMats: THREE.Material[] = [];
 
+    const pinGeo = new THREE.SphereGeometry(0.009, 12, 12);
+    const pinMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
     function rebuildArcs(routes: LiveTradeRoute[]) {
-      // Clean previous arcs
       while (arcsGroup.children.length > 0) {
         arcsGroup.remove(arcsGroup.children[0]);
       }
@@ -383,21 +424,36 @@ export function ThreeGlobeCanvas() {
       arcMats.forEach((m) => m.dispose());
       arcGeos = [];
       arcMats = [];
-      animatedArcs = [];
+      animatedBeams = [];
+
+      const seenPins = new Set<string>();
 
       routes.forEach((route, idx) => {
-        const p0 = latLonToVector3(route.from.lat, route.from.lon, GLOBE_RADIUS * 1.004);
-        const p3 = latLonToVector3(route.to.lat, route.to.lon, GLOBE_RADIUS * 1.004);
-        const peakR = GLOBE_RADIUS + route.altitude;
-        const mid1 = p0.clone().lerp(p3, 0.32).normalize().multiplyScalar(peakR);
-        const mid2 = p0.clone().lerp(p3, 0.68).normalize().multiplyScalar(peakR);
+        const p0 = latLonToVector3(route.from.lat, route.from.lon, GLOBE_RADIUS * 1.003);
+        const p3 = latLonToVector3(route.to.lat, route.to.lon, GLOBE_RADIUS * 1.003);
+        const dist = p0.distanceTo(p3);
+        const peakR = GLOBE_RADIUS + Math.max(route.altitude, dist * 0.18);
+        const mid1 = p0.clone().lerp(p3, 0.33).normalize().multiplyScalar(peakR);
+        const mid2 = p0.clone().lerp(p3, 0.67).normalize().multiplyScalar(peakR);
         const curve = new THREE.CatmullRomCurve3([p0, mid1, mid2, p3]);
 
-        const tubeGeo = new THREE.TubeGeometry(curve, 72, route.isLiveRfq ? 0.0034 : 0.0024, 6, false);
-        const tubeMat = new THREE.MeshBasicMaterial({
-          color: route.isLiveRfq ? 0xffffff : 0xd8f0ff,
+        // Crisp slender beam tube with smooth GLSL traveling comet shader
+        const tubeGeo = new THREE.TubeGeometry(
+          curve,
+          96,
+          route.isLiveRfq ? 0.0046 : 0.0034,
+          8,
+          false
+        );
+        const uniformPhase = { value: (idx * 0.19) % 1 };
+        const tubeMat = new THREE.ShaderMaterial({
+          uniforms: {
+            uPhase: uniformPhase,
+            uIsLive: { value: route.isLiveRfq ? 1.0 : 0.0 },
+          },
+          vertexShader: BEAM_VERTEX_SHADER,
+          fragmentShader: BEAM_FRAGMENT_SHADER,
           transparent: true,
-          opacity: route.isLiveRfq ? 0.42 : 0.24,
           blending: THREE.AdditiveBlending,
           depthWrite: false,
         });
@@ -405,35 +461,26 @@ export function ThreeGlobeCanvas() {
         arcGeos.push(tubeGeo);
         arcMats.push(tubeMat);
 
-        const TRAIL_LEN = 28;
-        const trailPositions = new Float32Array(TRAIL_LEN * 3);
-        const trailGeo = new THREE.BufferGeometry();
-        trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
-        const trailMat = new THREE.PointsMaterial({
-          map: glowSpriteTex,
-          color: 0xffffff,
-          size: route.isLiveRfq ? 0.042 : 0.032,
-          transparent: true,
-          opacity: 0.94,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        });
-        const trailMesh = new THREE.Points(trailGeo, trailMat);
-        arcsGroup.add(trailMesh);
-        arcGeos.push(trailGeo);
-        arcMats.push(trailMat);
+        // Clean white port anchor pins
+        for (const pt of [
+          { key: `${route.from.lat},${route.from.lon}`, vec: p0 },
+          { key: `${route.to.lat},${route.to.lon}`, vec: p3 },
+        ]) {
+          if (!seenPins.has(pt.key)) {
+            seenPins.add(pt.key);
+            const pin = new THREE.Mesh(pinGeo, pinMat);
+            pin.position.copy(pt.vec);
+            arcsGroup.add(pin);
+          }
+        }
 
-        animatedArcs.push({
-          curve,
-          trailMesh,
-          trailPositions,
-          phase: (idx * 0.17) % 1,
-          speed: 0.0022 + (idx % 4) * 0.00045,
+        animatedBeams.push({
+          uniformPhase,
+          speed: 0.0026 + (idx % 4) * 0.0005,
         });
       });
     }
 
-    // Seed immediately with fallback routes, then hydrate & poll real-time routes from PostgreSQL API
     rebuildArcs(FALLBACK_ROUTES);
 
     let disposed = false;
@@ -453,7 +500,7 @@ export function ThreeGlobeCanvas() {
     const routeTimer = setInterval(syncLiveRoutes, 30_000);
 
     // Subtle deep-space starfield
-    const STAR_COUNT = 180;
+    const STAR_COUNT = 160;
     const starPositions = new Float32Array(STAR_COUNT * 3);
     for (let i = 0; i < STAR_COUNT; i++) {
       const r = 7 + Math.random() * 11;
@@ -466,11 +513,11 @@ export function ThreeGlobeCanvas() {
     const starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
     const starMat = new THREE.PointsMaterial({
-      map: glowSpriteTex,
+      map: starSpriteTex,
       color: 0xffffff,
-      size: 0.075,
+      size: 0.07,
       transparent: true,
-      opacity: 0.68,
+      opacity: 0.62,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -500,7 +547,7 @@ export function ThreeGlobeCanvas() {
       velY = dx * 0.0045;
       velX = dy * 0.0028;
       globeGroup.rotation.y += velY;
-      globeGroup.rotation.x = Math.max(-0.7, Math.min(0.8, globeGroup.rotation.x + velX));
+      globeGroup.rotation.x = Math.max(-0.85, Math.min(0.85, globeGroup.rotation.x + velX));
     };
     const onPointerUp = () => {
       isDragging = false;
@@ -530,28 +577,7 @@ export function ThreeGlobeCanvas() {
     };
     window.addEventListener("resize", onResize);
 
-    const tmpPt = new THREE.Vector3();
     let rafId = 0;
-
-    const updateArcs = (step: boolean) => {
-      for (const arc of animatedArcs) {
-        if (step) {
-          arc.phase = (arc.phase + arc.speed) % 1;
-        }
-        const posAttr = arc.trailMesh.geometry.getAttribute("position") as THREE.BufferAttribute;
-        const arr = arc.trailPositions;
-        const len = arr.length / 3;
-        for (let i = 0; i < len; i++) {
-          const t = Math.max(0, Math.min(1, arc.phase - i * 0.009));
-          arc.curve.getPoint(t, tmpPt);
-          arr[i * 3] = tmpPt.x;
-          arr[i * 3 + 1] = tmpPt.y;
-          arr[i * 3 + 2] = tmpPt.z;
-        }
-        posAttr.needsUpdate = true;
-      }
-    };
-
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       if (!isVisible) return;
@@ -562,16 +588,20 @@ export function ThreeGlobeCanvas() {
         } else {
           globeGroup.rotation.y += velY;
         }
-        globeGroup.rotation.x = Math.max(-0.7, Math.min(0.8, globeGroup.rotation.x + velX));
+        globeGroup.rotation.x = Math.max(-0.85, Math.min(0.85, globeGroup.rotation.x + velX));
         velX *= 0.92;
         velY *= 0.92;
       }
 
-      updateArcs(!prefersReduced);
+      if (!prefersReduced) {
+        for (const beam of animatedBeams) {
+          beam.uniformPhase.value = (beam.uniformPhase.value + beam.speed) % 1;
+        }
+      }
+
       renderer.render(scene, camera);
     };
 
-    updateArcs(false);
     renderer.render(scene, camera);
     animate();
 
@@ -586,13 +616,15 @@ export function ThreeGlobeCanvas() {
       window.removeEventListener("resize", onResize);
       landTex.dispose();
       lightsTex.dispose();
-      glowSpriteTex.dispose();
+      starSpriteTex.dispose();
       earthGeo.dispose();
       earthMat.dispose();
       atmoGeo.dispose();
       atmoMat.dispose();
       starGeo.dispose();
       starMat.dispose();
+      pinGeo.dispose();
+      pinMat.dispose();
       arcGeos.forEach((g) => g.dispose());
       arcMats.forEach((m) => m.dispose());
       renderer.dispose();
@@ -606,7 +638,7 @@ export function ThreeGlobeCanvas() {
     <div
       ref={mountRef}
       role="img"
-      aria-label="Interactive 3D Earth globe with white city light dots and live agricultural trade routes"
+      aria-label="Interactive 3D Earth globe with accurate Northern and Southern hemispheres, white city light dots, and smooth real-time agricultural trade route beams"
       className="h-full w-full touch-pan-y select-none"
     />
   );

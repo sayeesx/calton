@@ -33,7 +33,7 @@ When delegating work (or switching focus within a task), operate strictly within
 
 ### Agent 2: Frontend & Design Engineer
 - **Owns**: UI components, responsive layouts, accessibility (WCAG 2.2 AA), and Wezten's institutional design system.
-- **Mandate**: Enforce `anti-ai-slop-design` standards—clean typography, restrained colours (Deep Forest Green `#143D2B`, Navy `#0F1F33`, Muted Emerald `#1F7A54`), scannable data tables, zero decorative clutter.
+- **Mandate**: Enforce Wezten's Shopify-inspired high-contrast institutional design—clean typography, restrained Blue palette (Electric Blue `#2563EB`, Royal Blue `#1D4ED8`, Sky `#38BDF8`, Midnight Navy `#041229`, Pure Black `#000000`), scannable data tables, zero fake content.
 - **Primary Skills**: `frontend-engineering`, `anti-ai-slop-design`, `design-system`, `accessibility`, `responsive-design`.
 
 ### Agent 3: Backend & Database Engineer

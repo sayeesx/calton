@@ -5,29 +5,52 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --foreground: #0f1f33;
+    --foreground: #0b1629;
     --muted: #f8fafc;
     --border: #e2e8f0;
-    --primary: #143d2b;
-    --accent: #1f7a54;
+    --primary: #1d4ed8;
+    --accent: #38bdf8;
+    --shopify-dark: #000000;
+    --shopify-ocean: #041229;
+    --shopify-royal: #071e42;
   }
 
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+  }
+
+  /* Cross-browser scrollbar polish */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050a14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #253b61;
+    border-radius: 9999px;
+    border: 2px solid #050a14;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10;
   }
 
   .data-table-th {
@@ -37,4 +60,42 @@
   .data-table-td {
     @apply px-4 py-3 text-sm text-navy-900 border-b border-slate-100;
   }
+
+  /* Scroll-reveal utility driven by IntersectionObserver */
+  .reveal-hidden {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Respect reduced motion across all browsers & OS settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-float-slow,
+  .animate-word-slide-in {
+    animation: none !important;
+  }
+}
+
+/* Pause marquee smoothly on hover */
+.marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-marquee-right {
+  animation-play-state: paused;
 }

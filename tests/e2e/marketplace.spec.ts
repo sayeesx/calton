@@ -5,8 +5,34 @@ test.describe("SEO, Public Pages & Access Control", () => {
     page,
     request,
   }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("Global Agricultural B2B Trade");
+    await expect(page.locator("h1")).toContainText("Be the next");
+    await expect(page.locator("text=Grow around the world")).toBeVisible();
+    await expect(page.locator("text=Rock steady.")).toBeVisible();
+
+    // Verify zero horizontal overflow on desktop
+    const desktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(desktopOverflow).toBe(false);
+
+    // Interactive corridor switcher test (click Germany DE)
+    await page.getByRole("button", { name: /Germany/ }).click();
+    await expect(page.locator("text=CIF Hamburg")).toBeVisible();
+
+    // Verify mobile viewport (390x844) has zero horizontal overflow & working mobile menu
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const mobileOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(mobileOverflow).toBe(false);
+    await page.locator('button[aria-label="Open menu"]').click();
+    await expect(page.locator('a:has-text("Export Products")').first()).toBeVisible();
+
+    // Reset to desktop for remaining SEO assertions
+    await page.setViewportSize({ width: 1280, height: 800 });
 
     // Product detail page via direct SEO URL
     await page.goto("/products/indian-black-pepper");
@@ -87,7 +113,7 @@ test.describe("End-to-End B2B Commercial Journey", () => {
     await expect(supplierPage).toHaveURL(/\/dashboard\/supplier/);
 
     // Switch to Products tab & add product
-    await supplierPage.click('button:has-text("Products")');
+    await supplierPage.locator('main button:has-text("Products (")').click();
     await supplierPage.fill("#p-name", productName);
     await supplierPage.fill("#p-grade", "TGEB 570 g/L");
     await supplierPage.fill(

@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/env";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { MainShell } from "@/components/layout/main-shell";
 import { JsonLd } from "@/components/seo/json-ld";
 
 const inter = Inter({
@@ -68,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={orgJsonLd} />
         <JsonLd data={siteJsonLd} />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <MainShell>{children}</MainShell>
         <Footer />
       </body>
     </html>

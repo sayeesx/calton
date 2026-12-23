@@ -293,7 +293,7 @@ export default async function BuyersDiscoveryPage({ searchParams }: Props) {
                       <Globe className="h-3.5 w-3.5" /> Website
                     </a>
                     {imp.verificationStatus === "verified" && (
-                      <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                      <span className="inline-flex items-center gap-1 text-blue-600 font-medium">
                         <ShieldCheck className="h-3.5 w-3.5" /> Verified Entity
                       </span>
                     )}

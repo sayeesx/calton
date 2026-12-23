@@ -15,10 +15,9 @@ description: Mandatory engineering, security, anti-AI-slop, and verification rul
    - Maintain a clean modular monolith in Next.js 15 App Router + PostgreSQL 16 + Drizzle ORM.
    - Server Components by default; Client Components only for interactive leaves.
    - Do not add Redis, Kafka, Kubernetes, or microservices without proven need.
-5. **Anti-AI-Slop UI**:
-   - Restrained institutional B2B design (Deep Forest Green `#143D2B`, Navy `#0F1F33`, Muted Emerald `#1F7A54`, Inter font).
-   - No unnecessary gradients, glassmorphism, decorative animations, or bloated marketing copy.
-   - Include loading, empty, error, and success states on every interactive workflow.
+5. **Wezten Blue Design System**:
+   - Shopify-inspired high-contrast B2B design using Electric Blue (`#2563EB`), Royal Blue (`#1D4ED8`), Sky Blue (`#38BDF8`), Deep Ocean (`#041229`), and Black (`#000000`) with Inter font (zero green accents).
+   - Respect `prefers-reduced-motion`, keep public routes brutally optimized for desktop and mobile browsers, and include loading, empty, error, and success states on every interactive workflow.
 6. **Verification Gate**:
    - Never ignore TypeScript errors or disable security checks to pass a build.
    - Verify changes with `npm run typecheck`, `npm run test`, and `npm run build` (plus `npm run test:e2e` for UI/workflow changes).

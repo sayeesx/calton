@@ -95,7 +95,7 @@ export function EnquiryTrigger({
 
   if (sent) {
     return (
-      <div className="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900 space-y-2">
+      <div className="rounded-md border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900 space-y-2">
         <p className="font-medium">Enquiry sent to {supplierName}.</p>
         <Link
           href="/dashboard/buyer?tab=messages"

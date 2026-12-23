@@ -1,71 +1,84 @@
 import Link from "next/link";
 import { Globe2 } from "lucide-react";
 import { SITE_NAME } from "@/lib/env";
+import { WeztenLogo } from "./wezten-logo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-navy-900 text-slate-300 mt-auto">
-      <div className="container-page py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center gap-2.5 text-white font-semibold">
-              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-forest-600 text-white">
-                <Globe2 className="h-4 w-4" />
-              </span>
-              <span>{SITE_NAME}</span>
+    <footer className="bg-black text-slate-300 mt-auto border-t border-white/10">
+      <div className="container-page py-16 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
+          {/* Brand Column (exact Shopify footer left column style) */}
+          <div className="lg:col-span-1 flex flex-col justify-between gap-6">
+            <Link href="/" aria-label={SITE_NAME}>
+              <WeztenLogo variant="white" showWordmark={false} />
             </Link>
-            <p className="mt-3 max-w-sm text-sm text-slate-400 leading-relaxed">
-              Asset-light global agricultural B2B marketplace connecting Indian exporters,
-              processors, and FPOs with international buyers across the UAE, Saudi Arabia,
-              Germany, and the Netherlands.
-            </p>
-            <p className="mt-4 text-xs text-slate-500">
-              We facilitate direct B2B discovery, RFQs, and trade intelligence. We do not own
-              physical inventory, farms, or logistics assets.
+            <p className="text-xs text-slate-400 leading-relaxed max-w-[210px]">
+              Asset-light global agricultural B2B marketplace connecting India with the UAE, Saudi
+              Arabia, Germany, and the Netherlands.
             </p>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Commodities
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/categories/spices" className="hover:text-white">Indian Spices</Link></li>
-              <li><Link href="/categories/coconut-products" className="hover:text-white">Coconut Products</Link></li>
-              <li><Link href="/categories/cashew" className="hover:text-white">Cashew Kernels & RCN</Link></li>
-              <li><Link href="/products" className="hover:text-white">All Export Products</Link></li>
+            <h3 className="text-sm font-semibold text-white">{SITE_NAME}</h3>
+            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+              <li><Link href="/about" className="hover:text-white transition-colors">What is {SITE_NAME}?</Link></li>
+              <li><Link href="/products" className="hover:text-white transition-colors">Product Marketplace</Link></li>
+              <li><Link href="/suppliers" className="hover:text-white transition-colors">Verified Suppliers</Link></li>
+              <li><Link href="/buyers" className="hover:text-white transition-colors">Importer Discovery</Link></li>
+              <li><Link href="/trade-intelligence" className="hover:text-white transition-colors">Trade Intelligence</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Trade Corridors
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/suppliers/india/spice-exporters" className="hover:text-white">India Spice Exporters</Link></li>
-              <li><Link href="/buyers/uae/black-pepper-importers" className="hover:text-white">UAE Black Pepper Importers</Link></li>
-              <li><Link href="/buyers/germany/cashew-importers" className="hover:text-white">Germany Cashew Importers</Link></li>
-              <li><Link href="/buyers/netherlands/coconut-product-importers" className="hover:text-white">Netherlands Coconut Importers</Link></li>
-              <li><Link href="/trade-intelligence" className="hover:text-white">Trade Intelligence</Link></li>
+            <h3 className="text-sm font-semibold text-white">Commodities</h3>
+            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+              <li><Link href="/categories/spices" className="hover:text-white transition-colors">Indian Spices</Link></li>
+              <li><Link href="/categories/coconut-products" className="hover:text-white transition-colors">Coconut Products</Link></li>
+              <li><Link href="/categories/cashew" className="hover:text-white transition-colors">Cashew Kernels</Link></li>
+              <li><Link href="/products/indian-black-pepper" className="hover:text-white transition-colors">Black Pepper MG1</Link></li>
+              <li><Link href="/products/indian-cashew-kernels" className="hover:text-white transition-colors">Cashew W320</Link></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
-              Company & Resources
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li><Link href="/guides" className="hover:text-white">Export Documentation Guides</Link></li>
-              <li><Link href="/about" className="hover:text-white">About {SITE_NAME}</Link></li>
-              <li><Link href="/contact" className="hover:text-white">Contact & Verification</Link></li>
-              <li><Link href="/register" className="hover:text-white">Supplier & Buyer Registration</Link></li>
+            <h3 className="text-sm font-semibold text-white">Corridors</h3>
+            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+              <li><Link href="/suppliers/india/spice-exporters" className="hover:text-white transition-colors">India Spice Exporters</Link></li>
+              <li><Link href="/buyers/uae/black-pepper-importers" className="hover:text-white transition-colors">UAE Importers</Link></li>
+              <li><Link href="/buyers/germany/cashew-importers" className="hover:text-white transition-colors">Germany Importers</Link></li>
+              <li><Link href="/buyers/netherlands/coconut-product-importers" className="hover:text-white transition-colors">Netherlands Importers</Link></li>
+              <li><Link href="/trade-intelligence/india/black-pepper" className="hover:text-white transition-colors">India Pepper Analytics</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold text-white">Resources &amp; Portals</h3>
+            <ul className="mt-4 space-y-3 text-sm text-slate-400">
+              <li><Link href="/guides" className="hover:text-white transition-colors">Export Documentation Guides</Link></li>
+              <li><Link href="/register?role=supplier" className="hover:text-white transition-colors">Supplier Onboarding</Link></li>
+              <li><Link href="/register?role=buyer" className="hover:text-white transition-colors">Buyer RFQ Registration</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Verification Support</Link></li>
+              <li><Link href="/login" className="hover:text-white transition-colors">Portal Sign In</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-navy-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>&copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.</p>
-          <p>Launch markets: India → UAE, Saudi Arabia, Germany, Netherlands</p>
+        {/* Bottom Hairline Bar (exact Shopify footer bottom row) */}
+        <div className="mt-14 border-t border-white/15 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <span className="inline-flex items-center gap-1.5 text-white font-medium">
+              <Globe2 className="h-3.5 w-3.5 text-sky-400" />
+              India | English
+            </span>
+            <Link href="/about" className="hover:text-white transition-colors">About</Link>
+            <Link href="/contact" className="hover:text-white transition-colors">Verification Policy</Link>
+            <Link href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</Link>
+            <Link href="/guides" className="hover:text-white transition-colors">Compliance Guides</Link>
+          </div>
+          <p className="text-slate-500">
+            &copy; {new Date().getFullYear()} {SITE_NAME}. Asset-light agricultural B2B network.
+          </p>
         </div>
       </div>
     </footer>

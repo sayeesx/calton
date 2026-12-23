@@ -156,7 +156,7 @@ export function PlatformShowcase({
                         href={`/suppliers/${p.companySlug}`}
                         className="inline-flex items-center gap-1 text-neutral-300 hover:text-white truncate max-w-[165px]"
                       >
-                        <ShieldCheck className="h-3.5 w-3.5 text-[#0D99FF] shrink-0" />
+                        <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5 text-white shrink-0" />
                         <span className="truncate">{p.companyName}</span>
                       </Link>
                       <span className="font-mono text-neutral-200 shrink-0">

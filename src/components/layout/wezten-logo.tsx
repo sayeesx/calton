@@ -31,7 +31,7 @@ export function WeztenLogo({
         />
       </svg>
       {showWordmark && (
-        <span className="text-[21px] font-bold tracking-tight lowercase italic text-white">
+        <span className="text-[21px] font-bold tracking-tight lowercase text-white">
           wezten
         </span>
       )}

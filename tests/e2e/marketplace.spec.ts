@@ -14,6 +14,21 @@ test.describe("SEO, Public Pages & Access Control", () => {
     expect(videoRes.status()).toBe(200);
     expect(videoRes.headers()["cache-control"]).toContain("immutable");
     await expect(page.locator("text=Munnar Spice Estates")).toHaveCount(0);
+    await expect(
+      page.locator('[aria-label="Live international agricultural market prices"]')
+    ).toBeVisible();
+
+    // Verify realtime market prices & trade routes APIs
+    const marketRes = await request.get("/api/market-prices");
+    expect(marketRes.status()).toBe(200);
+    const marketJson = await marketRes.json();
+    expect(Array.isArray(marketJson.items) && marketJson.items.length > 0).toBe(true);
+
+    const routesRes = await request.get("/api/trade/routes");
+    expect(routesRes.status()).toBe(200);
+    const routesJson = await routesRes.json();
+    expect(Array.isArray(routesJson.routes) && routesJson.routes.length > 0).toBe(true);
+
     await expect(page.locator("text=Grow around the world")).toBeVisible();
     await expect(page.locator("text=Rock steady.")).toBeVisible();
 
@@ -25,7 +40,16 @@ test.describe("SEO, Public Pages & Access Control", () => {
 
     // Interactive corridor switcher test (click Germany DE)
     await page.getByRole("button", { name: /Germany/ }).click();
-    await expect(page.locator("text=CIF Hamburg")).toBeVisible();
+    await expect(page.getByText("CIF Hamburg · EUR / USD")).toBeVisible();
+
+    // Verify redesigned /products catalog grid & card controls
+    await page.goto("/products");
+    await expect(page.locator("h1")).toContainText("Agricultural Products");
+    await expect(page.locator('a[aria-label^="Inspect and enquire about "]').first()).toBeVisible();
+    const productsDesktopOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+    );
+    expect(productsDesktopOverflow).toBe(false);
 
     // Verify mobile viewport (390x844) has zero horizontal overflow & working mobile menu
     await page.setViewportSize({ width: 390, height: 844 });

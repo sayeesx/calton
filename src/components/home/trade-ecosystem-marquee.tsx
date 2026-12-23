@@ -96,7 +96,7 @@ export function TradeEcosystemMarquee() {
               key={`std-${idx}-${name}`}
               className="flex items-center gap-3.5 shrink-0 rounded-2xl bg-[#0D1015] px-4 py-3.5 ring-1 ring-white/[0.08] hover:ring-[#0D99FF]/50 transition-all select-none min-w-[195px]"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0D99FF]/12 text-[#0D99FF] shrink-0">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white shrink-0">
                 <Icon strokeWidth={1.75} className="h-4.5 w-4.5" />
               </span>
               <div className="min-w-0">

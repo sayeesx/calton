@@ -154,7 +154,7 @@ export function ShopifyHero({
                 onSubmit={handleSearch}
                 className="flex items-center gap-2 rounded-full border border-white/40 bg-black/85 p-1.5 pl-4 backdrop-blur-xl shadow-2xl w-full sm:w-[370px]"
               >
-                <Search className="h-4 w-4 text-[#0D99FF] shrink-0" />
+                <Search className="h-4 w-4 text-white shrink-0" />
                 <input
                   type="search"
                   autoFocus

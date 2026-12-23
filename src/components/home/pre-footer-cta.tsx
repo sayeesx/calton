@@ -40,7 +40,7 @@ export function PreFooterCta() {
           {STEPS.map(({ Icon, title, desc }, idx) => (
             <Reveal key={title} delayMs={idx * 70}>
               <div className="h-full rounded-2xl bg-[#0D1015] p-6 ring-1 ring-white/[0.08] hover:ring-[#0D99FF]/50 transition-all">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0D99FF]/12 text-[#0D99FF]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white">
                   <Icon strokeWidth={1.75} className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-medium text-white">{title}</h3>

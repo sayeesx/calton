@@ -242,7 +242,7 @@ export function GrowGlobalSection() {
 
                 <div className="hidden xl:flex flex-col gap-2.5 text-xs text-neutral-300">
                   <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-0.5">
-                    <FileCheck2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF]" />
+                    <FileCheck2 strokeWidth={1.75} className="h-3.5 w-3.5 text-white" />
                     Compliance
                   </div>
                   {[
@@ -253,7 +253,7 @@ export function GrowGlobalSection() {
                     "Lab MRL Report",
                   ].map((item, i) => (
                     <div key={item} className="flex items-center gap-2">
-                      <span className="flex h-4 w-4 items-center justify-center rounded bg-white text-[#0D99FF]">
+                      <span className="flex h-4 w-4 items-center justify-center rounded bg-white/15 text-white">
                         <Check strokeWidth={2.5} className="h-3 w-3" />
                       </span>
                       <span className={i === 1 ? "rounded-md bg-white px-2.5 py-1 font-semibold text-navy-900" : ""}>

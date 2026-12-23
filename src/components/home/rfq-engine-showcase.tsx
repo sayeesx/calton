@@ -31,7 +31,7 @@ export function RfqEngineShowcase({
               <div className="grid grid-cols-2 gap-8 border-t border-white/10 pt-6">
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-neutral-400">
-                    <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF]" />
+                    <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5 text-white" />
                     Launch Corridors
                   </p>
                   <p className="mt-2 text-5xl sm:text-6xl font-light tracking-tight text-white">
@@ -41,7 +41,7 @@ export function RfqEngineShowcase({
                 </div>
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-neutral-400">
-                    <FileSpreadsheet strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF]" />
+                    <FileSpreadsheet strokeWidth={1.75} className="h-3.5 w-3.5 text-white" />
                     HS Classifications
                   </p>
                   <p className="mt-2 text-5xl sm:text-6xl font-light tracking-tight text-white">

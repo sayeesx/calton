@@ -120,7 +120,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       href="/about"
                       className="flex items-start gap-3 rounded-xl p-3 hover:bg-white/[0.06] transition-colors"
                     >
-                      <Globe strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF] shrink-0 mt-0.5" />
+                      <Globe strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-medium text-white">Asset-Light Global Network</p>
                         <p className="text-xs text-neutral-400 mt-0.5">
@@ -132,7 +132,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       href="/guides"
                       className="flex items-start gap-3 rounded-xl p-3 hover:bg-white/[0.06] transition-colors"
                     >
-                      <BookOpen strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF] shrink-0 mt-0.5" />
+                      <BookOpen strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-medium text-white">Export Compliance Guides</p>
                         <p className="text-xs text-neutral-400 mt-0.5">
@@ -144,7 +144,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       href="/contact"
                       className="flex items-start gap-3 rounded-xl p-3 hover:bg-white/[0.06] transition-colors"
                     >
-                      <ShieldCheck strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF] shrink-0 mt-0.5" />
+                      <ShieldCheck strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-medium text-white">Verification &amp; Trust Desk</p>
                         <p className="text-xs text-neutral-400 mt-0.5">
@@ -181,13 +181,13 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                     className="col-span-2 flex items-center justify-between rounded-xl bg-white/[0.06] p-3 hover:bg-white/[0.1] transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <Boxes strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF]" />
+                      <Boxes strokeWidth={1.75} className="h-4 w-4 text-white" />
                       <div>
                         <p className="text-sm font-medium text-white">All Export Products</p>
                         <p className="text-xs text-neutral-400">Filter by HS code, grade &amp; MOQ</p>
                       </div>
                     </div>
-                    <ArrowRight strokeWidth={1.75} className="h-4 w-4 text-[#0D99FF]" />
+                    <ArrowRight strokeWidth={1.75} className="h-4 w-4 text-white" />
                   </Link>
                   <Link href="/categories/spices" className="rounded-xl p-3 hover:bg-white/[0.06] transition-colors">
                     <p className="text-sm font-medium text-white">Indian Spices</p>
@@ -298,19 +298,19 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
         <div className="lg:hidden bg-black px-5 py-6 space-y-5 max-h-[calc(100dvh-68px)] overflow-y-auto">
           <div className="space-y-1">
             <Link href="/products" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <Package strokeWidth={1.75} className="h-5 w-5 text-[#0D99FF]" /> Export Products
+              <Package strokeWidth={1.75} className="h-5 w-5 text-white" /> Export Products
             </Link>
             <Link href="/suppliers" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <Building2 strokeWidth={1.75} className="h-5 w-5 text-[#0D99FF]" /> Verified Suppliers
+              <Building2 strokeWidth={1.75} className="h-5 w-5 text-white" /> Verified Suppliers
             </Link>
             <Link href="/buyers" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <Compass strokeWidth={1.75} className="h-5 w-5 text-[#0D99FF]" /> Importer Discovery
+              <Compass strokeWidth={1.75} className="h-5 w-5 text-white" /> Importer Discovery
             </Link>
             <Link href="/trade-intelligence" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <BarChart3 strokeWidth={1.75} className="h-5 w-5 text-[#0D99FF]" /> Trade Intelligence
+              <BarChart3 strokeWidth={1.75} className="h-5 w-5 text-white" /> Trade Intelligence
             </Link>
             <Link href="/guides" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <Ship strokeWidth={1.75} className="h-5 w-5 text-[#0D99FF]" /> Export Guides
+              <Ship strokeWidth={1.75} className="h-5 w-5 text-white" /> Export Guides
             </Link>
           </div>
 

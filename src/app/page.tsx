@@ -3,6 +3,7 @@ import path from "path";
 import { eq, and, desc, sql } from "drizzle-orm";
 import { withRlsContext, adminDb } from "@/db";
 import { products, productCategories, companies, hsCodes } from "@/db/schema";
+import { MarketPriceTicker } from "@/components/home/market-price-ticker";
 import { ShopifyHero } from "@/components/home/shopify-hero";
 import { PlatformShowcase } from "@/components/home/platform-showcase";
 import { GrowGlobalSection } from "@/components/home/grow-global-section";
@@ -81,7 +82,12 @@ export default async function HomePage() {
 
   return (
     <div className="bg-black text-white">
-      {/* Section 1: Full-Bleed Cinematic Hero Video Reel + Rotating Headline */}
+      {/* Real-time International Commodity Price Ticker directly below fixed 68px navbar */}
+      <div className="pt-[68px]">
+        <MarketPriceTicker />
+      </div>
+
+      {/* Section 1: Raw Unfiltered Cinematic Hero Video Reel + Rotating Headline */}
       <ShopifyHero hasWebm={hasWebm} hasMp4={hasMp4} />
 
       {/* Section 2: "The one trade platform behind it all" + Interactive Commodity Showcase */}
@@ -90,19 +96,19 @@ export default async function HomePage() {
         verifiedSupplierCount={verifiedSupplierCount}
       />
 
-      {/* Section 3: "Grow around the world" + Deep Blue Interactive Corridor Map */}
+      {/* Section 3: "Grow around the world" + Real Flag Corridor Switcher */}
       <GrowGlobalSection />
 
-      {/* Section 4: "Built for every standard & data source" + Multi-Row Animated Marquee */}
+      {/* Section 4: "Built for every standard & data source" + Real Flags & White Lucide Marquee */}
       <TradeEcosystemMarquee />
 
-      {/* Section 5: "There's no better place for global agri trade" + Floating RFQ Engine */}
+      {/* Section 5: "There's no better place for global agri trade" + RFQ Engine */}
       <RfqEngineShowcase hsCodeCount={hsCount} categoryCount={categoryCount} />
 
-      {/* Section 6: "Rock steady. Blazing fast." + Interactive 3D Rotating Blue Globe */}
+      {/* Section 6: "Rock steady. Blazing fast." + Real-Time 3D Day/Night Earth Globe */}
       <BlueGlobeSection />
 
-      {/* Section 7: "Start trading in no time" + White Pill CTA */}
+      {/* Section 7: "Start trading in no time" + Pre-Footer CTA */}
       <PreFooterCta />
     </div>
   );

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
 import landAtlas from "world-atlas/land-50m.json";
+import type { LiveTradeRoute } from "@/app/api/trade/routes/route";
 
 interface GeoCoord {
   lat: number;
@@ -13,85 +14,77 @@ interface GeoCoord {
 }
 
 const CITY_CLUSTERS: GeoCoord[] = [
-  // India supply corridors
-  { lat: 9.93, lon: 76.26, weight: 1.4 }, // Kochi
-  { lat: 11.25, lon: 75.78, weight: 0.9 }, // Kozhikode
-  { lat: 19.07, lon: 72.87, weight: 1.8 }, // Mumbai
-  { lat: 18.52, lon: 73.85, weight: 1.1 }, // Pune
-  { lat: 21.17, lon: 72.83, weight: 1.1 }, // Surat
-  { lat: 23.02, lon: 72.57, weight: 1.2 }, // Ahmedabad
-  { lat: 28.61, lon: 77.2, weight: 1.7 }, // Delhi NCR
-  { lat: 12.97, lon: 77.59, weight: 1.4 }, // Bengaluru
-  { lat: 13.08, lon: 80.27, weight: 1.3 }, // Chennai
-  { lat: 17.38, lon: 78.48, weight: 1.2 }, // Hyderabad
-  { lat: 22.57, lon: 88.36, weight: 1.3 }, // Kolkata
-  // Middle East / GCC
-  { lat: 25.2, lon: 55.27, weight: 1.7 }, // Dubai
-  { lat: 24.45, lon: 54.37, weight: 1.1 }, // Abu Dhabi
-  { lat: 24.71, lon: 46.67, weight: 1.5 }, // Riyadh
-  { lat: 21.48, lon: 39.19, weight: 1.4 }, // Jeddah
-  { lat: 26.42, lon: 50.08, weight: 1.0 }, // Dammam
-  { lat: 25.28, lon: 51.53, weight: 1.1 }, // Doha
-  { lat: 29.37, lon: 47.97, weight: 1.0 }, // Kuwait
-  // Europe & UK (high-density golden urban belt)
-  { lat: 51.5, lon: -0.12, weight: 2.0 }, // London
-  { lat: 53.48, lon: -2.24, weight: 1.4 }, // Manchester
-  { lat: 52.48, lon: -1.89, weight: 1.2 }, // Birmingham
-  { lat: 55.86, lon: -4.25, weight: 1.0 }, // Glasgow
-  { lat: 53.34, lon: -6.26, weight: 1.0 }, // Dublin
-  { lat: 51.92, lon: 4.47, weight: 1.8 }, // Rotterdam
-  { lat: 52.36, lon: 4.9, weight: 1.6 }, // Amsterdam
-  { lat: 50.85, lon: 4.35, weight: 1.5 }, // Brussels
-  { lat: 53.55, lon: 9.99, weight: 1.7 }, // Hamburg
-  { lat: 52.52, lon: 13.4, weight: 1.5 }, // Berlin
-  { lat: 51.22, lon: 6.77, weight: 1.5 }, // Ruhr / Dusseldorf
-  { lat: 50.11, lon: 8.68, weight: 1.5 }, // Frankfurt
-  { lat: 48.13, lon: 11.58, weight: 1.3 }, // Munich
-  { lat: 48.85, lon: 2.35, weight: 1.8 }, // Paris
-  { lat: 45.76, lon: 4.83, weight: 1.1 }, // Lyon
-  { lat: 43.29, lon: 5.36, weight: 1.1 }, // Marseille
-  { lat: 45.46, lon: 9.19, weight: 1.7 }, // Milan / Po Valley
-  { lat: 41.9, lon: 12.49, weight: 1.3 }, // Rome
-  { lat: 40.85, lon: 14.26, weight: 1.1 }, // Naples
-  { lat: 40.41, lon: -3.7, weight: 1.4 }, // Madrid
-  { lat: 41.38, lon: 2.17, weight: 1.3 }, // Barcelona
-  { lat: 38.72, lon: -9.13, weight: 1.1 }, // Lisbon
-  { lat: 48.2, lon: 16.37, weight: 1.2 }, // Vienna
-  { lat: 50.07, lon: 14.43, weight: 1.1 }, // Prague
-  { lat: 52.22, lon: 21.01, weight: 1.2 }, // Warsaw
-  { lat: 41.0, lon: 28.97, weight: 1.5 }, // Istanbul
-  { lat: 37.98, lon: 23.72, weight: 1.0 }, // Athens
-  { lat: 30.04, lon: 31.23, weight: 1.5 }, // Cairo / Nile
-  { lat: 36.75, lon: 3.05, weight: 1.0 }, // Algiers
-  { lat: 33.57, lon: -7.58, weight: 1.0 }, // Casablanca
+  // India
+  { lat: 9.93, lon: 76.26, weight: 1.4 },
+  { lat: 11.25, lon: 75.78, weight: 0.9 },
+  { lat: 19.07, lon: 72.87, weight: 1.8 },
+  { lat: 18.52, lon: 73.85, weight: 1.1 },
+  { lat: 21.17, lon: 72.83, weight: 1.1 },
+  { lat: 23.02, lon: 72.57, weight: 1.2 },
+  { lat: 28.61, lon: 77.2, weight: 1.7 },
+  { lat: 12.97, lon: 77.59, weight: 1.4 },
+  { lat: 13.08, lon: 80.27, weight: 1.3 },
+  { lat: 17.38, lon: 78.48, weight: 1.2 },
+  { lat: 22.57, lon: 88.36, weight: 1.3 },
+  // GCC
+  { lat: 25.2, lon: 55.27, weight: 1.7 },
+  { lat: 24.45, lon: 54.37, weight: 1.1 },
+  { lat: 24.71, lon: 46.67, weight: 1.5 },
+  { lat: 21.48, lon: 39.19, weight: 1.4 },
+  { lat: 26.42, lon: 50.08, weight: 1.0 },
+  { lat: 25.28, lon: 51.53, weight: 1.1 },
+  { lat: 29.37, lon: 47.97, weight: 1.0 },
+  // Europe & UK
+  { lat: 51.5, lon: -0.12, weight: 2.0 },
+  { lat: 53.48, lon: -2.24, weight: 1.4 },
+  { lat: 52.48, lon: -1.89, weight: 1.2 },
+  { lat: 55.86, lon: -4.25, weight: 1.0 },
+  { lat: 53.34, lon: -6.26, weight: 1.0 },
+  { lat: 51.92, lon: 4.47, weight: 1.8 },
+  { lat: 52.36, lon: 4.9, weight: 1.6 },
+  { lat: 50.85, lon: 4.35, weight: 1.5 },
+  { lat: 53.55, lon: 9.99, weight: 1.7 },
+  { lat: 52.52, lon: 13.4, weight: 1.5 },
+  { lat: 51.22, lon: 6.77, weight: 1.5 },
+  { lat: 50.11, lon: 8.68, weight: 1.5 },
+  { lat: 48.13, lon: 11.58, weight: 1.3 },
+  { lat: 48.85, lon: 2.35, weight: 1.8 },
+  { lat: 45.76, lon: 4.83, weight: 1.1 },
+  { lat: 43.29, lon: 5.36, weight: 1.1 },
+  { lat: 45.46, lon: 9.19, weight: 1.7 },
+  { lat: 41.9, lon: 12.49, weight: 1.3 },
+  { lat: 40.85, lon: 14.26, weight: 1.1 },
+  { lat: 40.41, lon: -3.7, weight: 1.4 },
+  { lat: 41.38, lon: 2.17, weight: 1.3 },
+  { lat: 38.72, lon: -9.13, weight: 1.1 },
+  { lat: 48.2, lon: 16.37, weight: 1.2 },
+  { lat: 50.07, lon: 14.43, weight: 1.1 },
+  { lat: 52.22, lon: 21.01, weight: 1.2 },
+  { lat: 41.0, lon: 28.97, weight: 1.5 },
+  { lat: 37.98, lon: 23.72, weight: 1.0 },
+  { lat: 30.04, lon: 31.23, weight: 1.5 },
+  { lat: 36.75, lon: 3.05, weight: 1.0 },
+  { lat: 33.57, lon: -7.58, weight: 1.0 },
   // Americas & APAC
-  { lat: 40.71, lon: -74.0, weight: 2.0 }, // New York
-  { lat: 42.36, lon: -71.05, weight: 1.4 }, // Boston
-  { lat: 38.9, lon: -77.03, weight: 1.4 }, // Washington
-  { lat: 41.87, lon: -87.62, weight: 1.5 }, // Chicago
-  { lat: 43.65, lon: -79.38, weight: 1.4 }, // Toronto
-  { lat: 34.05, lon: -118.24, weight: 1.6 }, // Los Angeles
-  { lat: 1.35, lon: 103.81, weight: 1.5 }, // Singapore
-  { lat: 35.67, lon: 139.65, weight: 1.8 }, // Tokyo
-  { lat: 22.31, lon: 114.16, weight: 1.5 }, // Hong Kong
-  { lat: -23.55, lon: -46.63, weight: 1.4 }, // Sao Paulo
+  { lat: 40.71, lon: -74.0, weight: 2.0 },
+  { lat: 42.36, lon: -71.05, weight: 1.4 },
+  { lat: 38.9, lon: -77.03, weight: 1.4 },
+  { lat: 41.87, lon: -87.62, weight: 1.5 },
+  { lat: 43.65, lon: -79.38, weight: 1.4 },
+  { lat: 34.05, lon: -118.24, weight: 1.6 },
+  { lat: 1.35, lon: 103.81, weight: 1.5 },
+  { lat: 35.67, lon: 139.65, weight: 1.8 },
+  { lat: 22.31, lon: 114.16, weight: 1.5 },
+  { lat: -23.55, lon: -46.63, weight: 1.4 },
 ];
 
-// Trade corridor 3D arcs [origin, destination, arcPeakFactor]
-const TRADE_ARCS: Array<[GeoCoord, GeoCoord, number]> = [
-  [{ lat: 9.93, lon: 76.26 }, { lat: 25.2, lon: 55.27 }, 0.16], // Kochi -> Dubai
-  [{ lat: 19.07, lon: 72.87 }, { lat: 24.71, lon: 46.67 }, 0.18], // Mumbai -> Riyadh
-  [{ lat: 9.93, lon: 76.26 }, { lat: 53.55, lon: 9.99 }, 0.28], // Kochi -> Hamburg
-  [{ lat: 19.07, lon: 72.87 }, { lat: 51.92, lon: 4.47 }, 0.3], // Mumbai -> Rotterdam
-  [{ lat: 28.61, lon: 77.2 }, { lat: 51.5, lon: -0.12 }, 0.27], // Delhi -> London
-  [{ lat: 13.08, lon: 80.27 }, { lat: 1.35, lon: 103.81 }, 0.16], // Chennai -> Singapore
-  [{ lat: 51.92, lon: 4.47 }, { lat: 40.71, lon: -74.0 }, 0.26], // Rotterdam -> New York
-  [{ lat: 53.55, lon: 9.99 }, { lat: 40.71, lon: -74.0 }, 0.28], // Hamburg -> New York
-  [{ lat: 51.5, lon: -0.12 }, { lat: 25.2, lon: 55.27 }, 0.24], // London -> Dubai
-  [{ lat: 25.2, lon: 55.27 }, { lat: 51.92, lon: 4.47 }, 0.22], // Dubai -> Rotterdam
-  [{ lat: 21.48, lon: 39.19 }, { lat: 45.46, lon: 9.19 }, 0.18], // Jeddah -> Milan
-  [{ lat: 51.5, lon: -0.12 }, { lat: 43.65, lon: -79.38 }, 0.25], // London -> Toronto
-  [{ lat: 19.07, lon: 72.87 }, { lat: 35.67, lon: 139.65 }, 0.25], // Mumbai -> Tokyo
+const FALLBACK_ROUTES: LiveTradeRoute[] = [
+  { id: "fb-1", from: { lat: 9.93, lon: 76.26, label: "Kochi" }, to: { lat: 25.2, lon: 55.27, label: "Dubai" }, commodity: "Black Pepper", altitude: 0.16, isLiveRfq: false },
+  { id: "fb-2", from: { lat: 19.07, lon: 72.87, label: "Mumbai" }, to: { lat: 24.71, lon: 46.67, label: "Riyadh" }, commodity: "Cardamom", altitude: 0.18, isLiveRfq: false },
+  { id: "fb-3", from: { lat: 9.93, lon: 76.26, label: "Kochi" }, to: { lat: 53.55, lon: 9.99, label: "Hamburg" }, commodity: "Cashew W320", altitude: 0.28, isLiveRfq: false },
+  { id: "fb-4", from: { lat: 19.07, lon: 72.87, label: "Mumbai" }, to: { lat: 51.92, lon: 4.47, label: "Rotterdam" }, commodity: "Coconut", altitude: 0.3, isLiveRfq: false },
+  { id: "fb-5", from: { lat: 28.61, lon: 77.2, label: "Delhi" }, to: { lat: 51.5, lon: -0.12, label: "London" }, commodity: "Spices", altitude: 0.27, isLiveRfq: false },
+  { id: "fb-6", from: { lat: 51.92, lon: 4.47, label: "Rotterdam" }, to: { lat: 40.71, lon: -74.0, label: "New York" }, commodity: "Spices", altitude: 0.26, isLiveRfq: false },
 ];
 
 const GLOBE_RADIUS = 0.86;
@@ -106,6 +99,21 @@ function latLonToVector3(lat: number, lon: number, radius = GLOBE_RADIUS): THREE
   );
 }
 
+/**
+ * Computes real-time astronomical subsolar unit vector in Earth-local space from UTC time.
+ * Produces authentic live day/night hemispheres matching where the Sun is right now.
+ */
+function getRealTimeSunLocalDir(date: Date): THREE.Vector3 {
+  const startOfYear = new Date(Date.UTC(date.getUTCFullYear(), 0, 0));
+  const dayOfYear = (date.getTime() - startOfYear.getTime()) / 86400000;
+  // Approximate solar declination in degrees (-23.44 to +23.44)
+  const declinationDeg = -23.44 * Math.cos(((2 * Math.PI) / 365) * (dayOfYear + 10));
+  const utcHours = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;
+  // Subsolar longitude: 0° at 12:00 UTC, moves west at 15°/hour
+  const subsolarLonDeg = (12 - utcHours) * 15;
+  return latLonToVector3(declinationDeg, subsolarLonDeg, 1).normalize();
+}
+
 function createSoftGlowSpriteTexture(): THREE.CanvasTexture {
   const size = 64;
   const canvas = document.createElement("canvas");
@@ -114,8 +122,8 @@ function createSoftGlowSpriteTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d")!;
   const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   g.addColorStop(0, "rgba(255, 255, 255, 1)");
-  g.addColorStop(0.25, "rgba(220, 240, 255, 0.85)");
-  g.addColorStop(0.6, "rgba(13, 153, 255, 0.28)");
+  g.addColorStop(0.28, "rgba(235, 244, 255, 0.82)");
+  g.addColorStop(0.62, "rgba(13, 153, 255, 0.18)");
   g.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
@@ -160,7 +168,6 @@ function buildEarthTextures(): {
   }
   lctx.fill();
 
-  // Golden city-lights canvas masked strictly to real land polygons
   const lightsCanvas = document.createElement("canvas");
   lightsCanvas.width = W;
   lightsCanvas.height = H;
@@ -223,11 +230,13 @@ function buildEarthTextures(): {
 
 const EARTH_VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
+  varying vec3 vNormalLocal;
   varying vec3 vNormalWorld;
   varying vec3 vViewDir;
 
   void main() {
     vUv = uv;
+    vNormalLocal = normalize(normal);
     vec4 worldPos = modelMatrix * vec4(position, 1.0);
     vNormalWorld = normalize(mat3(modelMatrix) * normal);
     vViewDir = normalize(cameraPosition - worldPos.xyz);
@@ -235,13 +244,14 @@ const EARTH_VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-// Shopify-style stippled day/night Earth shader in Figma Blue (#0D99FF) + Golden City Lights
+// Real-time astronomical Day/Night shader in Figma Blue + Golden City Lights + Reduced Ozone Rim
 const EARTH_FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uLandTex;
   uniform sampler2D uLightsTex;
-  uniform vec3 uSunDir;
+  uniform vec3 uSunLocalDir;
 
   varying vec2 vUv;
+  varying vec3 vNormalLocal;
   varying vec3 vNormalWorld;
   varying vec3 vViewDir;
 
@@ -252,49 +262,48 @@ const EARTH_FRAGMENT_SHADER = /* glsl */ `
   }
 
   void main() {
-    vec3 N = normalize(vNormalWorld);
+    vec3 Nlocal = normalize(vNormalLocal);
+    vec3 Nworld = normalize(vNormalWorld);
     vec3 V = normalize(vViewDir);
-    vec3 L = normalize(uSunDir);
+    vec3 Llocal = normalize(uSunLocalDir);
 
     float landMask = texture2D(uLandTex, vUv).r;
     vec3 cityLights = texture2D(uLightsTex, vUv).rgb;
 
-    float ndotl = dot(N, L);
-    float dayFactor = smoothstep(-0.15, 0.45, ndotl);
-    float nightFactor = 1.0 - smoothstep(-0.24, 0.24, ndotl);
+    // True astronomical day/night factor in Earth-fixed coordinates
+    float ndotl = dot(Nlocal, Llocal);
+    float dayFactor = smoothstep(-0.14, 0.28, ndotl);
+    float nightFactor = 1.0 - smoothstep(-0.18, 0.16, ndotl);
+    // Subtle natural twilight terminator glow
+    float twilight = exp(-pow(ndotl * 6.5, 2.0));
 
-    // Fine tactile stipple grain across sunlit continents & oceans
     float grainA = hash12(floor(vUv * vec2(2400.0, 1200.0)));
     float grainB = hash12(floor(vUv * vec2(1200.0, 600.0)));
-    float stipple = mix(0.84, 1.16, grainA * 0.65 + grainB * 0.35);
+    float stipple = mix(0.86, 1.14, grainA * 0.65 + grainB * 0.35);
 
-    // Figma Blue (#0D99FF) sunlit land + deep midnight cobalt ocean
-    vec3 oceanDay = mix(vec3(0.015, 0.08, 0.20), vec3(0.04, 0.32, 0.66), pow(max(ndotl, 0.0), 0.72));
-    vec3 landDay = mix(vec3(0.03, 0.30, 0.58), vec3(0.051, 0.60, 1.0), pow(max(ndotl, 0.0), 0.52));
+    // Day side: crisp Figma Blue continents + deep realistic cobalt ocean
+    vec3 oceanDay = mix(vec3(0.015, 0.08, 0.19), vec3(0.04, 0.30, 0.62), pow(max(ndotl, 0.0), 0.72));
+    vec3 landDay = mix(vec3(0.03, 0.32, 0.62), vec3(0.051, 0.60, 1.0), pow(max(ndotl, 0.0), 0.5));
     landDay *= stipple;
-    oceanDay *= mix(0.92, 1.08, grainA);
 
-    // Velvet dark night hemisphere
-    vec3 oceanNight = vec3(0.005, 0.010, 0.020);
-    vec3 landNight = vec3(0.022, 0.050, 0.090) * stipple;
+    // Night side: deep realistic night ocean + subtly visible dark landmass
+    vec3 oceanNight = vec3(0.004, 0.008, 0.016);
+    vec3 landNight = vec3(0.018, 0.038, 0.068) * stipple;
 
     vec3 dayColor = mix(oceanDay, landDay, landMask);
     vec3 nightColor = mix(oceanNight, landNight, landMask);
     vec3 surface = mix(nightColor, dayColor, dayFactor);
 
-    // Subtle specular sheen on sunlit northern oceans
-    vec3 H = normalize(L + V);
-    float spec = pow(max(dot(N, H), 0.0), 54.0) * (1.0 - landMask) * dayFactor * 0.36;
-    surface += vec3(0.32, 0.76, 1.0) * spec;
+    // Subtle twilight band along the live day/night terminator
+    surface += vec3(0.06, 0.18, 0.36) * twilight * 0.32;
 
-    // Warm golden city lights glowing intensely across night & twilight belt
-    float lightBoost = mix(0.30, 1.95, nightFactor);
-    surface += cityLights * lightBoost;
+    // Warm golden city lights strictly illuminating the night & twilight hemisphere
+    surface += cityLights * mix(0.08, 2.15, nightFactor);
 
-    // Crisp Figma Blue Fresnel atmosphere rim
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.8);
-    float rimLit = mix(0.14, 0.92, smoothstep(-0.25, 0.52, ndotl));
-    surface += vec3(0.051, 0.60, 1.0) * fresnel * rimLit * 0.62;
+    // Reduced, natural whisper-thin atmospheric edge (no heavy ozone ring)
+    float fresnel = pow(1.0 - max(dot(Nworld, V), 0.0), 4.6);
+    float rimLit = mix(0.05, 0.55, dayFactor);
+    surface += vec3(0.051, 0.60, 1.0) * fresnel * rimLit * 0.26;
 
     gl_FragColor = vec4(surface, 1.0);
   }
@@ -325,11 +334,10 @@ export function ThreeGlobeCanvas() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    // Pulled back cleanly (z = 3.95, fov = 34) so entire globe + elevated arcs have generous margin with ZERO cropping
     const camera = new THREE.PerspectiveCamera(
       34,
       container.clientWidth / Math.max(1, container.clientHeight),
@@ -339,27 +347,32 @@ export function ThreeGlobeCanvas() {
     camera.position.set(0, 0.04, 3.95);
 
     const globeGroup = new THREE.Group();
-    globeGroup.rotation.x = 0.4;
+    globeGroup.rotation.x = 0.38;
     globeGroup.rotation.y = -2.02;
     scene.add(globeGroup);
 
+    const arcsGroup = new THREE.Group();
+    globeGroup.add(arcsGroup);
+
     const { landTex, lightsTex } = buildEarthTextures();
     const glowSpriteTex = createSoftGlowSpriteTexture();
+
+    const sunUniform = { value: getRealTimeSunLocalDir(new Date()) };
 
     const earthGeo = new THREE.SphereGeometry(GLOBE_RADIUS, 112, 112);
     const earthMat = new THREE.ShaderMaterial({
       uniforms: {
         uLandTex: { value: landTex },
         uLightsTex: { value: lightsTex },
-        uSunDir: { value: new THREE.Vector3(-0.58, 0.76, 0.44).normalize() },
+        uSunLocalDir: sunUniform,
       },
       vertexShader: EARTH_VERTEX_SHADER,
       fragmentShader: EARTH_FRAGMENT_SHADER,
     });
     globeGroup.add(new THREE.Mesh(earthGeo, earthMat));
 
-    // Soft outer atmospheric Fresnel halo
-    const atmoGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.055, 64, 64);
+    // Whisper-thin reduced ozone rim (barely perceptible crisp horizon line)
+    const atmoGeo = new THREE.SphereGeometry(GLOBE_RADIUS * 1.022, 64, 64);
     const atmoMat = new THREE.ShaderMaterial({
       vertexShader: /* glsl */ `
         varying vec3 vNormal;
@@ -375,8 +388,8 @@ export function ThreeGlobeCanvas() {
         varying vec3 vNormal;
         varying vec3 vView;
         void main() {
-          float rim = pow(0.64 - dot(vNormal, vView), 3.4);
-          gl_FragColor = vec4(0.051, 0.60, 1.0, clamp(rim * 0.42, 0.0, 0.38));
+          float rim = pow(0.58 - dot(vNormal, vView), 4.2);
+          gl_FragColor = vec4(0.051, 0.60, 1.0, clamp(rim * 0.16, 0.0, 0.14));
         }
       `,
       blending: THREE.AdditiveBlending,
@@ -386,7 +399,6 @@ export function ThreeGlobeCanvas() {
     });
     scene.add(new THREE.Mesh(atmoGeo, atmoMat));
 
-    // Silky luminous 3D TubeGeometry trade arcs + soft circular bloom pulses
     interface AnimatedArc {
       curve: THREE.CatmullRomCurve3;
       trailMesh: THREE.Points;
@@ -395,61 +407,93 @@ export function ThreeGlobeCanvas() {
       speed: number;
     }
 
-    const animatedArcs: AnimatedArc[] = [];
-    const disposableGeos: THREE.BufferGeometry[] = [earthGeo, atmoGeo];
-    const disposableMats: THREE.Material[] = [earthMat, atmoMat];
+    let animatedArcs: AnimatedArc[] = [];
+    let arcGeos: THREE.BufferGeometry[] = [];
+    let arcMats: THREE.Material[] = [];
 
-    TRADE_ARCS.forEach(([start, end, altitude], idx) => {
-      const p0 = latLonToVector3(start.lat, start.lon, GLOBE_RADIUS * 1.004);
-      const p3 = latLonToVector3(end.lat, end.lon, GLOBE_RADIUS * 1.004);
-      const peakR = GLOBE_RADIUS + altitude;
-      const mid1 = p0.clone().lerp(p3, 0.32).normalize().multiplyScalar(peakR);
-      const mid2 = p0.clone().lerp(p3, 0.68).normalize().multiplyScalar(peakR);
-      const curve = new THREE.CatmullRomCurve3([p0, mid1, mid2, p3]);
+    function rebuildArcs(routes: LiveTradeRoute[]) {
+      // Clean previous arcs
+      while (arcsGroup.children.length > 0) {
+        arcsGroup.remove(arcsGroup.children[0]);
+      }
+      arcGeos.forEach((g) => g.dispose());
+      arcMats.forEach((m) => m.dispose());
+      arcGeos = [];
+      arcMats = [];
+      animatedArcs = [];
 
-      // Smooth 3D luminous ribbon tube (cleaner than 1px WebGL lines)
-      const tubeGeo = new THREE.TubeGeometry(curve, 72, 0.0028, 6, false);
-      const tubeMat = new THREE.MeshBasicMaterial({
-        color: 0xd8f0ff,
-        transparent: true,
-        opacity: 0.28,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
+      routes.forEach((route, idx) => {
+        const p0 = latLonToVector3(route.from.lat, route.from.lon, GLOBE_RADIUS * 1.004);
+        const p3 = latLonToVector3(route.to.lat, route.to.lon, GLOBE_RADIUS * 1.004);
+        const peakR = GLOBE_RADIUS + route.altitude;
+        const mid1 = p0.clone().lerp(p3, 0.32).normalize().multiplyScalar(peakR);
+        const mid2 = p0.clone().lerp(p3, 0.68).normalize().multiplyScalar(peakR);
+        const curve = new THREE.CatmullRomCurve3([p0, mid1, mid2, p3]);
+
+        const tubeGeo = new THREE.TubeGeometry(curve, 72, route.isLiveRfq ? 0.0034 : 0.0024, 6, false);
+        const tubeMat = new THREE.MeshBasicMaterial({
+          color: route.isLiveRfq ? 0xffffff : 0xd8f0ff,
+          transparent: true,
+          opacity: route.isLiveRfq ? 0.42 : 0.24,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        arcsGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+        arcGeos.push(tubeGeo);
+        arcMats.push(tubeMat);
+
+        const TRAIL_LEN = 28;
+        const trailPositions = new Float32Array(TRAIL_LEN * 3);
+        const trailGeo = new THREE.BufferGeometry();
+        trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
+        const trailMat = new THREE.PointsMaterial({
+          map: glowSpriteTex,
+          color: 0xffffff,
+          size: route.isLiveRfq ? 0.042 : 0.032,
+          transparent: true,
+          opacity: 0.94,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        });
+        const trailMesh = new THREE.Points(trailGeo, trailMat);
+        arcsGroup.add(trailMesh);
+        arcGeos.push(trailGeo);
+        arcMats.push(trailMat);
+
+        animatedArcs.push({
+          curve,
+          trailMesh,
+          trailPositions,
+          phase: (idx * 0.17) % 1,
+          speed: 0.0022 + (idx % 4) * 0.00045,
+        });
       });
-      globeGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
-      disposableGeos.push(tubeGeo);
-      disposableMats.push(tubeMat);
+    }
 
-      // Soft circular glowing stardust particles traveling along the 3D arc
-      const TRAIL_LEN = 30;
-      const trailPositions = new Float32Array(TRAIL_LEN * 3);
-      const trailGeo = new THREE.BufferGeometry();
-      trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPositions, 3));
-      const trailMat = new THREE.PointsMaterial({
-        map: glowSpriteTex,
-        color: 0xffffff,
-        size: 0.036,
-        transparent: true,
-        opacity: 0.92,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
-      const trailMesh = new THREE.Points(trailGeo, trailMat);
-      globeGroup.add(trailMesh);
-      disposableGeos.push(trailGeo);
-      disposableMats.push(trailMat);
+    // Seed immediately with fallback routes, then hydrate & poll real-time routes from PostgreSQL API
+    rebuildArcs(FALLBACK_ROUTES);
 
-      animatedArcs.push({
-        curve,
-        trailMesh,
-        trailPositions,
-        phase: (idx * 0.17) % 1,
-        speed: 0.002 + (idx % 4) * 0.00045,
-      });
-    });
+    let disposed = false;
+    async function syncLiveRoutes() {
+      try {
+        const res = await fetch("/api/trade/routes");
+        if (!res.ok || disposed) return;
+        const data = (await res.json()) as { routes?: LiveTradeRoute[] };
+        if (!disposed && Array.isArray(data.routes) && data.routes.length > 0) {
+          rebuildArcs(data.routes);
+        }
+      } catch {
+        // Keep current routes if offline
+      }
+    }
+    syncLiveRoutes();
+    const routeTimer = setInterval(syncLiveRoutes, 30_000);
+    const sunTimer = setInterval(() => {
+      sunUniform.value.copy(getRealTimeSunLocalDir(new Date()));
+    }, 30_000);
 
-    // Soft circular deep-space stars
-    const STAR_COUNT = 190;
+    // Subtle deep-space starfield
+    const STAR_COUNT = 180;
     const starPositions = new Float32Array(STAR_COUNT * 3);
     for (let i = 0; i < STAR_COUNT; i++) {
       const r = 7 + Math.random() * 11;
@@ -463,18 +507,15 @@ export function ThreeGlobeCanvas() {
     starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
     const starMat = new THREE.PointsMaterial({
       map: glowSpriteTex,
-      color: 0xe6f2ff,
-      size: 0.08,
+      color: 0xffffff,
+      size: 0.075,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.68,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     scene.add(new THREE.Points(starGeo, starMat));
-    disposableGeos.push(starGeo);
-    disposableMats.push(starMat);
 
-    // Smooth damped drag-to-spin (pan-y preserves vertical scroll on mobile)
     let isDragging = false;
     let prevX = 0;
     let prevY = 0;
@@ -575,6 +616,9 @@ export function ThreeGlobeCanvas() {
     animate();
 
     return () => {
+      disposed = true;
+      clearInterval(routeTimer);
+      clearInterval(sunTimer);
       cancelAnimationFrame(rafId);
       observer.disconnect();
       domEl.removeEventListener("pointerdown", onPointerDown);
@@ -584,8 +628,14 @@ export function ThreeGlobeCanvas() {
       landTex.dispose();
       lightsTex.dispose();
       glowSpriteTex.dispose();
-      disposableGeos.forEach((g) => g.dispose());
-      disposableMats.forEach((m) => m.dispose());
+      earthGeo.dispose();
+      earthMat.dispose();
+      atmoGeo.dispose();
+      atmoMat.dispose();
+      starGeo.dispose();
+      starMat.dispose();
+      arcGeos.forEach((g) => g.dispose());
+      arcMats.forEach((m) => m.dispose());
       renderer.dispose();
       if (domEl.parentNode === container) {
         container.removeChild(domEl);
@@ -597,7 +647,7 @@ export function ThreeGlobeCanvas() {
     <div
       ref={mountRef}
       role="img"
-      aria-label="Interactive 3D Earth globe showcasing Wezten global agricultural trade routes across India, UAE, Saudi Arabia, Germany, and the Netherlands"
+      aria-label="Interactive 3D Earth globe with real-time day and night lighting and live agricultural trade routes"
       className="h-full w-full touch-pan-y select-none"
     />
   );

@@ -2,20 +2,28 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Package } from "lucide-react";
+import { AE, SA, DE, NL } from "country-flag-icons/react/3x2";
+import { Check, Package, ArrowRight, FileCheck2 } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 
+type FlagCode = "AE" | "SA" | "DE" | "NL";
+
+const FLAG_COMPONENTS: Record<FlagCode, React.ComponentType<{ className?: string; title?: string }>> = {
+  AE,
+  SA,
+  DE,
+  NL,
+};
+
 interface MarketProfile {
-  code: string;
+  code: FlagCode;
   country: string;
-  badge: string;
   portLabel: string;
   productTitle: string;
   productSlug: string;
   buyersHref: string;
   hsCode: string;
   image: string;
-  packaging: string;
   incoterms: string;
   mapX: number;
   mapY: number;
@@ -25,14 +33,12 @@ const CORRIDOR_MARKETS: MarketProfile[] = [
   {
     code: "AE",
     country: "United Arab Emirates",
-    badge: "AE",
     portLabel: "CIF Jebel Ali · AED / USD",
     productTitle: "Malabar Black Pepper MG1",
     productSlug: "/products/indian-black-pepper",
     buyersHref: "/buyers/uae/black-pepper-importers",
     hsCode: "HS 090411",
     image: "/images/product-black-pepper.jpg",
-    packaging: "25 kg Export PP Bag",
     incoterms: "CIF / CFR",
     mapX: 59,
     mapY: 49,
@@ -40,14 +46,12 @@ const CORRIDOR_MARKETS: MarketProfile[] = [
   {
     code: "SA",
     country: "Saudi Arabia",
-    badge: "SA",
     portLabel: "CIF Jeddah · SAR / USD",
     productTitle: "Kerala Green Cardamom 8mm",
     productSlug: "/products/kerala-green-cardamom",
     buyersHref: "/buyers?country=SA",
     hsCode: "HS 090831",
     image: "/images/product-cardamom.jpg",
-    packaging: "5 kg Vacuum Master Carton",
     incoterms: "CIF SFDA Ready",
     mapX: 55,
     mapY: 50,
@@ -55,14 +59,12 @@ const CORRIDOR_MARKETS: MarketProfile[] = [
   {
     code: "DE",
     country: "Germany",
-    badge: "DE",
     portLabel: "CIF Hamburg · EUR / USD",
     productTitle: "Indian Cashew Kernels W320",
     productSlug: "/products/indian-cashew-kernels",
     buyersHref: "/buyers/germany/cashew-importers",
     hsCode: "HS 080132",
     image: "/images/product-cashew.jpg",
-    packaging: "10 kg N2 Vacuum Flexi",
     incoterms: "CIF EU MRL Tested",
     mapX: 48,
     mapY: 33,
@@ -70,14 +72,12 @@ const CORRIDOR_MARKETS: MarketProfile[] = [
   {
     code: "NL",
     country: "Netherlands",
-    badge: "NL",
     portLabel: "CIF Rotterdam · EUR / USD",
     productTitle: "Desiccated Coconut High-Fat",
     productSlug: "/products/desiccated-coconut",
     buyersHref: "/buyers/netherlands/coconut-product-importers",
     hsCode: "HS 080111",
     image: "/images/product-coconut.jpg",
-    packaging: "25 kg Multi-Wall Kraft",
     incoterms: "FOB / CIF Rotterdam",
     mapX: 46,
     mapY: 32,
@@ -95,27 +95,28 @@ const PACK_OPTIONS = [
 export function GrowGlobalSection() {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const active = CORRIDOR_MARKETS[selectedIdx];
+  const ActiveFlag = FLAG_COMPONENTS[active.code];
 
   return (
-    <section className="bg-black text-white py-16 sm:py-24">
+    <section className="bg-black text-white py-20 sm:py-28">
       <div className="container-page">
         <Reveal>
-          <h2 className="text-[36px] sm:text-[52px] lg:text-[64px] font-normal tracking-[-0.025em] text-white">
+          <h2 className="text-[36px] sm:text-[52px] lg:text-[62px] font-normal tracking-[-0.03em] text-white">
             Grow around the world
           </h2>
         </Reveal>
 
-        <Reveal delayMs={100}>
-          <div className="mt-8 relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0B1018] p-6 sm:p-10 lg:p-12">
-            {/* Crisp Figma Blue dotted world map backdrop */}
+        <Reveal delayMs={80}>
+          <div className="mt-8 relative overflow-hidden rounded-[28px] bg-[#0B0E14] p-6 sm:p-10 lg:p-12 ring-1 ring-white/[0.08]">
+            {/* Crisp subtle Figma Blue dotted world silhouette */}
             <svg
               viewBox="0 0 1000 500"
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-4 w-[780px] max-w-none opacity-30"
+              className="pointer-events-none absolute right-0 top-4 w-[780px] max-w-none opacity-25"
             >
               <defs>
                 <pattern id="figmaDotGrid" width="12" height="12" patternUnits="userSpaceOnUse">
-                  <circle cx="3" cy="3" r="1.6" fill="#0D99FF" />
+                  <circle cx="3" cy="3" r="1.4" fill="#0D99FF" />
                 </pattern>
                 <mask id="worldContinentsMask">
                   <path
@@ -134,31 +135,36 @@ export function GrowGlobalSection() {
                 d={`M 680 230 Q ${(680 + active.mapX * 10) / 2} ${Math.min(230, active.mapY * 5) - 70} ${active.mapX * 10} ${active.mapY * 5}`}
                 fill="none"
                 stroke="#0D99FF"
-                strokeWidth="2.5"
-                strokeDasharray="6 6"
+                strokeWidth="2"
+                strokeDasharray="5 5"
               />
-              <circle cx="680" cy="230" r="6" fill="#FFFFFF" />
-              <circle cx={active.mapX * 10} cy={active.mapY * 5} r="6" fill="#0D99FF" />
+              <circle cx="680" cy="230" r="5" fill="#FFFFFF" />
+              <circle cx={active.mapX * 10} cy={active.mapY * 5} r="5" fill="#0D99FF" />
             </svg>
 
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Column 1: Country Switcher Buttons */}
+              {/* Column 1: Real Official Country SVG Flag Switcher */}
               <div className="lg:col-span-2 flex lg:flex-col gap-3 justify-start overflow-x-auto pb-1">
                 {CORRIDOR_MARKETS.map((m, idx) => {
                   const isActive = idx === selectedIdx;
+                  const Flag = FLAG_COMPONENTS[m.code];
                   return (
                     <button
                       key={m.code}
                       type="button"
+                      aria-label={m.country}
                       onClick={() => setSelectedIdx(idx)}
-                      className={`flex items-center justify-center lg:justify-between gap-2.5 rounded-2xl px-4 py-3.5 text-left transition-all shrink-0 ${
+                      className={`flex items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-all shrink-0 ${
                         isActive
-                          ? "bg-white text-black shadow-lg scale-[1.02]"
-                          : "bg-white/10 text-white/80 hover:bg-white/15 border border-white/10"
+                          ? "bg-white text-black shadow-lg"
+                          : "bg-white/[0.06] text-neutral-300 hover:bg-white/[0.12] ring-1 ring-white/[0.08]"
                       }`}
                     >
-                      <span className="font-mono text-sm font-bold">{m.code}</span>
-                      <span className="hidden lg:inline text-xs font-medium truncate max-w-[85px]">
+                      <Flag
+                        title={m.country}
+                        className="h-5 w-7 rounded-[3px] object-cover shadow-xs shrink-0"
+                      />
+                      <span className="hidden lg:inline text-xs font-semibold truncate">
                         {m.country.split(" ")[0]}
                       </span>
                     </button>
@@ -166,11 +172,11 @@ export function GrowGlobalSection() {
                 })}
               </div>
 
-              {/* Column 2: Floating White Product & Market Card */}
+              {/* Column 2: Floating Crisp Product Card + Real Flag Port Pill */}
               <div className="lg:col-span-5 flex justify-center">
                 <div className="relative w-full max-w-[320px]">
                   <div className="rounded-2xl bg-white p-4 text-navy-900 shadow-[0_24px_60px_rgba(0,0,0,0.5)]">
-                    <div className="aspect-[4/4] w-full overflow-hidden rounded-xl bg-slate-100">
+                    <div className="aspect-square w-full overflow-hidden rounded-xl bg-slate-100">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         key={active.code}
@@ -182,8 +188,8 @@ export function GrowGlobalSection() {
                       />
                     </div>
                     <div className="mt-3.5">
-                      <p className="text-[11px] font-mono font-semibold text-[#0D99FF]">
-                        {active.hsCode} • {active.incoterms}
+                      <p className="text-[11px] font-mono font-semibold text-[#0062B8]">
+                        {active.hsCode} · {active.incoterms}
                       </p>
                       <h3 className="mt-0.5 text-base font-semibold text-navy-900">
                         {active.productTitle}
@@ -197,17 +203,18 @@ export function GrowGlobalSection() {
                     </Link>
                   </div>
 
-                  {/* Floating Port Pill */}
+                  {/* Floating Port Pill with Real SVG Flag */}
                   <div className="mt-3 sm:mt-0 sm:absolute sm:-right-12 sm:top-1/2 sm:-translate-y-1/2 inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-navy-900 shadow-2xl border border-slate-200">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EBF7FF] font-mono text-[11px] font-bold text-[#0062B8]">
-                      {active.badge}
-                    </span>
+                    <ActiveFlag
+                      title={active.country}
+                      className="h-4 w-6 rounded-[2px] object-cover shrink-0"
+                    />
                     <span>{active.portLabel}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Column 3: Floating Packaging Selector + Compliance Checklist */}
+              {/* Column 3: Packaging Selector & Compliance Checklist */}
               <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-row items-start sm:items-center gap-4 justify-end">
                 <div className="w-full sm:w-[270px] rounded-2xl bg-white p-3.5 text-navy-900 shadow-2xl space-y-1.5">
                   {PACK_OPTIONS.map((opt) => (
@@ -218,7 +225,7 @@ export function GrowGlobalSection() {
                       }`}
                     >
                       <div className="flex items-start gap-2">
-                        <Package className="h-3.5 w-3.5 text-[#0D99FF] mt-0.5 shrink-0" />
+                        <Package strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF] mt-0.5 shrink-0" />
                         <div>
                           <p className="font-semibold text-navy-900">{opt.name}</p>
                           <p className="text-[11px] text-slate-500">{opt.dims}</p>
@@ -233,9 +240,10 @@ export function GrowGlobalSection() {
                   ))}
                 </div>
 
-                <div className="hidden xl:flex flex-col gap-2 text-xs text-neutral-300">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0D99FF] mb-1">
-                    Compliance Ready
+                <div className="hidden xl:flex flex-col gap-2.5 text-xs text-neutral-300">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 mb-0.5">
+                    <FileCheck2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF]" />
+                    Compliance
                   </div>
                   {[
                     "IEC & GSTIN Check",
@@ -246,7 +254,7 @@ export function GrowGlobalSection() {
                   ].map((item, i) => (
                     <div key={item} className="flex items-center gap-2">
                       <span className="flex h-4 w-4 items-center justify-center rounded bg-white text-[#0D99FF]">
-                        <Check className="h-3 w-3" />
+                        <Check strokeWidth={2.5} className="h-3 w-3" />
                       </span>
                       <span className={i === 1 ? "rounded-md bg-white px-2.5 py-1 font-semibold text-navy-900" : ""}>
                         {item}
@@ -257,9 +265,9 @@ export function GrowGlobalSection() {
               </div>
             </div>
 
-            <div className="relative z-10 mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="relative z-10 mt-12 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div className="max-w-lg">
-                <h3 className="text-lg font-semibold text-white">Trade across borders</h3>
+                <h3 className="text-lg font-medium text-white">Trade across borders</h3>
                 <p className="mt-1.5 text-sm text-neutral-400 leading-relaxed">
                   Wezten removes friction from international agricultural sourcing—from HS-code
                   product discovery and importer provenance to{" "}
@@ -271,9 +279,9 @@ export function GrowGlobalSection() {
               </div>
               <Link
                 href="/trade-intelligence"
-                className="inline-flex items-center justify-center rounded-full bg-[#0D99FF] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#007BE5] transition-colors shrink-0"
+                className="inline-flex items-center gap-2 justify-center rounded-full bg-[#0D99FF] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#007BE5] transition-colors shrink-0"
               >
-                Explore Trade Intelligence →
+                Explore Trade Intelligence <ArrowRight strokeWidth={1.75} className="h-3.5 w-3.5" />
               </Link>
             </div>
           </div>

@@ -1,9 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search, ArrowRight, Globe2, Package, BarChart3, X } from "lucide-react";
+import {
+  Search,
+  ArrowRight,
+  Globe2,
+  Package,
+  BarChart3,
+  X,
+  Pause,
+  Play,
+} from "lucide-react";
 
 const ROTATING_PHRASES = [
   "global exporter",
@@ -12,11 +21,31 @@ const ROTATING_PHRASES = [
   "trade powerhouse",
 ];
 
-export function ShopifyHero() {
+const HERO_SCENES = [
+  { label: "01 · Munnar Spice Estates, Kerala", startSec: 0 },
+  { label: "02 · Western Ghats Export Freight", startSec: 4 },
+  { label: "03 · International Air Cargo Express", startSec: 8 },
+  { label: "04 · Jammu & Kashmir Rail Corridor", startSec: 12 },
+  { label: "05 · Deep-Sea Container Shipping", startSec: 16 },
+];
+
+export function ShopifyHero({
+  hasWebm = false,
+  hasMp4 = false,
+}: {
+  hasWebm?: boolean;
+  hasMp4?: boolean;
+}) {
+  const hasVideo = hasWebm || hasMp4;
   const router = useRouter();
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [index, setIndex] = useState(0);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [paused, setPaused] = useState(false);
+  const [sceneIdx, setSceneIdx] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -25,30 +54,109 @@ export function ShopifyHero() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mqMobile = window.matchMedia("(max-width: 767px)");
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setIsMobile(mqMobile.matches);
+    setReducedMotion(mqReduced.matches);
+
+    const onMobile = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    const onReduced = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mqMobile.addEventListener("change", onMobile);
+    mqReduced.addEventListener("change", onReduced);
+    return () => {
+      mqMobile.removeEventListener("change", onMobile);
+      mqReduced.removeEventListener("change", onReduced);
+    };
+  }, []);
+
+  function togglePlayback() {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().catch(() => {});
+      setPaused(false);
+    } else {
+      v.pause();
+      setPaused(true);
+    }
+  }
+
+  function handleTimeUpdate() {
+    const v = videoRef.current;
+    if (!v) return;
+    const t = v.currentTime;
+    let current = 0;
+    for (let i = HERO_SCENES.length - 1; i >= 0; i--) {
+      if (t >= HERO_SCENES[i].startSec) {
+        current = i;
+        break;
+      }
+    }
+    setSceneIdx(current);
+  }
+
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
     const trimmed = query.trim();
     router.push(trimmed ? `/products?q=${encodeURIComponent(trimmed)}` : "/products");
   }
 
+  const videoBase = isMobile ? "/videos/wezten-hero-mobile" : "/videos/wezten-hero-desktop";
+
   return (
     <section className="relative min-h-[90svh] sm:min-h-[94svh] w-full flex flex-col justify-end overflow-hidden bg-[#020814] text-white">
-      {/* Full-bleed atmospheric editorial background */}
+      {/* Full-bleed CDN-optimized background video (or instant poster / reduced-motion still) */}
       <div className="absolute inset-0 z-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/hero-agri-trade.jpg"
-          alt="Modern agricultural trade quality specialist inspecting export-grade Indian black pepper"
-          className="h-full w-full object-cover object-center scale-[1.03] transition-transform duration-[12000ms] ease-out"
-          fetchPriority="high"
-        />
+        {hasVideo && !reducedMotion ? (
+          <video
+            ref={videoRef}
+            key={videoBase}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/images/hero-poster.jpg"
+            onTimeUpdate={handleTimeUpdate}
+            className="h-full w-full object-cover object-center"
+          >
+            {hasMp4 && <source src={`${videoBase}.mp4`} type="video/mp4" />}
+            {hasWebm && <source src={`${videoBase}.webm`} type="video/webm" />}
+          </video>
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src="/images/hero-agri-trade.jpg"
+            alt="Global agricultural export network connecting Indian farms to international buyers"
+            className="h-full w-full object-cover object-center scale-[1.03]"
+            fetchPriority="high"
+          />
+        )}
+
         {/* Deep blue-black cinematic gradient overlays matching Shopify hero contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#020816]/92 via-[#041126]/65 to-[#041126]/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#020816]/90 via-[#041126]/58 to-[#041126]/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/45" />
       </div>
 
       {/* Hero Foreground Content */}
       <div className="container-page relative z-10 pt-32 pb-20 sm:pb-24 lg:pb-28">
+        {hasVideo && !reducedMotion && (
+          <div className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 text-xs font-mono text-sky-300 backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
+            <span>{HERO_SCENES[sceneIdx]?.label}</span>
+            <button
+              type="button"
+              onClick={togglePlayback}
+              aria-label={paused ? "Play background video" : "Pause background video"}
+              className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
+            >
+              {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+            </button>
+          </div>
+        )}
+
         <div className="max-w-4xl">
           <h1 className="text-[44px] leading-[1.03] sm:text-[64px] lg:text-[84px] font-normal tracking-[-0.03em] text-white">
             <span className="block">Be the next</span>
@@ -83,7 +191,7 @@ export function ShopifyHero() {
             </Link>
           </div>
 
-          {/* Right Pill (Shopify "Start with your agent" style -> Quick Catalogue & HS Search) */}
+          {/* Right Pill (Shopify style -> Quick Catalogue & HS Search) */}
           <div className="relative">
             {!searchOpen ? (
               <button

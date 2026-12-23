@@ -28,6 +28,18 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/videos/(.*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
+        source: "/images/(.*)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         source: "/dashboard/(.*)",
         headers: [
           { key: "Cache-Control", value: "private, no-store, max-age=0" },

@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import { eq, and, desc, sql } from "drizzle-orm";
 import { withRlsContext, adminDb } from "@/db";
 import { products, productCategories, companies, hsCodes } from "@/db/schema";
@@ -70,10 +72,17 @@ export default async function HomePage() {
       adminDb.select({ hsCount: sql<number>`count(*)::int` }).from(hsCodes),
     ]);
 
+  const hasWebm = fs.existsSync(
+    path.resolve(process.cwd(), "public/videos/wezten-hero-desktop.webm")
+  );
+  const hasMp4 = fs.existsSync(
+    path.resolve(process.cwd(), "public/videos/wezten-hero-desktop.mp4")
+  );
+
   return (
     <div className="bg-black text-white">
-      {/* Section 1: Full-Bleed Cinematic Hero + Rotating Headline + Glass Search Pill */}
-      <ShopifyHero />
+      {/* Section 1: Full-Bleed Cinematic Hero Video Reel + Rotating Headline */}
+      <ShopifyHero hasWebm={hasWebm} hasMp4={hasMp4} />
 
       {/* Section 2: "The one trade platform behind it all" + Interactive Commodity Showcase */}
       <PlatformShowcase

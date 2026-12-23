@@ -8,6 +8,12 @@ test.describe("SEO, Public Pages & Access Control", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     await expect(page.locator("h1")).toContainText("Be the next");
+    await expect(page.locator("video")).toBeVisible();
+    await expect(page.locator('video source[src="/videos/wezten-hero-desktop.webm"]')).toHaveCount(1);
+    const videoRes = await request.get("/videos/wezten-hero-desktop.webm");
+    expect(videoRes.status()).toBe(200);
+    expect(videoRes.headers()["cache-control"]).toContain("immutable");
+    await expect(page.locator("text=Munnar Spice Estates")).toBeVisible();
     await expect(page.locator("text=Grow around the world")).toBeVisible();
     await expect(page.locator("text=Rock steady.")).toBeVisible();
 

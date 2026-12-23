@@ -64,11 +64,11 @@ export function PlatformShowcase({
             <h2 className="text-[36px] sm:text-[52px] lg:text-[64px] font-normal leading-[1.06] tracking-[-0.025em] text-white">
               The one trade platform behind it all
             </h2>
-            <p className="mt-5 text-lg sm:text-2xl leading-relaxed text-slate-400">
-              <span className="text-sky-300 font-medium">Source verified supply</span>,{" "}
-              <span className="text-white font-medium">publish structured RFQs</span>, and{" "}
-              <span className="text-blue-400 font-medium">inspect official trade intelligence</span>{" "}
-              — built for exporters, processors, and international buyers.
+            <p className="mt-5 text-lg sm:text-2xl leading-relaxed text-neutral-400">
+              <span className="text-white font-medium">Source verified supply</span>,{" "}
+              <span className="text-[#0D99FF] font-medium">publish structured RFQs</span>, and{" "}
+              <span className="text-white font-medium">inspect official trade intelligence</span> —
+              built for exporters, processors, and international buyers.
             </p>
           </div>
         </Reveal>
@@ -85,8 +85,8 @@ export function PlatformShowcase({
                   onClick={() => setActiveCategory(t.slug)}
                   className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
                     active
-                      ? "bg-blue-600 text-white shadow-[0_0_24px_rgba(37,99,235,0.45)]"
-                      : "bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10 hover:text-white"
+                      ? "bg-[#0D99FF] text-white"
+                      : "bg-[#111318] text-neutral-300 border border-white/10 hover:bg-[#1B1F27] hover:text-white"
                   }`}
                 >
                   {t.label}
@@ -96,7 +96,7 @@ export function PlatformShowcase({
           </div>
           <Link
             href="/products"
-            className="text-sm font-medium text-sky-400 hover:text-sky-300 inline-flex items-center gap-1"
+            className="text-sm font-medium text-[#0D99FF] hover:text-[#3DB2FF] inline-flex items-center gap-1"
           >
             View all products ({verifiedSupplierCount} verified suppliers)
             <ArrowUpRight className="h-4 w-4" />
@@ -112,8 +112,8 @@ export function PlatformShowcase({
               "/images/product-black-pepper.jpg";
             return (
               <Reveal key={p.id} delayMs={idx * 70}>
-                <div className="group h-full flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#070E1C] hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1">
-                  <Link href={`/products/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-[#0D1A33]">
+                <div className="group h-full flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0D1015] hover:border-[#0D99FF]/60 transition-all duration-300 hover:-translate-y-1">
+                  <Link href={`/products/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-[#151922]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imgSrc}
@@ -125,12 +125,12 @@ export function PlatformShowcase({
                     />
                     <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                       {p.hsCode && (
-                        <span className="rounded-full bg-black/75 backdrop-blur-md px-2.5 py-0.5 text-[11px] font-mono text-sky-300 border border-white/15">
+                        <span className="rounded-full bg-black/80 px-2.5 py-0.5 text-[11px] font-mono text-white border border-white/15">
                           HS {p.hsCode}
                         </span>
                       )}
                       {p.isSample && (
-                        <span className="rounded-full bg-amber-500/90 px-2.5 py-0.5 text-[11px] font-semibold text-black">
+                        <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-semibold text-black">
                           Sample
                         </span>
                       )}
@@ -139,13 +139,13 @@ export function PlatformShowcase({
 
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0D99FF]">
                         {p.categoryName}
                       </p>
-                      <h3 className="mt-1 text-base font-semibold text-white group-hover:text-sky-300 transition-colors">
+                      <h3 className="mt-1 text-base font-semibold text-white group-hover:text-[#0D99FF] transition-colors">
                         <Link href={`/products/${p.slug}`}>{p.name}</Link>
                       </h3>
-                      <p className="mt-1.5 text-xs text-slate-400">
+                      <p className="mt-1.5 text-xs text-neutral-400">
                         {p.originRegion ? `${p.originRegion}, ` : ""}
                         {p.originCountryCode} {p.grade ? `• ${p.grade}` : ""}
                       </p>
@@ -154,12 +154,12 @@ export function PlatformShowcase({
                     <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
                       <Link
                         href={`/suppliers/${p.companySlug}`}
-                        className="inline-flex items-center gap-1 text-slate-300 hover:text-white truncate max-w-[165px]"
+                        className="inline-flex items-center gap-1 text-neutral-300 hover:text-white truncate max-w-[165px]"
                       >
-                        <ShieldCheck className="h-3.5 w-3.5 text-blue-400 shrink-0" />
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#0D99FF] shrink-0" />
                         <span className="truncate">{p.companyName}</span>
                       </Link>
-                      <span className="font-mono text-sky-300 shrink-0">
+                      <span className="font-mono text-neutral-200 shrink-0">
                         MOQ {p.moq} {p.unit}
                       </span>
                     </div>

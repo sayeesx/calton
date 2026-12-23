@@ -13,7 +13,7 @@ test.describe("SEO, Public Pages & Access Control", () => {
     const videoRes = await request.get("/videos/wezten-hero-desktop.webm");
     expect(videoRes.status()).toBe(200);
     expect(videoRes.headers()["cache-control"]).toContain("immutable");
-    await expect(page.locator("text=Munnar Spice Estates")).toBeVisible();
+    await expect(page.locator("text=Munnar Spice Estates")).toHaveCount(0);
     await expect(page.locator("text=Grow around the world")).toBeVisible();
     await expect(page.locator("text=Rock steady.")).toBeVisible();
 
@@ -127,7 +127,9 @@ test.describe("End-to-End B2B Commercial Journey", () => {
       "Export quality Tellicherry Garbled Extra Bold black pepper cleaned and graded in Kochi for international shipment."
     );
     await supplierPage.click('button:has-text("Publish Product")');
-    await expect(supplierPage.locator("text=" + productName)).toBeVisible({ timeout: 10000 });
+    await expect(supplierPage.getByRole("link", { name: productName })).toBeVisible({
+      timeout: 10000,
+    });
 
     // 2. Admin signs in and approves the new supplier
     const adminCtx = await browser.newContext();

@@ -68,7 +68,7 @@ export function Footer() {
         <div className="mt-14 border-t border-white/15 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span className="inline-flex items-center gap-1.5 text-white font-medium">
-              <Globe2 className="h-3.5 w-3.5 text-sky-400" />
+              <Globe2 className="h-3.5 w-3.5 text-[#0D99FF]" />
               India | English
             </span>
             <Link href="/about" className="hover:text-white transition-colors">About</Link>

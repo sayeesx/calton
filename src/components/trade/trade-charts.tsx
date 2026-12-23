@@ -25,9 +25,9 @@ export function TradeValueChart({ data }: { data: TradeChartPoint[] }) {
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 10, right: 16, left: 8, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-          <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#243F63" }} />
+          <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#3E4C59" }} />
           <YAxis
-            tick={{ fontSize: 11, fill: "#476FA3" }}
+            tick={{ fontSize: 11, fill: "#616E7C" }}
             tickFormatter={(v) => `$${(Number(v) / 1_000_000).toFixed(1)}M`}
           />
           <Tooltip
@@ -40,8 +40,8 @@ export function TradeValueChart({ data }: { data: TradeChartPoint[] }) {
             }
           />
           <Legend />
-          <Bar dataKey="importValueUsd" name="Import Value (USD)" fill="#0B1629" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="exportValueUsd" name="Export Value (USD)" fill="#2563EB" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="importValueUsd" name="Import Value (USD)" fill="#111318" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="exportValueUsd" name="Export Value (USD)" fill="#0D99FF" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

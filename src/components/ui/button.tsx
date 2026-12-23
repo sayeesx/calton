@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D99FF] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
   {
     variants: {
       variant: {
-        default: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm",
-        white: "bg-white text-black hover:bg-blue-50 shadow-sm",
-        secondary: "bg-navy-900 text-white hover:bg-navy-800",
+        default: "bg-[#0D99FF] text-white hover:bg-[#007BE5] shadow-sm",
+        white: "bg-white text-black hover:bg-neutral-100 shadow-sm",
+        secondary: "bg-[#111318] text-white hover:bg-[#1F242D]",
         outline: "border border-slate-300 bg-white text-navy-900 hover:bg-slate-50",
-        "outline-dark": "border border-white/30 bg-white/5 text-white hover:bg-white/15 backdrop-blur-sm",
+        "outline-dark": "border border-white/30 bg-white/5 text-white hover:bg-white/15",
         ghost: "text-navy-700 hover:bg-slate-100 hover:text-navy-900",
         destructive: "bg-red-700 text-white hover:bg-red-800",
-        link: "text-blue-600 underline-offset-4 hover:underline rounded-none",
+        link: "text-[#0D99FF] underline-offset-4 hover:underline rounded-none",
       },
       size: {
         default: "h-10 px-5 py-2",

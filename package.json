@@ -37,6 +37,9 @@
     "react-hook-form": "^7.54.2",
     "recharts": "^2.15.1",
     "tailwind-merge": "^3.0.1",
+    "three": "^0.188.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
     "zod": "^3.24.2"
   },
   "devDependencies": {
@@ -45,6 +48,8 @@
     "@types/pg": "^8.11.11",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
+    "@types/three": "^0.188.0",
+    "@types/topojson-client": "^3.1.5",
     "autoprefixer": "^10.4.20",
     "drizzle-kit": "^0.30.5",
     "eslint": "^9.21.0",

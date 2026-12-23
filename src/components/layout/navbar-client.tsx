@@ -9,7 +9,6 @@ import {
   X,
   LayoutDashboard,
   ShieldCheck,
-  Sparkles,
   Package,
   Building2,
   BarChart3,
@@ -83,13 +82,15 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         solidBg
           ? "bg-black/95 backdrop-blur-md border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.35)]"
-          : "bg-gradient-to-b from-black/75 via-black/35 to-transparent"
+          : "bg-transparent"
       }`}
     >
       <div className="container-page flex h-[68px] items-center justify-between gap-4">
-        {/* Left: Logo + Nav Links */}
         <div className="flex items-center gap-6 lg:gap-7">
-          <Link href="/" className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-md">
+          <Link
+            href="/"
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D99FF] rounded-md [filter:drop-shadow(0_1px_6px_rgba(0,0,0,0.5))]"
+          >
             <WeztenLogo variant="color" showWordmark />
           </Link>
 
@@ -100,7 +101,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                 type="button"
                 aria-expanded={openMenu === "why"}
                 onClick={() => setOpenMenu(openMenu === "why" ? null : "why")}
-                className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-white/90 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-white hover:text-white/80 transition-colors [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]"
               >
                 Why Wezten
                 <ChevronDown
@@ -111,16 +112,16 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
               </button>
 
               {openMenu === "why" && (
-                <div className="absolute left-0 top-full mt-2 w-[360px] rounded-2xl border border-white/15 bg-[#060D1C]/98 p-3 shadow-2xl backdrop-blur-xl">
+                <div className="absolute left-0 top-full mt-2 w-[360px] rounded-2xl border border-white/15 bg-[#111318] p-3 shadow-2xl">
                   <div className="space-y-1">
                     <Link
                       href="/about"
                       className="flex items-start gap-3 rounded-xl p-3 hover:bg-white/5 transition-colors"
                     >
-                      <Globe2 className="h-5 w-5 text-sky-400 shrink-0 mt-0.5" />
+                      <Globe2 className="h-5 w-5 text-[#0D99FF] shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-semibold text-white">Asset-Light Global Network</p>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5">
                           Direct B2B trade between India, UAE, Saudi Arabia, Germany &amp; Netherlands.
                         </p>
                       </div>
@@ -129,10 +130,10 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       href="/guides"
                       className="flex items-start gap-3 rounded-xl p-3 hover:bg-white/5 transition-colors"
                     >
-                      <BookOpen className="h-5 w-5 text-blue-400 shrink-0 mt-0.5" />
+                      <BookOpen className="h-5 w-5 text-[#0D99FF] shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-semibold text-white">Export Compliance Guides</p>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5">
                           EU MRLs, SFDA/GCC standards, Spices Board &amp; AFI cashew specs.
                         </p>
                       </div>
@@ -141,10 +142,10 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       href="/contact"
                       className="flex items-start gap-3 rounded-xl p-3 hover:bg-white/5 transition-colors"
                     >
-                      <ShieldCheck className="h-5 w-5 text-sky-400 shrink-0 mt-0.5" />
+                      <ShieldCheck className="h-5 w-5 text-[#0D99FF] shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-semibold text-white">Verification &amp; Trust Desk</p>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5">
                           Admin-reviewed IEC, GSTIN, FSSAI &amp; strict data provenance.
                         </p>
                       </div>
@@ -154,13 +155,13 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
               )}
             </div>
 
-            {/* Marketplace dropdown */}
+            {/* Products dropdown */}
             <div className="relative">
               <button
                 type="button"
                 aria-expanded={openMenu === "marketplace"}
                 onClick={() => setOpenMenu(openMenu === "marketplace" ? null : "marketplace")}
-                className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-white/90 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[14px] font-medium text-white hover:text-white/80 transition-colors [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]"
               >
                 Products
                 <ChevronDown
@@ -171,35 +172,35 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
               </button>
 
               {openMenu === "marketplace" && (
-                <div className="absolute left-0 top-full mt-2 w-[460px] rounded-2xl border border-white/15 bg-[#060D1C]/98 p-4 shadow-2xl backdrop-blur-xl grid grid-cols-2 gap-2">
+                <div className="absolute left-0 top-full mt-2 w-[460px] rounded-2xl border border-white/15 bg-[#111318] p-4 shadow-2xl grid grid-cols-2 gap-2">
                   <Link
                     href="/products"
-                    className="col-span-2 flex items-center justify-between rounded-xl bg-blue-600/15 border border-blue-500/25 p-3 hover:bg-blue-600/25 transition-colors"
+                    className="col-span-2 flex items-center justify-between rounded-xl bg-[#0D99FF]/15 border border-[#0D99FF]/30 p-3 hover:bg-[#0D99FF]/25 transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <Package className="h-5 w-5 text-sky-400" />
+                      <Package className="h-5 w-5 text-[#0D99FF]" />
                       <div>
                         <p className="text-sm font-semibold text-white">All Export Products</p>
-                        <p className="text-xs text-slate-300">Search by HS code, grade &amp; MOQ</p>
+                        <p className="text-xs text-neutral-300">Search by HS code, grade &amp; MOQ</p>
                       </div>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-sky-400" />
+                    <ArrowRight className="h-4 w-4 text-[#0D99FF]" />
                   </Link>
                   <Link href="/categories/spices" className="rounded-xl p-3 hover:bg-white/5 transition-colors">
                     <p className="text-sm font-semibold text-white">Indian Spices</p>
-                    <p className="text-xs text-slate-400 mt-0.5">Pepper, Cardamom, Turmeric, Chilli</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">Pepper, Cardamom, Turmeric, Chilli</p>
                   </Link>
                   <Link href="/categories/coconut-products" className="rounded-xl p-3 hover:bg-white/5 transition-colors">
                     <p className="text-sm font-semibold text-white">Coconut Products</p>
-                    <p className="text-xs text-slate-400 mt-0.5">Desiccated, Oil, Copra, Milk</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">Desiccated, Oil, Copra, Milk</p>
                   </Link>
                   <Link href="/categories/cashew" className="rounded-xl p-3 hover:bg-white/5 transition-colors">
                     <p className="text-sm font-semibold text-white">Cashew Kernels</p>
-                    <p className="text-xs text-slate-400 mt-0.5">W180, W240, W320 &amp; RCN</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">W180, W240, W320 &amp; RCN</p>
                   </Link>
                   <Link href="/suppliers" className="rounded-xl p-3 hover:bg-white/5 transition-colors">
                     <p className="text-sm font-semibold text-white">Verified Suppliers</p>
-                    <p className="text-xs text-slate-400 mt-0.5">Indian Exporters &amp; FPOs</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">Indian Exporters &amp; FPOs</p>
                   </Link>
                 </div>
               )}
@@ -207,26 +208,21 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
 
             <Link
               href="/buyers"
-              className="rounded-full px-3.5 py-2 text-[14px] font-medium text-white/90 hover:text-white transition-colors"
+              className="rounded-full px-3.5 py-2 text-[14px] font-medium text-white hover:text-white/80 transition-colors [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]"
             >
               Importers
             </Link>
             <Link
               href="/trade-intelligence"
-              className="rounded-full px-3.5 py-2 text-[14px] font-medium text-white/90 hover:text-white transition-colors"
+              className="rounded-full px-3.5 py-2 text-[14px] font-medium text-white hover:text-white/80 transition-colors [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]"
             >
               Trade Intel
             </Link>
-
-            {/* Shopify-style Edition pill in Blue */}
             <Link
-              href="/trade-intelligence"
-              className="ml-2 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/20 transition-all"
+              href="/guides"
+              className="rounded-full px-3.5 py-2 text-[14px] font-medium text-white hover:text-white/80 transition-colors [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]"
             >
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-white">
-                <Sparkles className="h-2.5 w-2.5" />
-              </span>
-              <span>India → GCC/EU &apos;26</span>
+              Guides
             </Link>
           </nav>
         </div>
@@ -237,12 +233,12 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
             <>
               <Link
                 href={dashboardHref}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-black hover:bg-blue-50 transition-all"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-sm font-semibold text-black hover:bg-neutral-100 transition-all"
               >
                 {user.primaryRole === "admin" ? (
-                  <ShieldCheck className="h-4 w-4 text-blue-600" />
+                  <ShieldCheck className="h-4 w-4 text-[#0D99FF]" />
                 ) : (
-                  <LayoutDashboard className="h-4 w-4 text-blue-600" />
+                  <LayoutDashboard className="h-4 w-4 text-[#0D99FF]" />
                 )}
                 <span>
                   {user.primaryRole === "admin"
@@ -252,21 +248,19 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                     : "Buyer Portal"}
                 </span>
               </Link>
-              <div className="text-white">
-                <LogoutButton />
-              </div>
+              <LogoutButton />
             </>
           ) : (
             <>
               <Link
                 href="/login"
-                className="rounded-full px-4 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors"
+                className="rounded-full px-4 py-2 text-sm font-medium text-white hover:text-white/80 transition-colors [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]"
               >
                 Log in
               </Link>
               <Link
                 href="/register"
-                className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-blue-50 transition-all shadow-sm active:scale-[0.98]"
+                className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:bg-neutral-100 transition-all shadow-sm active:scale-[0.98]"
               >
                 Start for free
               </Link>
@@ -289,7 +283,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white hover:bg-black/70"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -298,25 +292,25 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
 
       {/* Mobile Full-Screen Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-black/98 px-5 py-6 space-y-5 max-h-[calc(100dvh-68px)] overflow-y-auto">
+        <div className="lg:hidden border-t border-white/10 bg-black px-5 py-6 space-y-5 max-h-[calc(100dvh-68px)] overflow-y-auto">
           <div className="space-y-1">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-blue-400 px-2 pb-1">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#0D99FF] px-2 pb-1">
               Marketplace
             </p>
             <Link href="/products" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <Package className="h-5 w-5 text-sky-400" /> Export Products
+              <Package className="h-5 w-5 text-[#0D99FF]" /> Export Products
             </Link>
             <Link href="/suppliers" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <Building2 className="h-5 w-5 text-sky-400" /> Verified Suppliers
+              <Building2 className="h-5 w-5 text-[#0D99FF]" /> Verified Suppliers
             </Link>
             <Link href="/buyers" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <Globe2 className="h-5 w-5 text-sky-400" /> Importer Discovery
+              <Globe2 className="h-5 w-5 text-[#0D99FF]" /> Importer Discovery
             </Link>
             <Link href="/trade-intelligence" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <BarChart3 className="h-5 w-5 text-sky-400" /> Trade Intelligence
+              <BarChart3 className="h-5 w-5 text-[#0D99FF]" /> Trade Intelligence
             </Link>
             <Link href="/guides" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
-              <BookOpen className="h-5 w-5 text-sky-400" /> Export Guides
+              <BookOpen className="h-5 w-5 text-[#0D99FF]" /> Export Guides
             </Link>
           </div>
 
@@ -339,7 +333,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                   href={dashboardHref}
                   className="flex h-12 items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-black"
                 >
-                  <FileSpreadsheet className="h-4 w-4 text-blue-600" /> Open Portal
+                  <FileSpreadsheet className="h-4 w-4 text-[#0D99FF]" /> Open Portal
                 </Link>
                 <div className="flex justify-center text-white">
                   <LogoutButton />

@@ -1,4 +1,4 @@
-﻿# Wezten Hero Video Pipeline — Native Gemini Omni 1.2 Flash (`gemini-api video`) + FFmpeg CDN Compression
+# Wezten Hero Video Pipeline — Native Gemini Omni 1.2 Flash (`gemini-api video`) + FFmpeg CDN Compression
 # Usage:
 #   1. Install gemini-api CLI (https://aistudio.google.com/docs/cli.md)
 #   2. Authenticate: gemini-api configure --api-key "<YOUR_GEMINI_API_KEY>"

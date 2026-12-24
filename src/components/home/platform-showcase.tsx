@@ -45,10 +45,22 @@ export function PlatformShowcase({
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
   const tabs = [
-    { slug: "all", label: "All Commodities" },
-    { slug: "spices", label: "Indian Spices" },
-    { slug: "coconut-products", label: "Coconut Products" },
-    { slug: "cashew", label: "Cashew Kernels" },
+    { slug: "all", label: "All", count: products.length },
+    {
+      slug: "spices",
+      label: "Indian Spices",
+      count: products.filter((p) => p.categorySlug === "spices").length,
+    },
+    {
+      slug: "coconut-products",
+      label: "Coconut Products",
+      count: products.filter((p) => p.categorySlug === "coconut-products").length,
+    },
+    {
+      slug: "cashew",
+      label: "Cashew Kernels",
+      count: products.filter((p) => p.categorySlug === "cashew").length,
+    },
   ];
 
   const visibleProducts =
@@ -73,7 +85,7 @@ export function PlatformShowcase({
           </div>
         </Reveal>
 
-        {/* Interactive Category Switcher Pills */}
+        {/* Interactive Category Switcher Pills with explicit "All" option */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
             {tabs.map((t) => {
@@ -83,22 +95,29 @@ export function PlatformShowcase({
                   key={t.slug}
                   type="button"
                   onClick={() => setActiveCategory(t.slug)}
-                  className={`rounded-full px-4 py-2 text-sm font-medium transition-all ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs sm:text-[13px] font-medium transition-colors ${
                     active
                       ? "bg-[#0D99FF] text-white"
                       : "bg-[#111318] text-neutral-300 border border-white/10 hover:bg-[#1B1F27] hover:text-white"
                   }`}
                 >
-                  {t.label}
+                  <span>{t.label}</span>
+                  <span
+                    className={`font-num text-[11px] ${
+                      active ? "text-white/85" : "text-neutral-500"
+                    }`}
+                  >
+                    {t.count}
+                  </span>
                 </button>
               );
             })}
           </div>
           <Link
             href="/products"
-            className="text-sm font-medium text-[#0D99FF] hover:text-[#3DB2FF] inline-flex items-center gap-1"
+            className="text-xs sm:text-sm font-medium text-[#0D99FF] hover:text-[#3DB2FF] inline-flex items-center gap-1"
           >
-            View all products ({verifiedSupplierCount} verified suppliers)
+            View all products (<span className="font-num">{verifiedSupplierCount}</span> verified suppliers)
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
@@ -125,7 +144,7 @@ export function PlatformShowcase({
                     />
                     <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                       {p.hsCode && (
-                        <span className="rounded-full bg-black/80 px-2.5 py-0.5 text-[11px] font-mono text-white border border-white/15">
+                        <span className="rounded-full bg-black/80 px-2.5 py-0.5 text-[11px] font-num text-white border border-white/15">
                           HS {p.hsCode}
                         </span>
                       )}
@@ -159,7 +178,7 @@ export function PlatformShowcase({
                         <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5 text-white shrink-0" />
                         <span className="truncate">{p.companyName}</span>
                       </Link>
-                      <span className="font-mono text-neutral-200 shrink-0">
+                      <span className="font-num text-neutral-200 shrink-0">
                         MOQ {p.moq} {p.unit}
                       </span>
                     </div>

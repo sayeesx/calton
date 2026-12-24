@@ -60,7 +60,7 @@ export function ShopifyHero({
   const videoBase = isMobile ? "/videos/wezten-hero-mobile" : "/videos/wezten-hero-desktop";
 
   return (
-    <section className="relative min-h-[calc(100svh-96px)] w-full flex flex-col justify-end overflow-hidden bg-black text-white">
+    <section className="relative min-h-[calc(100svh-80px)] w-full flex flex-col justify-end overflow-hidden bg-black text-white">
       {/* Raw, unfiltered full-bleed CDN hero video — zero tinted overlay filters */}
       <div className="absolute inset-0 z-0">
         {hasVideo && !reducedMotion ? (

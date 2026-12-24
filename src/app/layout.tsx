@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/env";
 import { Navbar } from "@/components/layout/navbar";
@@ -64,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   };
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${GeistSans.variable}`}>
       <body className="min-h-screen flex flex-col bg-surface text-navy-900 font-sans antialiased">
         <JsonLd data={orgJsonLd} />
         <JsonLd data={siteJsonLd} />

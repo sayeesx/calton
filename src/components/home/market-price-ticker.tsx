@@ -34,7 +34,7 @@ export function MarketPriceTicker() {
   if (items.length === 0) {
     return (
       <div
-        className="fixed top-[68px] inset-x-0 z-40 w-full h-7 bg-[#080A0E]/95 backdrop-blur-xl border-y border-white/[0.06]"
+        className="fixed top-[52px] inset-x-0 z-40 w-full h-7 bg-black/65 backdrop-blur-xl border-y border-white/[0.08]"
         aria-hidden="true"
       />
     );
@@ -44,10 +44,10 @@ export function MarketPriceTicker() {
     <div
       role="region"
       aria-label="Live international agricultural market prices"
-      className="marquee-track fixed top-[68px] inset-x-0 z-40 w-full h-7 overflow-hidden bg-[#080A0E]/95 backdrop-blur-xl border-y border-white/[0.07] flex items-center font-ticker"
+      className="marquee-track fixed top-[52px] inset-x-0 z-40 w-full h-7 overflow-hidden bg-black/65 backdrop-blur-xl border-y border-white/[0.08] flex items-center font-ticker"
     >
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#080A0E] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#080A0E] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-black/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-black/80 to-transparent" />
 
       <div className="flex w-max items-center gap-6 animate-marquee-left hover:[animation-play-state:paused]">
         {[...items, ...items].map((item, idx) => {
@@ -61,13 +61,13 @@ export function MarketPriceTicker() {
             >
               <span className="font-semibold text-white">{item.name}</span>
               <span className="text-[10px] text-neutral-500 uppercase">{item.symbol}</span>
-              <span className="font-semibold text-white">
+              <span className="font-num font-semibold text-white">
                 {item.priceDisplay}
                 {item.unit && <span className="text-neutral-400 font-normal">{item.unit}</span>}
               </span>
               {item.direction !== "flat" ? (
                 <span
-                  className={`inline-flex items-center gap-0.5 font-semibold ${
+                  className={`font-num inline-flex items-center gap-0.5 font-semibold ${
                     isUp ? "text-[#22C55E]" : "text-[#EF4444]"
                   }`}
                 >

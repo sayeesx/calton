@@ -86,6 +86,12 @@
 }
 
 @layer components {
+  .tabular-nums,
+  .font-num {
+    font-family: var(--font-geist-sans), var(--font-inter), system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
   .container-page {
     @apply mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10;
   }

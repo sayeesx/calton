@@ -6,6 +6,7 @@ import { withRlsContext } from "@/db";
 import { products, productCategories, companies, productAvailability } from "@/db/schema";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Button } from "@/components/ui/button";
+import { CategoryDropdown } from "@/components/marketplace/category-dropdown";
 import { formatCurrency } from "@/lib/utils";
 
 interface Props {
@@ -184,18 +185,10 @@ export default async function ProductsPage({ searchParams }: Props) {
               className="h-9 w-full rounded-xl border border-slate-200 bg-[#F7F8FA] pl-10 pr-3 text-sm text-[#111318] placeholder:text-neutral-400 focus:bg-white focus:border-[#0D99FF] focus:outline-none"
             />
           </div>
-          <select
-            name="category"
+          <CategoryDropdown
+            options={categories.map((c) => ({ slug: c.slug, name: c.name }))}
             defaultValue={category}
-            className="h-9 rounded-xl border border-slate-200 bg-[#F7F8FA] px-3 text-sm text-[#111318] focus:bg-white focus:border-[#0D99FF] focus:outline-none"
-          >
-            <option value="">All Categories</option>
-            {categories.map((c) => (
-              <option key={c.id} value={c.slug}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          />
           <input
             type="text"
             name="hs"
@@ -279,7 +272,7 @@ export default async function ProductsPage({ searchParams }: Props) {
 
                       <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
                         <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                        <span className="truncate">
+                        <span className="truncate font-num">
                           {dispatchLabel} · MOQ {p.moq} {p.unit}
                         </span>
                       </p>
@@ -288,12 +281,12 @@ export default async function ProductsPage({ searchParams }: Props) {
                     {/* Bottom Price + Compact Circular Figma Blue Arrow Action Button */}
                     <div className="mt-3.5 flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
+                        <p className="font-num text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
                           {p.indicativePrice
                             ? `${formatCurrency(p.indicativePrice, p.currency)}`
                             : "On RFQ"}
                         </p>
-                        <p className="text-[11px] text-neutral-400 truncate">
+                        <p className="font-num text-[11px] text-neutral-400 truncate">
                           {p.indicativePrice
                             ? `per ${p.unit}`
                             : p.hsCode

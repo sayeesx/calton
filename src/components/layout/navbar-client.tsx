@@ -83,10 +83,12 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
     <header
       ref={navRef}
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 border-0 ${
-        solidBg ? "bg-black/95 backdrop-blur-xl" : "bg-black/90 backdrop-blur-xl"
+        solidBg
+          ? "bg-black/72 backdrop-blur-xl"
+          : "bg-black/45 backdrop-blur-xl"
       }`}
     >
-      <div className="container-page flex h-[68px] items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-8 flex h-[52px] items-center justify-between gap-4">
         <div className="flex items-center gap-7">
           <Link
             href="/"
@@ -295,7 +297,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-black px-5 py-6 space-y-5 max-h-[calc(100dvh-68px)] overflow-y-auto">
+        <div className="lg:hidden bg-black/95 backdrop-blur-xl px-5 py-6 space-y-5 max-h-[calc(100dvh-52px)] overflow-y-auto">
           <div className="space-y-1">
             <Link href="/products" className="flex items-center gap-3 rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10">
               <Package strokeWidth={1.75} className="h-5 w-5 text-white" /> Export Products

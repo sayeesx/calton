@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { IN, AE, SA, DE, NL } from "country-flag-icons/react/3x2";
 import {
   GeoGlobe,
   type GeoGlobeHandle,
@@ -32,11 +33,11 @@ const TRADE_PORTS: readonly GlobeLocation[] = [
 ];
 
 const QUICK_PORTS = [
-  { id: "in-cok", label: "Kochi (IN)" },
-  { id: "ae-dxb", label: "Jebel Ali (AE)" },
-  { id: "sa-jed", label: "Jeddah (SA)" },
-  { id: "de-ham", label: "Hamburg (DE)" },
-  { id: "nl-rtm", label: "Rotterdam (NL)" },
+  { id: "in-cok", label: "Kochi (IN)", Flag: IN, country: "India" },
+  { id: "ae-dxb", label: "Jebel Ali (AE)", Flag: AE, country: "United Arab Emirates" },
+  { id: "sa-jed", label: "Jeddah (SA)", Flag: SA, country: "Saudi Arabia" },
+  { id: "de-ham", label: "Hamburg (DE)", Flag: DE, country: "Germany" },
+  { id: "nl-rtm", label: "Rotterdam (NL)", Flag: NL, country: "Netherlands" },
 ] as const;
 
 interface TradeFlowSpec {
@@ -195,26 +196,27 @@ export function BlueGlobeSection() {
             />
           </div>
 
-          {/* Interactive Port Focus Pills + Live Arrival Feed */}
+          {/* Interactive Port Focus Pills with Real Official Country SVG Flags */}
           <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
-            {QUICK_PORTS.map((port) => {
-              const active = selectedPort === port.id;
+            {QUICK_PORTS.map(({ id, label, Flag, country }) => {
+              const active = selectedPort === id;
               return (
                 <button
-                  key={port.id}
+                  key={id}
                   type="button"
                   onClick={() => {
-                    const next = active ? null : port.id;
+                    const next = active ? null : id;
                     setSelectedPort(next);
                     if (next) globeRef.current?.flyTo(next);
                   }}
-                  className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors border ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition-colors border ${
                     active
                       ? "bg-[#0D99FF] border-[#0D99FF] text-white"
                       : "bg-[#0D1015] border-white/12 text-neutral-300 hover:border-[#0D99FF] hover:text-white"
                   }`}
                 >
-                  {port.label}
+                  <Flag title={country} className="h-3 w-4 rounded-[2px] object-cover shrink-0" />
+                  <span>{label}</span>
                 </button>
               );
             })}

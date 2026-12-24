@@ -342,13 +342,13 @@ export default async function ProductDetailPage({
               {/* Clean White Metrics Strip — 100% Real Database Fields */}
               <div className="grid grid-cols-3 gap-2 rounded-xl bg-white p-3.5 border border-[#DBEAFE]">
                 <div>
-                  <p className="text-sm font-bold text-[#111318]">
+                  <p className="font-num text-sm font-bold text-[#111318]">
                     {company.yearEstablished || "—"}
                   </p>
                   <p className="text-[11px] text-neutral-500">Established</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#047857]">
+                  <p className="font-num text-sm font-bold text-[#047857]">
                     {supplierProfile?.exportExperienceYears != null
                       ? `${supplierProfile.exportExperienceYears} yrs`
                       : "Active"}
@@ -356,7 +356,7 @@ export default async function ProductDetailPage({
                   <p className="text-[11px] text-neutral-500">Export exp.</p>
                 </div>
                 <div>
-                  <p className="text-sm font-bold text-[#1D4ED8]">
+                  <p className="font-num text-sm font-bold text-[#1D4ED8]">
                     {certs.length > 0 ? `${certs.length} certs` : `${complianceItems.length} docs`}
                   </p>
                   <p className="text-[11px] text-neutral-500">Compliance</p>
@@ -478,7 +478,7 @@ export default async function ProductDetailPage({
           </div>
 
           {/* RIGHT COLUMN (3 cols): Sticky Colourful Trade & Logistics Action Sidebar */}
-          <div className="lg:col-span-3 lg:sticky lg:top-[84px]">
+          <div className="lg:col-span-3 lg:sticky lg:top-[68px]">
             <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
               {/* Subtle Gradient Top Dispatch Header */}
               <div className="bg-gradient-to-br from-[#F0F9FF] via-[#EFF6FF] to-[#F5F3FF] border-b border-slate-200/80 p-5 space-y-3">
@@ -670,12 +670,12 @@ export default async function ProductDetailPage({
 
                       <div className="mt-3.5 flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
+                          <p className="font-num text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
                             {item.indicativePrice
                               ? formatCurrency(item.indicativePrice, item.currency)
                               : "On RFQ"}
                           </p>
-                          <p className="text-[11px] text-neutral-400 truncate">
+                          <p className="font-num text-[11px] text-neutral-400 truncate">
                             {item.indicativePrice
                               ? `per ${item.unit}`
                               : item.hsCode

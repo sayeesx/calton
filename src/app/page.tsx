@@ -46,7 +46,7 @@ export default async function HomePage() {
             )
           )
           .orderBy(desc(products.updatedAt))
-          .limit(8);
+          .limit(12);
 
         const [{ count: supCount }] = await tx
           .select({ count: sql<number>`count(*)::int` })
@@ -81,8 +81,8 @@ export default async function HomePage() {
   );
 
   return (
-    <div className="bg-black text-white pt-[96px]">
-      {/* Fixed slim real-time international commodity price ticker pinned beneath 68px navbar */}
+    <div className="bg-black text-white pt-[80px]">
+      {/* Fixed slim real-time international commodity price ticker pinned beneath 52px blurred navbar */}
       <MarketPriceTicker />
 
       {/* Section 1: Raw Unfiltered Cinematic Hero Video Reel + Rotating Headline */}

@@ -34,7 +34,7 @@ export function RfqEngineShowcase({
                     <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5 text-white" />
                     Launch Corridors
                   </p>
-                  <p className="mt-2 text-5xl sm:text-6xl font-light tracking-tight text-white">
+                  <p className="mt-2 font-num text-5xl sm:text-6xl font-light tracking-tight text-white">
                     5
                   </p>
                   <p className="mt-1 text-xs text-neutral-400">IN → AE, SA, DE, NL</p>
@@ -44,7 +44,7 @@ export function RfqEngineShowcase({
                     <FileSpreadsheet strokeWidth={1.75} className="h-3.5 w-3.5 text-white" />
                     HS Classifications
                   </p>
-                  <p className="mt-2 text-5xl sm:text-6xl font-light tracking-tight text-white">
+                  <p className="mt-2 font-num text-5xl sm:text-6xl font-light tracking-tight text-white">
                     {hsCodeCount}+
                   </p>
                   <p className="mt-1 text-xs text-neutral-400">Across {categoryCount} core categories</p>

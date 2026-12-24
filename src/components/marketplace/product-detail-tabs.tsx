@@ -124,7 +124,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
               </span>
             </div>
             <div className="flex items-baseline gap-2 pt-0.5">
-              <span className="text-2xl sm:text-[30px] font-bold tracking-[-0.02em] text-[#111318]">
+              <span className="font-num text-2xl sm:text-[30px] font-bold tracking-[-0.02em] text-[#111318]">
                 {props.priceDisplay}
               </span>
               {props.priceDisplay !== "Upon RFQ" && (
@@ -133,7 +133,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
             </div>
             <p className="text-xs text-neutral-700">
               Minimum order quantity:{" "}
-              <span className="font-semibold text-[#111318]">
+              <span className="font-num font-semibold text-[#111318]">
                 {props.moq} {props.unit}
               </span>
             </p>

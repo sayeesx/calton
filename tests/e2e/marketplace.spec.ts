@@ -33,7 +33,7 @@ test.describe("SEO, Public Pages & Access Control", () => {
     await expect(page.locator("text=Grow around the world")).toBeVisible();
     await expect(page.locator("text=Rock steady.")).toBeVisible();
     await expect(page.locator('[data-slot="geo-globe"]')).toBeVisible();
-    await page.getByRole("button", { name: "Kochi (IN)" }).click();
+    await page.getByRole("button", { name: /Kochi \(IN\)/ }).click();
 
     // Verify zero horizontal overflow on desktop
     const desktopOverflow = await page.evaluate(
@@ -42,12 +42,15 @@ test.describe("SEO, Public Pages & Access Control", () => {
     expect(desktopOverflow).toBe(false);
 
     // Interactive corridor switcher test (click Germany DE)
-    await page.getByRole("button", { name: /Germany/ }).click();
+    await page.getByRole("button", { name: "Germany", exact: true }).click();
     await expect(page.getByText("CIF Hamburg · EUR / USD")).toBeVisible();
 
-    // Verify redesigned /products catalog grid & card controls
+    // Verify redesigned /products catalog grid, custom All Categories dropdown & arrow buttons
     await page.goto("/products");
     await expect(page.locator("h1")).toContainText("Agricultural Products");
+    await page.getByRole("combobox", { name: "Filter by product category" }).click();
+    await expect(page.getByRole("listbox", { name: "Product categories" })).toBeVisible();
+    await page.getByRole("option", { name: "Spices" }).click();
     await expect(page.locator('a[aria-label^="Inspect and enquire about "]').first()).toBeVisible();
     const productsDesktopOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth

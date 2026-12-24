@@ -15,21 +15,32 @@ import { PreFooterCta } from "@/components/home/pre-footer-cta";
 export const revalidate = 120;
 
 export default async function HomePage() {
-  const { categoryCount } = await withRlsContext(
-    { userId: null, role: "public" },
-    async (tx) => {
-      const [{ count: catCount }] = await tx
-        .select({ count: sql<number>`count(*)::int` })
-        .from(productCategories)
-        .where(eq(productCategories.isActive, true));
+  let categoryCount = 6;
+  let hsCount = 19;
 
-      return { categoryCount: catCount };
+  if (process.env.DATABASE_URL) {
+    try {
+      const counts = await withRlsContext(
+        { userId: null, role: "public" },
+        async (tx) => {
+          const [{ count: catCount }] = await tx
+            .select({ count: sql<number>`count(*)::int` })
+            .from(productCategories)
+            .where(eq(productCategories.isActive, true));
+
+          return { categoryCount: catCount };
+        }
+      );
+      categoryCount = counts.categoryCount;
+
+      const [{ hsCount: hCount }] = await adminDb
+        .select({ hsCount: sql<number>`count(*)::int` })
+        .from(hsCodes);
+      hsCount = hCount;
+    } catch (err) {
+      console.error("HomePage DB count query failed; using fallback counts:", err);
     }
-  );
-
-  const [{ hsCount }] = await adminDb
-    .select({ hsCount: sql<number>`count(*)::int` })
-    .from(hsCodes);
+  }
 
   const hasWebm = fs.existsSync(
     path.resolve(process.cwd(), "public/videos/wezten-hero-desktop.webm")

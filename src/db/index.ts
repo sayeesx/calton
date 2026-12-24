@@ -12,26 +12,36 @@ declare global {
   var __pgAdminPool: Pool | undefined;
 }
 
+function buildPoolConfig(connectionString: string | undefined, max: number) {
+  const isRemote =
+    Boolean(connectionString) &&
+    !connectionString!.includes("localhost") &&
+    !connectionString!.includes("127.0.0.1");
+  const wantsSsl =
+    Boolean(connectionString?.includes("sslmode=require")) ||
+    (isRemote && process.env.NODE_ENV === "production");
+
+  return {
+    connectionString,
+    max: process.env.VERCEL ? Math.min(max, 5) : max,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 5000,
+    ...(wantsSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+  };
+}
+
 function getPool(): Pool {
   if (!global.__pgPool) {
-    global.__pgPool = new Pool({
-      connectionString: process.env.DATABASE_URL,
-      max: 15,
-      idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 5000,
-    });
+    global.__pgPool = new Pool(buildPoolConfig(process.env.DATABASE_URL, 15));
   }
   return global.__pgPool;
 }
 
 function getAdminPool(): Pool {
   if (!global.__pgAdminPool) {
-    global.__pgAdminPool = new Pool({
-      connectionString: process.env.DATABASE_ADMIN_URL || process.env.DATABASE_URL,
-      max: 5,
-      idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 5000,
-    });
+    global.__pgAdminPool = new Pool(
+      buildPoolConfig(process.env.DATABASE_ADMIN_URL || process.env.DATABASE_URL, 5)
+    );
   }
   return global.__pgAdminPool;
 }

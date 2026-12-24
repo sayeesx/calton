@@ -135,7 +135,7 @@ export function ProductDetailGallery({
           role="dialog"
           aria-modal="true"
           aria-label={`Full size view of ${productName}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#100C21]/92 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4 backdrop-blur-sm"
           onClick={() => setZoomOpen(false)}
         >
           <button

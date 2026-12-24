@@ -116,7 +116,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
               </button>
 
               {openMenu === "why" && (
-                <div className="absolute left-0 top-full mt-2 w-[360px] rounded-[6px] bg-[#1A162D] p-2.5 border border-white/[0.14]">
+                <div className="absolute left-0 top-full mt-2 w-[360px] rounded-[6px] bg-[#0A0A0A] p-2.5 border border-white/[0.16]">
                   <div className="space-y-0.5">
                     <Link
                       href="/about"
@@ -125,7 +125,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       <Globe strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-medium text-white">Asset-Light Global Network</p>
-                        <p className="text-xs text-[#A8A3C2] mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5">
                           Direct B2B trade between India, UAE, Saudi Arabia, Germany &amp; Netherlands.
                         </p>
                       </div>
@@ -137,7 +137,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       <BookOpen strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-medium text-white">Export Compliance Guides</p>
-                        <p className="text-xs text-[#A8A3C2] mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5">
                           EU MRLs, SFDA/GCC standards, Spices Board &amp; AFI cashew specs.
                         </p>
                       </div>
@@ -149,7 +149,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       <ShieldCheck strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
                         <p className="text-sm font-medium text-white">Verification &amp; Trust Desk</p>
-                        <p className="text-xs text-[#A8A3C2] mt-0.5">
+                        <p className="text-xs text-neutral-400 mt-0.5">
                           Admin-reviewed IEC, GSTIN, FSSAI &amp; strict data provenance.
                         </p>
                       </div>
@@ -177,7 +177,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
               </button>
 
               {openMenu === "marketplace" && (
-                <div className="absolute left-0 top-full mt-2 w-[440px] rounded-[6px] bg-[#1A162D] p-3 border border-white/[0.14] grid grid-cols-2 gap-1.5">
+                <div className="absolute left-0 top-full mt-2 w-[440px] rounded-[6px] bg-[#0A0A0A] p-3 border border-white/[0.16] grid grid-cols-2 gap-1.5">
                   <Link
                     href="/products"
                     className="col-span-2 flex items-center justify-between rounded-[4px] bg-white/[0.06] p-3 hover:bg-white/[0.1] transition-colors"
@@ -186,26 +186,26 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
                       <Boxes strokeWidth={1.75} className="h-4 w-4 text-white" />
                       <div>
                         <p className="text-sm font-medium text-white">All Export Products</p>
-                        <p className="text-xs text-[#A8A3C2]">Filter by HS code, grade &amp; MOQ</p>
+                        <p className="text-xs text-neutral-400">Filter by HS code, grade &amp; MOQ</p>
                       </div>
                     </div>
                     <ArrowRight strokeWidth={1.75} className="h-4 w-4 text-white" />
                   </Link>
                   <Link href="/categories/spices" className="rounded-[4px] p-3 hover:bg-white/[0.06] transition-colors">
                     <p className="text-sm font-medium text-white">Indian Spices</p>
-                    <p className="text-xs text-[#A8A3C2] mt-0.5">Pepper, Cardamom, Turmeric</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">Pepper, Cardamom, Turmeric</p>
                   </Link>
                   <Link href="/categories/coconut-products" className="rounded-[4px] p-3 hover:bg-white/[0.06] transition-colors">
                     <p className="text-sm font-medium text-white">Coconut Products</p>
-                    <p className="text-xs text-[#A8A3C2] mt-0.5">Desiccated, Oil, Copra, Milk</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">Desiccated, Oil, Copra, Milk</p>
                   </Link>
                   <Link href="/categories/cashew" className="rounded-[4px] p-3 hover:bg-white/[0.06] transition-colors">
                     <p className="text-sm font-medium text-white">Cashew Kernels</p>
-                    <p className="text-xs text-[#A8A3C2] mt-0.5">W180, W240, W320 &amp; RCN</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">W180, W240, W320 &amp; RCN</p>
                   </Link>
                   <Link href="/suppliers" className="rounded-[4px] p-3 hover:bg-white/[0.06] transition-colors">
                     <p className="text-sm font-medium text-white">Verified Suppliers</p>
-                    <p className="text-xs text-[#A8A3C2] mt-0.5">Exporters, Processors &amp; FPOs</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">Exporters, Processors &amp; FPOs</p>
                   </Link>
                 </div>
               )}
@@ -297,7 +297,7 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#100C21]/95 backdrop-blur-xl px-5 py-6 space-y-5 max-h-[calc(100dvh-52px)] overflow-y-auto border-t border-white/[0.1]">
+        <div className="lg:hidden bg-black/95 backdrop-blur-xl px-5 py-6 space-y-5 max-h-[calc(100dvh-52px)] overflow-y-auto border-t border-white/[0.12]">
           <div className="space-y-1">
             <Link href="/products" className="flex items-center gap-3 rounded-[4px] px-3 py-2.5 text-sm font-medium text-white hover:bg-white/10">
               <Package strokeWidth={1.75} className="h-4 w-4 text-white" /> Export Products
@@ -317,13 +317,13 @@ export function NavbarClient({ user }: { user: NavbarUser | null }) {
           </div>
 
           <div className="pt-2 grid grid-cols-3 gap-2 text-center text-xs">
-            <Link href="/categories/spices" className="rounded-[4px] bg-[#1A162D] border border-white/[0.12] py-2 text-white">
+            <Link href="/categories/spices" className="rounded-[4px] bg-[#0A0A0A] border border-white/[0.14] py-2 text-white">
               Spices
             </Link>
-            <Link href="/categories/coconut-products" className="rounded-[4px] bg-[#1A162D] border border-white/[0.12] py-2 text-white">
+            <Link href="/categories/coconut-products" className="rounded-[4px] bg-[#0A0A0A] border border-white/[0.14] py-2 text-white">
               Coconut
             </Link>
-            <Link href="/categories/cashew" className="rounded-[4px] bg-[#1A162D] border border-white/[0.12] py-2 text-white">
+            <Link href="/categories/cashew" className="rounded-[4px] bg-[#0A0A0A] border border-white/[0.14] py-2 text-white">
               Cashew
             </Link>
           </div>

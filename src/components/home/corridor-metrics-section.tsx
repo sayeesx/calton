@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Database, ShieldCheck, Globe2 } from "lucide-react";
+import { ArrowUpRight, Database, ShieldCheck, Globe2 } from "lucide-react";
 import { AE, DE, NL, SA, IN } from "country-flag-icons/react/3x2";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -93,64 +92,35 @@ const CORRIDOR_CARDS: CorridorCard[] = [
 ];
 
 export function CorridorMetricsSection() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  function scrollCards(direction: "left" | "right") {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollBy({
-      left: direction === "left" ? -340 : 340,
-      behavior: "smooth",
-    });
-  }
-
   return (
     <section className="relative bg-[#100C21] materialize-grid-bg text-white py-20 sm:py-28 border-t border-white/[0.08] overflow-hidden">
       <div className="container-page relative z-10">
         <Reveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <h2 className="text-[30px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-white">
-                Built for global trade &amp; procurement teams
-              </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-[#A8A3C2]">
-                Inspect verified launch corridors, compliance frameworks, and official datasets.
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollCards("left")}
-                aria-label="Scroll corridor cards left"
-                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.16] bg-[#1A162D] text-white hover:border-[#5B82E6] transition-colors"
-              >
-                <ChevronLeft strokeWidth={1.75} className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollCards("right")}
-                aria-label="Scroll corridor cards right"
-                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.16] bg-[#1A162D] text-white hover:border-[#5B82E6] transition-colors"
-              >
-                <ChevronRight strokeWidth={1.75} className="h-4 w-4" />
-              </button>
-            </div>
+          <div className="max-w-2xl">
+            <h2 className="text-[30px] sm:text-[42px] font-normal leading-[1.1] tracking-[-0.025em] text-white">
+              Built for global trade &amp; procurement teams
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-[#A8A3C2]">
+              Inspect verified launch corridors, compliance frameworks, and official datasets.
+            </p>
           </div>
         </Reveal>
+      </div>
 
-        {/* Horizontal Materialize Metric Cards Strip */}
-        <div
-          ref={scrollRef}
-          className="mt-10 flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory"
-        >
-          {CORRIDOR_CARDS.map((card) => {
+      {/* Continuous Ticker-Style Moving Card Carousel (exact same card layout & design, pauses on hover) */}
+      <div className="marquee-track relative mt-10 overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-28 bg-gradient-to-r from-[#100C21] to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-28 bg-gradient-to-l from-[#100C21] to-transparent" />
+
+        <div className="flex w-max gap-5 animate-marquee-left py-1">
+          {[...CORRIDOR_CARDS, ...CORRIDOR_CARDS].map((card, idx) => {
             const Flag = card.flag;
             const Icon = card.icon;
             return (
               <Link
-                key={card.id}
+                key={`${card.id}-${idx}`}
                 href={card.href}
-                className="group snap-start flex w-[290px] sm:w-[320px] shrink-0 flex-col justify-between rounded-[6px] border border-white/[0.16] bg-[#161229]/95 p-6 hover:border-[#5B82E6] transition-colors"
+                className="group flex w-[290px] sm:w-[320px] shrink-0 flex-col justify-between rounded-[6px] border border-white/[0.16] bg-[#161229]/95 p-6 hover:border-[#5B82E6] transition-colors"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">

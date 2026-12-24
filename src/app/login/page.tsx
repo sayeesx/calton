@@ -10,19 +10,21 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <div className="container-page py-16">
-      <div className="mx-auto max-w-md">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-xl">Sign in to your account</CardTitle>
-            <CardDescription>
-              Access your supplier catalogue, buyer RFQs, quotations, and secure messaging.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <LoginForm />
-          </CardContent>
-        </Card>
+    <div className="min-h-screen bg-black text-white py-16">
+      <div className="container-page">
+        <div className="mx-auto max-w-md">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-xl">Sign in to your account</CardTitle>
+              <CardDescription>
+                Access your supplier catalogue, buyer RFQs, quotations, and secure messaging.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <LoginForm />
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );

@@ -55,7 +55,7 @@ export function EnquiryTrigger({
 
   if (userRole === "supplier") {
     return (
-      <p className="text-xs text-neutral-400 rounded-[6px] border border-white/[0.12] bg-[#151129] p-3">
+      <p className="text-xs text-neutral-400 rounded-[6px] border border-white/[0.12] bg-black p-3">
         Signed in as a Supplier. Switch to a Buyer account to send purchase enquiries or RFQs.
       </p>
     );
@@ -121,7 +121,7 @@ export function EnquiryTrigger({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 rounded-[6px] border border-white/[0.12] bg-[#151129] p-4">
+    <form onSubmit={handleSubmit} className="space-y-3 rounded-[6px] border border-white/[0.14] bg-black p-4">
       <h4 className="text-sm font-medium text-white">Contact {supplierName}</h4>
       {error && (
         <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-300">

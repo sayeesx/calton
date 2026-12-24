@@ -71,8 +71,8 @@ export function RegisterForm({ defaultRole = "supplier" }: { defaultRole?: "supp
           }}
           className={`rounded-[4px] border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
             role === "supplier"
-              ? "border-[#2B59C3] bg-[#2B59C3]/20 text-white"
-              : "border-white/[0.14] bg-[#151129] text-neutral-400 hover:border-white/30 hover:text-white"
+              ? "border-white bg-white text-black"
+              : "border-white/[0.18] bg-black text-neutral-400 hover:border-white/40 hover:text-white"
           }`}
         >
           I am a Supplier / Exporter
@@ -85,8 +85,8 @@ export function RegisterForm({ defaultRole = "supplier" }: { defaultRole?: "supp
           }}
           className={`rounded-[4px] border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
             role === "buyer"
-              ? "border-[#2B59C3] bg-[#2B59C3]/20 text-white"
-              : "border-white/[0.14] bg-[#151129] text-neutral-400 hover:border-white/30 hover:text-white"
+              ? "border-white bg-white text-black"
+              : "border-white/[0.18] bg-black text-neutral-400 hover:border-white/40 hover:text-white"
           }`}
         >
           I am an International Buyer

@@ -133,10 +133,10 @@ export function BuyerPortal({ userId, company, categories, rfqs }: BuyerPortalPr
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
         <div>
-          <h1 className="text-2xl font-semibold text-navy-900">{company.name}</h1>
-          <p className="mt-1 text-xs text-navy-500">
+          <h1 className="text-2xl font-medium tracking-tight text-white">{company.name}</h1>
+          <p className="mt-1 text-xs text-neutral-400">
             Buyer Portal • {[company.city, company.countryCode].filter(Boolean).join(", ")}
           </p>
         </div>
@@ -150,14 +150,14 @@ export function BuyerPortal({ userId, company, categories, rfqs }: BuyerPortalPr
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-3">
         <button
           type="button"
           onClick={() => setTab("rfqs")}
-          className={`rounded-md px-3.5 py-2 text-sm font-medium ${
+          className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
             tab === "rfqs"
-              ? "bg-forest-700 text-white"
-              : "bg-white border border-slate-200 text-navy-700"
+              ? "bg-[#0D99FF] text-white"
+              : "bg-[#0D1015] border border-white/[0.1] text-neutral-300 hover:border-white/25 hover:text-white"
           }`}
         >
           RFQs &amp; Quotations ({rfqs.length})
@@ -165,10 +165,10 @@ export function BuyerPortal({ userId, company, categories, rfqs }: BuyerPortalPr
         <button
           type="button"
           onClick={() => setTab("messages")}
-          className={`rounded-md px-3.5 py-2 text-sm font-medium ${
+          className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
             tab === "messages"
-              ? "bg-forest-700 text-white"
-              : "bg-white border border-slate-200 text-navy-700"
+              ? "bg-[#0D99FF] text-white"
+              : "bg-[#0D1015] border border-white/[0.1] text-neutral-300 hover:border-white/25 hover:text-white"
           }`}
         >
           Messages &amp; Enquiries
@@ -176,12 +176,12 @@ export function BuyerPortal({ userId, company, categories, rfqs }: BuyerPortalPr
       </div>
 
       {notice && (
-        <div className="rounded-md border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm text-blue-900">
+        <div className="rounded-xl border border-[#0D99FF]/30 bg-[#0D99FF]/10 px-4 py-2.5 text-sm text-[#BAE6FD]">
           {notice}
         </div>
       )}
       {error && (
-        <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-900">
+        <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
           {error}
         </div>
       )}
@@ -237,7 +237,7 @@ export function BuyerPortal({ userId, company, categories, rfqs }: BuyerPortalPr
                         {rfq.quotations.map((q) => (
                           <div
                             key={q.id}
-                            className="rounded-md border border-slate-200 bg-surface-subtle p-3.5 space-y-2"
+                            className="rounded-xl border border-white/[0.08] bg-[#0A0D12] p-3.5 space-y-2"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div>

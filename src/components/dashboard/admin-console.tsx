@@ -70,14 +70,14 @@ export function AdminConsole({ companies, auditLogs }: AdminConsoleProps) {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-slate-200 pb-4">
-        <h1 className="text-2xl font-semibold text-navy-900">Administrator Console</h1>
-        <p className="mt-1 text-xs text-navy-500">
+      <div className="border-b border-white/[0.08] pb-4">
+        <h1 className="text-2xl font-medium tracking-tight text-white">Administrator Console</h1>
+        <p className="mt-1 text-xs text-neutral-400">
           Company verification, official trade data ingestion, and security audit logs.
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-3">
         {(
           [
             ["verifications", `Company Verifications (${companies.length})`],
@@ -89,10 +89,10 @@ export function AdminConsole({ companies, auditLogs }: AdminConsoleProps) {
             key={k}
             type="button"
             onClick={() => setTab(k)}
-            className={`rounded-md px-3.5 py-2 text-sm font-medium ${
+            className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
               tab === k
-                ? "bg-forest-700 text-white"
-                : "bg-white border border-slate-200 text-navy-700"
+                ? "bg-[#0D99FF] text-white"
+                : "bg-[#0D1015] border border-white/[0.1] text-neutral-300 hover:border-white/25 hover:text-white"
             }`}
           >
             {label}
@@ -101,12 +101,12 @@ export function AdminConsole({ companies, auditLogs }: AdminConsoleProps) {
       </div>
 
       {notice && (
-        <div className="rounded-md border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm text-blue-900">
+        <div className="rounded-xl border border-[#0D99FF]/30 bg-[#0D99FF]/10 px-4 py-2.5 text-sm text-[#BAE6FD]">
           {notice}
         </div>
       )}
       {error && (
-        <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-900">
+        <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
           {error}
         </div>
       )}
@@ -193,7 +193,7 @@ export function AdminConsole({ companies, auditLogs }: AdminConsoleProps) {
           <CardContent className="space-y-4">
             <p className="text-xs text-navy-600">
               Expected CSV columns:{" "}
-              <code className="bg-slate-100 px-1.5 py-0.5 rounded">
+              <code className="font-num bg-white/[0.08] px-1.5 py-0.5 rounded text-neutral-200">
                 reporter_country_code,partner_country_code,hs_code,commodity_name,direction,reporting_year,reporting_month,trade_value_usd,quantity,unit,currency,classification,source_reference
               </code>
             </p>

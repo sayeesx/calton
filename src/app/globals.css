@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #111318;
-    --muted: #f8fafc;
-    --muted-foreground: #64748b;
-    --card: #ffffff;
-    --border: #e2e8f0;
+    color-scheme: dark;
+    --background: #000000;
+    --foreground: #f8fafc;
+    --muted: #11151c;
+    --muted-foreground: #94a3b8;
+    --card: #0d1015;
+    --border: rgba(255, 255, 255, 0.1);
     --destructive: #ef4444;
     --primary: #0d99ff;
     --primary-hover: #007be5;
     --dark-canvas: #000000;
-    --dark-surface: #0d1117;
-    /* Connection Globe tokens tuned to Wezten Figma Blue */
+    --dark-surface: #0d1015;
     --lumesec: #0d99ff;
     --lumesec-foreground: #fafafa;
     --lumesec-soft: #60a5fa;
-    --lumesec-shine: #0062b8;
-    --lumesec-glint: #bae6fd;
-    --lumesec-success: #16a34a;
+    --lumesec-shine: #ffffff;
+    --lumesec-glint: #ffffff;
+    --lumesec-success: #22c55e;
     --lumesec-warning: #f59e0b;
-    --lumesec-info: #0284c7;
+    --lumesec-info: #38bdf8;
   }
 
   .dark,
@@ -31,7 +31,7 @@
     --foreground: #f8fafc;
     --muted-foreground: #94a3b8;
     --card: #060910;
-    --border: rgba(255, 255, 255, 0.14);
+    --border: rgba(255, 255, 255, 0.12);
     --destructive: #ef4444;
     --lumesec: #0d99ff;
     --lumesec-foreground: #fafafa;
@@ -97,11 +97,11 @@
   }
 
   .data-table-th {
-    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-navy-600 bg-surface-subtle border-b border-slate-200;
+    @apply px-4 py-3 text-left text-[11px] font-medium uppercase tracking-wider text-neutral-400 bg-[#0A0D12] border-b border-white/[0.08];
   }
 
   .data-table-td {
-    @apply px-4 py-3 text-sm text-navy-900 border-b border-slate-100;
+    @apply px-4 py-3 text-sm text-neutral-200 border-b border-white/[0.06];
   }
 
   .reveal-hidden {

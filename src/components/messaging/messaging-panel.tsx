@@ -114,8 +114,8 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 min-h-[460px]">
       {/* Conversation List */}
-      <div className="rounded-lg border border-slate-200 bg-white flex flex-col">
-        <div className="p-3 border-b border-slate-100 flex items-center gap-2">
+      <div className="rounded-xl border border-white/[0.09] bg-[#0D1015] flex flex-col">
+        <div className="p-3 border-b border-white/[0.08] flex items-center gap-2">
           <Input
             placeholder="Search conversations..."
             value={search}
@@ -132,10 +132,10 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
             <RefreshCw className="h-4 w-4" />
           </Button>
         </div>
-        <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+        <div className="flex-1 overflow-y-auto divide-y divide-white/[0.06]">
           {filtered.length === 0 ? (
-            <div className="p-6 text-center text-xs text-navy-500">
-              <MessageSquare className="h-6 w-6 mx-auto text-slate-300 mb-2" />
+            <div className="p-6 text-center text-xs text-neutral-500">
+              <MessageSquare className="h-6 w-6 mx-auto text-neutral-600 mb-2" />
               No conversations yet.
             </div>
           ) : (
@@ -145,20 +145,22 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
                 type="button"
                 onClick={() => setSelectedId(c.id)}
                 className={`w-full text-left p-3.5 transition-colors ${
-                  selectedId === c.id ? "bg-forest-50 border-l-2 border-forest-700" : "hover:bg-slate-50"
+                  selectedId === c.id
+                    ? "bg-[#0D99FF]/12 border-l-2 border-[#0D99FF]"
+                    : "hover:bg-white/[0.04]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-navy-900 truncate">{c.subject}</span>
+                  <span className="text-xs font-medium text-white truncate">{c.subject}</span>
                   <Badge variant="neutral" className="text-[10px]">
                     {c.contextType}
                   </Badge>
                 </div>
-                <p className="mt-1 text-[11px] text-navy-500 truncate">
+                <p className="mt-1 text-[11px] text-neutral-400 truncate">
                   {c.buyerCompanyName} ↔ {c.supplierCompanyName}
                 </p>
                 {c.lastMessagePreview && (
-                  <p className="mt-1 text-xs text-navy-600 truncate">{c.lastMessagePreview}</p>
+                  <p className="mt-1 text-xs text-neutral-500 truncate">{c.lastMessagePreview}</p>
                 )}
               </button>
             ))
@@ -167,17 +169,17 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
       </div>
 
       {/* Active Thread */}
-      <div className="lg:col-span-2 rounded-lg border border-slate-200 bg-white flex flex-col">
+      <div className="lg:col-span-2 rounded-xl border border-white/[0.09] bg-[#0D1015] flex flex-col">
         {activeConv ? (
           <>
-            <div className="p-4 border-b border-slate-100">
-              <h3 className="text-sm font-semibold text-navy-900">{activeConv.subject}</h3>
-              <p className="text-xs text-navy-500">
+            <div className="p-4 border-b border-white/[0.08]">
+              <h3 className="text-sm font-medium text-white">{activeConv.subject}</h3>
+              <p className="text-xs text-neutral-400">
                 {activeConv.buyerCompanyName} ↔ {activeConv.supplierCompanyName}
               </p>
             </div>
 
-            <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[340px] bg-surface-subtle/50">
+            <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[340px] bg-[#090B10]">
               {messages.map((m) => {
                 const isOwn = m.senderUserId === currentUserId;
                 return (
@@ -186,15 +188,15 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
                     className={`flex flex-col ${isOwn ? "items-end" : "items-start"}`}
                   >
                     <div
-                      className={`max-w-[82%] rounded-lg px-3.5 py-2.5 text-sm ${
+                      className={`max-w-[82%] rounded-xl px-3.5 py-2.5 text-sm ${
                         isOwn
-                          ? "bg-forest-700 text-white"
-                          : "border border-slate-200 bg-white text-navy-900"
+                          ? "bg-[#0D99FF] text-white"
+                          : "border border-white/[0.1] bg-[#131720] text-neutral-100"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-3 text-[11px] opacity-80 mb-1">
                         <span className="font-medium">{m.senderName}</span>
-                        <span>{formatDate(m.createdAt)}</span>
+                        <span className="font-num">{formatDate(m.createdAt)}</span>
                       </div>
                       <p className="whitespace-pre-wrap leading-relaxed">{m.body}</p>
                     </div>
@@ -202,7 +204,7 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
                       <button
                         type="button"
                         onClick={() => handleReport(m.id)}
-                        className="mt-1 inline-flex items-center gap-1 text-[11px] text-slate-400 hover:text-red-600"
+                        className="mt-1 inline-flex items-center gap-1 text-[11px] text-neutral-500 hover:text-red-400"
                       >
                         <Flag className="h-3 w-3" /> {m.isFlagged ? "Flagged" : "Report"}
                       </button>
@@ -212,8 +214,8 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
               })}
             </div>
 
-            <form onSubmit={handleSend} className="p-3 border-t border-slate-100 flex gap-2">
-              {error && <span className="text-xs text-red-700 self-center">{error}</span>}
+            <form onSubmit={handleSend} className="p-3 border-t border-white/[0.08] flex gap-2">
+              {error && <span className="text-xs text-red-400 self-center">{error}</span>}
               <Input
                 placeholder="Write a secure trade message..."
                 value={draft}
@@ -221,13 +223,13 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
                 disabled={sending}
               />
               <Button type="submit" disabled={sending || !draft.trim()}>
-                <Send className="h-4 w-4" />
+                <Send className="h-3.5 w-3.5" />
                 Send
               </Button>
             </form>
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center p-8 text-sm text-navy-500">
+          <div className="flex-1 flex items-center justify-center p-8 text-sm text-neutral-500">
             Select a conversation to view trade messages.
           </div>
         )}

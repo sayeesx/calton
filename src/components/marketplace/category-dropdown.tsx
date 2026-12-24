@@ -57,14 +57,14 @@ export function CategoryDropdown({
         onClick={() => setOpen((prev) => !prev)}
         className={`flex h-9 w-full items-center justify-between gap-2 rounded-xl border px-3 text-left text-sm transition-colors focus:outline-none ${
           open
-            ? "border-[#0D99FF] bg-white text-[#111318]"
-            : "border-slate-200 bg-[#F7F8FA] text-[#111318] hover:border-slate-300"
+            ? "border-[#0D99FF] bg-[#11151C] text-white"
+            : "border-white/[0.12] bg-[#090B10] text-white hover:border-white/25"
         }`}
       >
         <span className="truncate">{selectedLabel}</span>
         <ChevronDown
           strokeWidth={1.75}
-          className={`h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-150 ${
+          className={`h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-150 ${
             open ? "rotate-180 text-[#0D99FF]" : ""
           }`}
         />
@@ -74,7 +74,7 @@ export function CategoryDropdown({
         <div
           role="listbox"
           aria-label="Product categories"
-          className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-white p-1"
+          className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border border-white/[0.12] bg-[#11151C] p-1"
         >
           <button
             type="button"
@@ -86,8 +86,8 @@ export function CategoryDropdown({
             }}
             className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs sm:text-[13px] transition-colors ${
               value === ""
-                ? "bg-[#EFF6FF] font-semibold text-[#0062B8]"
-                : "text-[#111318] hover:bg-[#F7F8FA]"
+                ? "bg-[#0D99FF]/15 font-medium text-[#38BDF8]"
+                : "text-neutral-200 hover:bg-white/[0.06]"
             }`}
           >
             <span>All Categories</span>
@@ -108,8 +108,8 @@ export function CategoryDropdown({
                 }}
                 className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs sm:text-[13px] transition-colors ${
                   active
-                    ? "bg-[#EFF6FF] font-semibold text-[#0062B8]"
-                    : "text-[#111318] hover:bg-[#F7F8FA]"
+                    ? "bg-[#0D99FF]/15 font-medium text-[#38BDF8]"
+                    : "text-neutral-200 hover:bg-white/[0.06]"
                 }`}
               >
                 <span className="truncate">{opt.name}</span>

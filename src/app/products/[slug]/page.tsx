@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Ship,
   BarChart3,
-  Sparkles,
 } from "lucide-react";
 import { IN, AE, SA, DE, NL, GB, US } from "country-flag-icons/react/3x2";
 import { withRlsContext } from "@/db";
@@ -194,7 +193,6 @@ export default async function ProductDetailPage({
   const { product, category, subcategory, company, supplierProfile, certs, availability, images, related } =
     data;
 
-  // Build valid JSON-LD Product (only include Offer when genuine indicative price exists)
   const productJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -262,7 +260,7 @@ export default async function ProductDetailPage({
     .join("");
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] pb-16 pt-6">
+    <div className="min-h-screen bg-black text-white pb-16 pt-6">
       <JsonLd data={productJsonLd} />
 
       <div className="container-page">
@@ -276,15 +274,15 @@ export default async function ProductDetailPage({
         />
 
         {product.isSample && (
-          <div className="mb-5 rounded-xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50/70 px-4 py-2.5 text-xs text-amber-950">
+          <div className="mb-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
             <strong>Sample Demonstration Listing:</strong> Illustrates structured B2B agricultural
             specifications and is not a live commercial offer.
           </div>
         )}
 
-        {/* Professional Alibaba-Inspired 3-Column Product Detail Grid — zero shadows, rich subtle gradients */}
+        {/* Institutional Dark 3-Column B2B Product Detail Grid — Zero AI Slop */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* LEFT COLUMN (4 cols): Studio Product Gallery + Colourful Gradient Verified Supplier Card */}
+          {/* LEFT COLUMN (4 cols): Gallery + Verified Supplier Card */}
           <div className="lg:col-span-4 space-y-5">
             <ProductDetailGallery
               images={galleryImages}
@@ -292,21 +290,20 @@ export default async function ProductDetailPage({
               isSample={product.isSample}
             />
 
-            {/* Verified Supplier Summary Card (Alibaba Sky-to-Indigo Gradient Card) */}
-            <div className="rounded-2xl bg-gradient-to-br from-[#E6F3FF] via-[#EFF6FF] to-[#EEF2FF] border border-[#BFDBFE] p-4 sm:p-5 space-y-4">
+            <div className="rounded-2xl bg-[#0D1015] border border-white/[0.09] p-4 sm:p-5 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0D99FF] to-[#1D4ED8] text-sm font-bold text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#11151C] border border-white/[0.12] text-xs font-semibold text-white">
                     {initials || "WZ"}
                   </div>
                   <div className="min-w-0">
                     <Link
                       href={`/suppliers/${company.slug}`}
-                      className="block text-sm sm:text-[15px] font-semibold text-[#111318] underline decoration-slate-400 underline-offset-2 hover:text-[#0D99FF] truncate"
+                      className="block text-sm sm:text-[15px] font-medium text-white hover:text-[#38BDF8] truncate transition-colors"
                     >
                       {company.name}
                     </Link>
-                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-neutral-700">
+                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-neutral-400">
                       <CountryFlag code={company.countryCode} className="h-3 w-4 rounded-[2px]" />
                       <span>
                         {[company.city, company.countryCode].filter(Boolean).join(", ")}
@@ -314,7 +311,7 @@ export default async function ProductDetailPage({
                       {supplierProfile?.exportExperienceYears != null && (
                         <>
                           <span>·</span>
-                          <span>{supplierProfile.exportExperienceYears} yrs</span>
+                          <span className="font-num">{supplierProfile.exportExperienceYears} yrs</span>
                         </>
                       )}
                       {supplierProfile?.supplierType && (
@@ -328,68 +325,62 @@ export default async function ProductDetailPage({
                 </div>
 
                 {company.verificationStatus === "verified" ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-gradient-to-r from-[#0D99FF] to-[#2563EB] px-2.5 py-1 text-[11px] font-bold text-white">
-                    <ShieldCheck strokeWidth={2} className="h-3.5 w-3.5" />
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
+                    <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5" />
                     Verified
                   </span>
                 ) : (
-                  <span className="inline-flex shrink-0 items-center rounded-lg bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-900 border border-amber-200">
+                  <span className="inline-flex shrink-0 items-center rounded-full bg-amber-500/12 border border-amber-500/25 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
                     Pending
                   </span>
                 )}
               </div>
 
-              {/* Clean White Metrics Strip — 100% Real Database Fields */}
-              <div className="grid grid-cols-3 gap-2 rounded-xl bg-white p-3.5 border border-[#DBEAFE]">
-                <div>
-                  <p className="font-num text-sm font-bold text-[#111318]">
+              <div className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08]">
+                <div className="bg-[#0A0D12] p-3">
+                  <p className="font-num text-sm font-semibold text-white">
                     {company.yearEstablished || "—"}
                   </p>
                   <p className="text-[11px] text-neutral-500">Established</p>
                 </div>
-                <div>
-                  <p className="font-num text-sm font-bold text-[#047857]">
+                <div className="bg-[#0A0D12] p-3">
+                  <p className="font-num text-sm font-semibold text-white">
                     {supplierProfile?.exportExperienceYears != null
                       ? `${supplierProfile.exportExperienceYears} yrs`
                       : "Active"}
                   </p>
                   <p className="text-[11px] text-neutral-500">Export exp.</p>
                 </div>
-                <div>
-                  <p className="font-num text-sm font-bold text-[#1D4ED8]">
+                <div className="bg-[#0A0D12] p-3">
+                  <p className="font-num text-sm font-semibold text-white">
                     {certs.length > 0 ? `${certs.length} certs` : `${complianceItems.length} docs`}
                   </p>
                   <p className="text-[11px] text-neutral-500">Compliance</p>
                 </div>
               </div>
 
-              {/* Colourful Compliance Capability Checkmarks */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-neutral-700">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-neutral-300">
                 {complianceItems.map((item) => (
                   <span key={item} className="inline-flex items-center gap-1">
-                    <CheckCircle2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#059669]" />
+                    <CheckCircle2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF]" />
                     {item}
                   </span>
                 ))}
               </div>
 
-              {/* Alibaba-style Warm Highlight Footer Bar for Supplier Verification */}
               <Link
                 href={`/suppliers/${company.slug}`}
-                className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#FFF7ED] via-white to-[#EFF6FF] px-3.5 py-2.5 text-xs font-semibold border border-[#FDE68A] hover:border-[#0D99FF] transition-colors"
+                className="flex items-center justify-between rounded-xl bg-[#11151C] px-3.5 py-2.5 text-xs font-medium text-neutral-200 border border-white/[0.08] hover:border-[#0D99FF] hover:text-white transition-colors"
               >
-                <span className="inline-flex items-center gap-1.5 text-[#C2410C]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#EA580C]" />
-                  Supplier vetting &amp; full catalogue
-                </span>
-                <span className="inline-flex items-center gap-0.5 text-[#111318]">
+                <span>Supplier verification &amp; catalogue</span>
+                <span className="inline-flex items-center gap-0.5 text-[#38BDF8]">
                   View profile <ChevronRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
             </div>
           </div>
 
-          {/* CENTER COLUMN (5 cols): Wholesale / Export Specifications Tabs + At a Glance */}
+          {/* CENTER COLUMN (5 cols): Tabs + At a Glance */}
           <div className="lg:col-span-5 space-y-6">
             <ProductDetailTabs
               name={product.name}
@@ -423,49 +414,50 @@ export default async function ProductDetailPage({
               rfqHref={rfqHref}
             />
 
-            {/* Below-Fold "At a glance" Card with Warm Accent Market Research Banner */}
-            <div className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div className="rounded-2xl bg-[#0D1015] border border-white/[0.09] p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-semibold text-[#111318]">At a glance</h2>
-                <Info strokeWidth={1.75} className="h-4 w-4 text-neutral-400" />
+                <h2 className="text-base font-medium text-white">At a glance</h2>
+                <Info strokeWidth={1.75} className="h-4 w-4 text-neutral-500" />
               </div>
 
-              <ul className="space-y-3 text-xs sm:text-sm text-neutral-700 leading-relaxed list-disc pl-4 marker:text-[#0D99FF]">
+              <ul className="space-y-3 text-xs sm:text-sm text-neutral-300 leading-relaxed list-disc pl-4 marker:text-[#0D99FF]">
                 <li>
-                  <strong className="text-[#111318]">Trade Overview: </strong>
+                  <strong className="font-medium text-white">Trade Overview: </strong>
                   {product.description}
                 </li>
                 {specEntries.length > 0 && (
                   <li>
-                    <strong className="text-[#111318]">Quality Parameters: </strong>
-                    {specEntries
-                      .slice(0, 4)
-                      .map(([k, v]) => `${k}: ${v}`)
-                      .join(" · ")}
+                    <strong className="font-medium text-white">Quality Parameters: </strong>
+                    <span className="font-num">
+                      {specEntries
+                        .slice(0, 4)
+                        .map(([k, v]) => `${k}: ${v}`)
+                        .join(" · ")}
+                    </span>
                   </li>
                 )}
                 <li>
-                  <strong className="text-[#111318]">Export Packaging &amp; Logistics: </strong>
+                  <strong className="font-medium text-white">Export Packaging &amp; Logistics: </strong>
                   {product.packagingInfo || "Standard multi-wall export packaging"}
                   {product.shelfLife ? ` · Shelf life: ${product.shelfLife}` : ""}
                   {availability?.portOfLoading ? ` · FOB ${availability.portOfLoading}` : ""}.
                 </li>
                 {certs.length > 0 && (
                   <li>
-                    <strong className="text-[#111318]">Documented Certifications: </strong>
+                    <strong className="font-medium text-white">Documented Certifications: </strong>
                     {certs.map((c) => c.name).join(", ")}.
                   </li>
                 )}
               </ul>
 
-              <div className="pt-2 border-t border-slate-100 space-y-2">
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-[#C2410C]">
-                  <BarChart3 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#EA580C]" />
-                  Further market analysis &amp; trade intelligence
+              <div className="pt-3 border-t border-white/[0.08] space-y-2">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-neutral-400">
+                  <BarChart3 strokeWidth={1.75} className="h-3.5 w-3.5 text-white" />
+                  Market analysis &amp; trade intelligence
                 </p>
                 <Link
                   href="/trade-intelligence"
-                  className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#FFF7ED] via-[#F8FAFC] to-[#EFF6FF] border border-[#E2E8F0] px-4 py-2.5 text-xs sm:text-[13px] font-medium text-[#111318] hover:border-[#0D99FF] transition-colors"
+                  className="flex items-center justify-between rounded-xl bg-[#11151C] border border-white/[0.08] px-4 py-2.5 text-xs sm:text-[13px] font-medium text-neutral-200 hover:border-[#0D99FF] hover:text-white transition-colors"
                 >
                   <span>
                     Explore country-wise import demand &amp; official trade statistics
@@ -477,35 +469,34 @@ export default async function ProductDetailPage({
             </div>
           </div>
 
-          {/* RIGHT COLUMN (3 cols): Sticky Colourful Trade & Logistics Action Sidebar */}
+          {/* RIGHT COLUMN (3 cols): Sticky Logistics & Action Sidebar */}
           <div className="lg:col-span-3 lg:sticky lg:top-[68px]">
-            <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
-              {/* Subtle Gradient Top Dispatch Header */}
-              <div className="bg-gradient-to-br from-[#F0F9FF] via-[#EFF6FF] to-[#F5F3FF] border-b border-slate-200/80 p-5 space-y-3">
+            <div className="rounded-2xl bg-[#0D1015] border border-white/[0.09] overflow-hidden">
+              <div className="bg-[#11151C] border-b border-white/[0.08] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-[#111318]">Shipping &amp; Dispatch</h2>
+                  <h2 className="text-sm font-medium text-white">Shipping &amp; Dispatch</h2>
                   <Link
                     href="/trade-intelligence"
-                    className="inline-flex items-center gap-0.5 text-xs font-semibold text-[#0D99FF] hover:underline"
+                    className="inline-flex items-center gap-0.5 text-xs font-medium text-[#38BDF8] hover:underline"
                   >
                     Corridors <ChevronRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
 
-                <div className="rounded-xl bg-white/90 p-3.5 space-y-2 border border-[#DBEAFE]">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#ECFDF5] px-2 py-0.5 text-[11px] font-semibold text-[#047857] border border-[#A7F3D0]">
+                <div className="rounded-xl bg-[#0A0D12] p-3.5 space-y-2 border border-white/[0.08]">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 border border-emerald-500/25 px-2 py-0.5 font-num text-[11px] font-medium text-emerald-400">
                     <Clock strokeWidth={2} className="h-3 w-3" />
                     {availability?.leadTimeDays
                       ? `${availability.leadTimeDays}-day dispatch`
                       : "Export ready"}
                   </span>
-                  <p className="text-xs font-semibold text-[#111318] flex items-center gap-1.5">
-                    <Ship strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF] shrink-0" />
+                  <p className="text-xs font-medium text-white flex items-center gap-1.5">
+                    <Ship strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                     {availability?.portOfLoading || "Major Indian Export Ports"}
                   </p>
-                  <p className="text-xs text-neutral-600">
+                  <p className="text-xs text-neutral-400">
                     Available stock:{" "}
-                    <span className="font-semibold text-[#111318]">
+                    <span className="font-num font-medium text-white">
                       {product.availableQuantity
                         ? `${product.availableQuantity} ${product.unit}`
                         : "Made to order"}
@@ -527,47 +518,40 @@ export default async function ProductDetailPage({
               </div>
 
               <div className="p-5 space-y-5">
-                {/* Colourful Multi-Accent Trade Safeguards */}
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-semibold uppercase tracking-wide text-[#111318]">
+                    <h3 className="text-[11px] font-medium uppercase tracking-wider text-neutral-400">
                       Wezten Trade Safeguards
                     </h3>
                     <Link href="/about" aria-label="Learn about Wezten trade verification">
-                      <ChevronRight className="h-4 w-4 text-neutral-400 hover:text-[#0D99FF]" />
+                      <ChevronRight className="h-4 w-4 text-neutral-500 hover:text-white" />
                     </Link>
                   </div>
 
                   <div className="space-y-3 text-xs">
                     <div className="flex items-start gap-2.5">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#059669]">
-                        <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5" />
-                      </span>
+                      <ShieldCheck strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-[#111318]">Admin-Verified Exporter</p>
-                        <p className="text-neutral-500 leading-relaxed mt-0.5">
+                        <p className="font-medium text-white">Admin-Verified Exporter</p>
+                        <p className="text-neutral-400 leading-relaxed mt-0.5">
                           IEC, GSTIN &amp; FSSAI business credentials reviewed before approval.
                         </p>
                       </div>
                     </div>
                     <div className="flex items-start gap-2.5">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#0D99FF]">
-                        <FileSpreadsheet strokeWidth={1.75} className="h-3.5 w-3.5" />
-                      </span>
+                      <FileSpreadsheet strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-[#111318]">Structured RFQ &amp; Quotes</p>
-                        <p className="text-neutral-500 leading-relaxed mt-0.5">
+                        <p className="font-medium text-white">Structured RFQ &amp; Quotes</p>
+                        <p className="text-neutral-400 leading-relaxed mt-0.5">
                           Compare confidential supplier quotations with Incoterms atomically.
                         </p>
                       </div>
                     </div>
                     <div className="flex items-start gap-2.5">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F5F3FF] text-[#6D28D9]">
-                        <Lock strokeWidth={1.75} className="h-3.5 w-3.5" />
-                      </span>
+                      <Lock strokeWidth={1.75} className="h-4 w-4 text-white shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-[#111318]">Private RLS Messaging</p>
-                        <p className="text-neutral-500 leading-relaxed mt-0.5">
+                        <p className="font-medium text-white">Private RLS Messaging</p>
+                        <p className="text-neutral-400 leading-relaxed mt-0.5">
                           Role-gated buyer-supplier threads enforced at database level.
                         </p>
                       </div>
@@ -575,11 +559,10 @@ export default async function ProductDetailPage({
                   </div>
                 </div>
 
-                {/* Compact Vibrant Gradient CTA + Secondary Pill Buttons (Zero Shadows) */}
-                <div className="space-y-2 border-t border-slate-100 pt-4">
+                <div className="space-y-2 border-t border-white/[0.08] pt-4">
                   <Link
                     href={rfqHref}
-                    className="flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0D99FF] to-[#2563EB] px-4 text-xs sm:text-[13px] font-semibold text-white hover:from-[#007BE5] hover:to-[#1D4ED8] transition-colors"
+                    className="flex h-9 w-full items-center justify-center rounded-full bg-[#0D99FF] px-4 text-xs sm:text-[13px] font-semibold text-white hover:bg-[#007BE5] transition-colors"
                   >
                     Request Quotation (RFQ)
                   </Link>
@@ -595,7 +578,7 @@ export default async function ProductDetailPage({
 
                   <Link
                     href={`/suppliers/${company.slug}`}
-                    className="flex h-9 w-full items-center justify-center rounded-full bg-[#F7F8FA] px-4 text-xs font-semibold text-[#111318] border border-slate-200 hover:border-[#0D99FF] hover:text-[#0D99FF] transition-colors"
+                    className="flex h-9 w-full items-center justify-center rounded-full bg-[#11151C] px-4 text-xs font-medium text-neutral-200 border border-white/[0.1] hover:border-[#0D99FF] hover:text-white transition-colors"
                   >
                     View Supplier Profile
                   </Link>
@@ -605,16 +588,16 @@ export default async function ProductDetailPage({
           </div>
         </div>
 
-        {/* Bottom Section: "Other recommendations for your business" — Flush Image Cards + Arrow Button */}
+        {/* Bottom Section: Other recommendations */}
         {related.length > 0 && (
           <section className="mt-14">
             <div className="flex items-center justify-between gap-4 mb-5">
-              <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#111318]">
+              <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-white">
                 Other recommendations for your business
               </h2>
               <Link
                 href="/products"
-                className="text-xs sm:text-sm font-semibold text-[#0D99FF] hover:underline"
+                className="text-xs sm:text-sm font-medium text-[#38BDF8] hover:underline"
               >
                 Browse all →
               </Link>
@@ -633,11 +616,11 @@ export default async function ProductDetailPage({
                 return (
                   <div
                     key={item.id}
-                    className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white border border-slate-200/90 hover:border-[#0D99FF] transition-colors"
+                    className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-[#0D1015] border border-white/[0.09] hover:border-[#0D99FF]/70 transition-colors"
                   >
                     <Link
                       href={`/products/${item.slug}`}
-                      className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F7F8FA]"
+                      className="relative block aspect-[4/3] w-full overflow-hidden bg-[#131720]"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -652,7 +635,7 @@ export default async function ProductDetailPage({
 
                     <div className="flex flex-1 flex-col justify-between p-3.5">
                       <div>
-                        <h3 className="text-sm sm:text-[15px] font-semibold leading-snug text-[#111318] line-clamp-2">
+                        <h3 className="text-sm sm:text-[15px] font-medium leading-snug text-white line-clamp-2">
                           <Link
                             href={`/products/${item.slug}`}
                             className="hover:text-[#0D99FF] transition-colors"
@@ -660,9 +643,9 @@ export default async function ProductDetailPage({
                             {item.name}
                           </Link>
                         </h3>
-                        <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
-                          <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
-                          <span className="truncate">
+                        <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-400">
+                          <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
+                          <span className="truncate font-num">
                             {dispatchText} · MOQ {item.moq} {item.unit}
                           </span>
                         </p>
@@ -670,12 +653,12 @@ export default async function ProductDetailPage({
 
                       <div className="mt-3.5 flex items-center justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="font-num text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
+                          <p className="font-num text-sm sm:text-[16px] font-semibold tracking-tight text-white truncate">
                             {item.indicativePrice
                               ? formatCurrency(item.indicativePrice, item.currency)
                               : "On RFQ"}
                           </p>
-                          <p className="font-num text-[11px] text-neutral-400 truncate">
+                          <p className="font-num text-[11px] text-neutral-500 truncate">
                             {item.indicativePrice
                               ? `per ${item.unit}`
                               : item.hsCode

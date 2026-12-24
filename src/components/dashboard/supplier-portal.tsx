@@ -285,16 +285,17 @@ export function SupplierPortal({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold text-navy-900">{company.name}</h1>
+            <h1 className="text-2xl font-medium tracking-tight text-white">{company.name}</h1>
             <Badge variant={company.verificationStatus === "verified" ? "success" : "warning"}>
               <ShieldCheck className="h-3 w-3" /> {company.verificationStatus.replace("_", " ")}
             </Badge>
           </div>
-          <p className="mt-1 text-xs text-navy-500">
-            Supplier Portal • Profile completeness: {completeness.percentage}%
+          <p className="mt-1 text-xs text-neutral-400">
+            Supplier Portal • Profile completeness:{" "}
+            <span className="font-num text-neutral-200">{completeness.percentage}%</span>
           </p>
         </div>
         {company.isPublic && (
@@ -305,7 +306,7 @@ export function SupplierPortal({
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-3">
         {(
           [
             ["overview", "Overview"],
@@ -319,10 +320,10 @@ export function SupplierPortal({
             key={key}
             type="button"
             onClick={() => setTab(key)}
-            className={`rounded-md px-3.5 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
               tab === key
-                ? "bg-forest-700 text-white"
-                : "bg-white border border-slate-200 text-navy-700 hover:bg-slate-50"
+                ? "bg-[#0D99FF] text-white"
+                : "bg-[#0D1015] border border-white/[0.1] text-neutral-300 hover:border-white/25 hover:text-white"
             }`}
           >
             {label}
@@ -331,12 +332,12 @@ export function SupplierPortal({
       </div>
 
       {notice && (
-        <div className="rounded-md border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm text-blue-900">
+        <div className="rounded-xl border border-[#0D99FF]/30 bg-[#0D99FF]/10 px-4 py-2.5 text-sm text-[#BAE6FD]">
           {notice}
         </div>
       )}
       {error && (
-        <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-900">
+        <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
           {error}
         </div>
       )}
@@ -345,11 +346,15 @@ export function SupplierPortal({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card>
             <CardContent className="pt-5">
-              <p className="text-xs font-semibold uppercase text-navy-500">Profile Completeness</p>
-              <p className="mt-1 text-2xl font-semibold text-navy-900">{completeness.percentage}%</p>
-              <div className="mt-2 h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-400">
+                Profile Completeness
+              </p>
+              <p className="mt-1 font-num text-2xl font-semibold text-white">
+                {completeness.percentage}%
+              </p>
+              <div className="mt-2 h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
                 <div
-                  className="h-full bg-forest-600"
+                  className="h-full bg-[#0D99FF]"
                   style={{ width: `${completeness.percentage}%` }}
                 />
               </div>
@@ -503,14 +508,14 @@ export function SupplierPortal({
                 </Button>
               </form>
 
-              <div className="border-t border-slate-100 pt-3 space-y-2">
+              <div className="border-t border-white/[0.08] pt-3 space-y-2">
                 {documents.length === 0 ? (
-                  <p className="text-xs text-navy-500">No documents uploaded yet.</p>
+                  <p className="text-xs text-neutral-500">No documents uploaded yet.</p>
                 ) : (
                   documents.map((doc) => (
                     <div
                       key={doc.id}
-                      className="flex items-center justify-between text-xs border border-slate-100 rounded p-2"
+                      className="flex items-center justify-between text-xs border border-white/[0.08] bg-[#0A0D12] rounded-lg p-2.5"
                     >
                       <div className="truncate">
                         <p className="font-medium text-navy-900 truncate">{doc.fileName}</p>
@@ -690,15 +695,15 @@ export function SupplierPortal({
                 <p className="text-sm text-navy-500">No open RFQs available right now.</p>
               ) : (
                 openRfqs.map((rfq) => (
-                  <div key={rfq.id} className="rounded-lg border border-slate-200 p-4 space-y-3">
+                  <div key={rfq.id} className="rounded-lg border border-white/[0.09] bg-[#0A0D12] p-4 space-y-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
                           <Badge variant="navy">{rfq.referenceCode}</Badge>
                           <Badge variant="default">{rfq.destinationCountryCode}</Badge>
                         </div>
-                        <h3 className="mt-1.5 text-base font-semibold text-navy-900">{rfq.title}</h3>
-                        <p className="text-xs text-navy-500">
+                        <h3 className="mt-1.5 text-base font-medium text-white">{rfq.title}</h3>
+                        <p className="font-num text-xs text-neutral-400">
                           {rfq.productName} • Qty: {rfq.requiredQuantity} {rfq.unit} • Closes{" "}
                           {formatDate(rfq.closingDate)}
                         </p>
@@ -716,7 +721,7 @@ export function SupplierPortal({
                     {quotingRfqId === rfq.id && (
                       <form
                         onSubmit={handleSubmitQuotation}
-                        className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-md bg-surface-subtle p-4 border border-slate-200"
+                        className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl bg-[#11151C] p-4 border border-white/[0.09]"
                       >
                         <div>
                           <Label>Offered Quantity</Label>

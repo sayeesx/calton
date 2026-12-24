@@ -116,29 +116,29 @@ export default async function TradeIntelligencePage({ searchParams }: Props) {
         <div className="flex flex-wrap gap-2 text-xs">
           <Link
             href="/trade-intelligence/india/black-pepper"
-            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 font-medium text-navy-700 hover:border-forest-500"
+            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
           >
             India Black Pepper
           </Link>
           <Link
             href="/trade-intelligence/uae/cashew-kernels"
-            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 font-medium text-navy-700 hover:border-forest-500"
+            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
           >
             UAE Cashew Trade
           </Link>
           <Link
             href="/trade-intelligence/germany/black-pepper"
-            className="rounded-full border border-slate-200 bg-white px-3 py-1.5 font-medium text-navy-700 hover:border-forest-500"
+            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
           >
             Germany Pepper Trade
           </Link>
         </div>
       </div>
 
-      <div className="mt-5 rounded-lg border border-slate-200 bg-surface-subtle p-4 text-xs text-navy-700 flex items-start gap-2.5">
-        <Info className="h-4 w-4 text-forest-700 shrink-0 mt-0.5" />
+      <div className="mt-5 rounded-xl border border-white/[0.09] bg-[#0D1015] p-4 text-xs text-neutral-300 flex items-start gap-2.5">
+        <Info className="h-4 w-4 text-[#38BDF8] shrink-0 mt-0.5" />
         <p>
-          <strong>Statistical Integrity Notice:</strong> Historical trade statistics are sourced
+          <strong className="text-white">Statistical Integrity Notice:</strong> Historical trade statistics are sourced
           strictly from official external datasets (UN Comtrade, FAOSTAT, USDA FAS, Eurostat,
           APEDA, India TradeStat) ingested by administrators. They are never presented as live
           market prices and are never fabricated.
@@ -149,12 +149,12 @@ export default async function TradeIntelligencePage({ searchParams }: Props) {
       <form
         method="GET"
         action="/trade-intelligence"
-        className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 rounded-lg border border-slate-200 bg-white p-4"
+        className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-2xl border border-white/[0.09] bg-[#0D1015] p-3.5"
       >
         <select
           name="country"
           defaultValue={country}
-          className="h-10 rounded-md border border-slate-300 bg-white px-3 text-sm"
+          className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm text-white focus:border-[#0D99FF] focus:outline-none"
         >
           <option value="">All Launch Countries</option>
           {focusCountries.map((c) => (
@@ -166,7 +166,7 @@ export default async function TradeIntelligencePage({ searchParams }: Props) {
         <select
           name="hs"
           defaultValue={hs}
-          className="h-10 rounded-md border border-slate-300 bg-white px-3 text-sm"
+          className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm text-white focus:border-[#0D99FF] focus:outline-none"
         >
           <option value="">All HS Codes</option>
           {codes.map((c) => (
@@ -178,7 +178,7 @@ export default async function TradeIntelligencePage({ searchParams }: Props) {
         <select
           name="direction"
           defaultValue={direction}
-          className="h-10 rounded-md border border-slate-300 bg-white px-3 text-sm"
+          className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm text-white focus:border-[#0D99FF] focus:outline-none"
         >
           <option value="">Imports &amp; Exports</option>
           <option value="import">Imports Only</option>
@@ -189,7 +189,7 @@ export default async function TradeIntelligencePage({ searchParams }: Props) {
           name="year"
           defaultValue={year || ""}
           placeholder="Reporting Year (e.g. 2023)"
-          className="h-10 rounded-md border border-slate-300 bg-white px-3 text-sm"
+          className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm font-num text-white placeholder:text-neutral-500 focus:border-[#0D99FF] focus:outline-none"
         />
         <div className="flex gap-2">
           <Button type="submit" className="flex-1">
@@ -316,7 +316,7 @@ export default async function TradeIntelligencePage({ searchParams }: Props) {
               In accordance with our data integrity policy, we do not fabricate historical trade
               figures. Administrators can ingest official datasets via the UN Comtrade connector or
               upload official CSV exports (APEDA, India TradeStat, FAOSTAT, Eurostat) from the Admin
-              Console or CLI (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">npm run ingest</code>).
+              Console or CLI (<code className="font-num text-xs bg-white/[0.08] px-1.5 py-0.5 rounded text-neutral-200">npm run ingest</code>).
             </p>
           </CardContent>
         </Card>

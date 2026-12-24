@@ -55,7 +55,7 @@ export function EnquiryTrigger({
 
   if (userRole === "supplier") {
     return (
-      <p className="text-xs text-neutral-600 rounded-xl border border-slate-200 bg-[#F7F8FA] p-3">
+      <p className="text-xs text-neutral-400 rounded-xl border border-white/[0.09] bg-[#0A0D12] p-3">
         Signed in as a Supplier. Switch to a Buyer account to send purchase enquiries or RFQs.
       </p>
     );
@@ -95,11 +95,11 @@ export function EnquiryTrigger({
 
   if (sent) {
     return (
-      <div className="rounded-md border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900 space-y-2">
-        <p className="font-medium">Enquiry sent to {supplierName}.</p>
+      <div className="rounded-xl border border-[#0D99FF]/30 bg-[#0D99FF]/10 p-3 text-xs text-neutral-200 space-y-2">
+        <p className="font-medium text-white">Enquiry sent to {supplierName}.</p>
         <Link
           href="/dashboard/buyer?tab=messages"
-          className="inline-block text-xs font-semibold text-forest-700 underline"
+          className="inline-block text-xs font-medium text-[#38BDF8] underline"
         >
           View conversation in Buyer Portal →
         </Link>
@@ -121,10 +121,10 @@ export function EnquiryTrigger({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 rounded-md border border-slate-200 bg-surface-subtle p-4">
-      <h4 className="text-sm font-semibold text-navy-900">Contact {supplierName}</h4>
+    <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-white/[0.09] bg-[#0A0D12] p-4">
+      <h4 className="text-sm font-medium text-white">Contact {supplierName}</h4>
       {error && (
-        <div className="rounded border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs text-red-800">
+        <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-300">
           {error}
         </div>
       )}

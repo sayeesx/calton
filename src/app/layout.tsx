@@ -66,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en" className={`${inter.variable} ${GeistSans.variable}`}>
-      <body className="min-h-screen flex flex-col bg-surface text-navy-900 font-sans antialiased">
+      <body className="min-h-screen flex flex-col bg-black text-white font-sans antialiased selection:bg-[#0D99FF]/30 selection:text-white">
         <JsonLd data={orgJsonLd} />
         <JsonLd data={siteJsonLd} />
         <Navbar />

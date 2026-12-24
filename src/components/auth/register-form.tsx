@@ -57,7 +57,7 @@ export function RegisterForm({ defaultRole = "supplier" }: { defaultRole?: "supp
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {error && (
-        <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
+        <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
           {error}
         </div>
       )}
@@ -69,10 +69,10 @@ export function RegisterForm({ defaultRole = "supplier" }: { defaultRole?: "supp
             setRole("supplier");
             setCountryCode("IN");
           }}
-          className={`rounded-md border px-3 py-2.5 text-sm font-medium transition-colors ${
+          className={`rounded-lg border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
             role === "supplier"
-              ? "border-forest-700 bg-forest-50 text-forest-800"
-              : "border-slate-200 bg-white text-navy-600 hover:bg-slate-50"
+              ? "border-[#0D99FF] bg-[#0D99FF]/15 text-white"
+              : "border-white/[0.1] bg-[#090B10] text-neutral-400 hover:border-white/25 hover:text-white"
           }`}
         >
           I am a Supplier / Exporter
@@ -83,10 +83,10 @@ export function RegisterForm({ defaultRole = "supplier" }: { defaultRole?: "supp
             setRole("buyer");
             setCountryCode("AE");
           }}
-          className={`rounded-md border px-3 py-2.5 text-sm font-medium transition-colors ${
+          className={`rounded-lg border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
             role === "buyer"
-              ? "border-forest-700 bg-forest-50 text-forest-800"
-              : "border-slate-200 bg-white text-navy-600 hover:bg-slate-50"
+              ? "border-[#0D99FF] bg-[#0D99FF]/15 text-white"
+              : "border-white/[0.1] bg-[#090B10] text-neutral-400 hover:border-white/25 hover:text-white"
           }`}
         >
           I am an International Buyer

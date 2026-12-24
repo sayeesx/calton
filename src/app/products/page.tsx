@@ -126,26 +126,27 @@ export default async function ProductsPage({ searchParams }: Props) {
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] py-8 sm:py-10">
+    <div className="min-h-screen bg-black text-white py-8 sm:py-10">
       <div className="container-page">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#111318]">
+            <h1 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-white">
               Agricultural Products
             </h1>
-            <p className="mt-1 text-sm text-neutral-500">
-              {total} verified export listings ready for direct RFQ &amp; quotation.
+            <p className="mt-1 text-sm text-neutral-400">
+              <span className="font-num text-neutral-200">{total}</span> verified export listings
+              ready for direct RFQ &amp; quotation.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
               href="/products"
-              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 !category
-                  ? "bg-[#111318] text-white"
-                  : "bg-white text-neutral-700 border border-slate-200 hover:border-[#0D99FF]"
+                  ? "bg-white text-black"
+                  : "bg-[#0D1015] text-neutral-300 border border-white/[0.1] hover:border-[#0D99FF] hover:text-white"
               }`}
             >
               All
@@ -154,10 +155,10 @@ export default async function ProductsPage({ searchParams }: Props) {
               <Link
                 key={c.id}
                 href={`/products?category=${c.slug}`}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   category === c.slug
                     ? "bg-[#0D99FF] text-white"
-                    : "bg-white text-neutral-700 border border-slate-200 hover:border-[#0D99FF]"
+                    : "bg-[#0D1015] text-neutral-300 border border-white/[0.1] hover:border-[#0D99FF] hover:text-white"
                 }`}
               >
                 {c.name}
@@ -166,23 +167,23 @@ export default async function ProductsPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* Clean Minimal Search Bar — zero shadows */}
+        {/* Clean Dark Search Bar — zero shadows */}
         <form
           method="GET"
           action="/products"
-          className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-2xl bg-white p-3 border border-slate-200"
+          className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-2xl bg-[#0D1015] p-3 border border-white/[0.09]"
         >
           <div className="lg:col-span-2 relative">
             <Search
               strokeWidth={1.75}
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
             />
             <input
               type="search"
               name="q"
               defaultValue={q}
               placeholder="Search black pepper, cardamom, W320, HS code..."
-              className="h-9 w-full rounded-xl border border-slate-200 bg-[#F7F8FA] pl-10 pr-3 text-sm text-[#111318] placeholder:text-neutral-400 focus:bg-white focus:border-[#0D99FF] focus:outline-none"
+              className="h-9 w-full rounded-xl border border-white/[0.12] bg-[#090B10] pl-10 pr-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#0D99FF] focus:outline-none"
             />
           </div>
           <CategoryDropdown
@@ -194,7 +195,7 @@ export default async function ProductsPage({ searchParams }: Props) {
             name="hs"
             defaultValue={hs}
             placeholder="HS Code (e.g. 090411)"
-            className="h-9 rounded-xl border border-slate-200 bg-[#F7F8FA] px-3 text-sm text-[#111318] focus:bg-white focus:border-[#0D99FF] focus:outline-none"
+            className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm font-num text-white placeholder:text-neutral-500 focus:border-[#0D99FF] focus:outline-none"
           />
           <div className="flex gap-2">
             <Button type="submit" className="flex-1 rounded-xl">
@@ -208,11 +209,11 @@ export default async function ProductsPage({ searchParams }: Props) {
           </div>
         </form>
 
-        {/* Clean Minimal Card Grid: zero inner padding around image, arrow action button, zero shadows */}
+        {/* Clean Dark Card Grid: flush edge-to-edge imagery, arrow action button, zero shadows */}
         {items.length === 0 ? (
-          <div className="mt-10 rounded-2xl bg-white p-10 text-center border border-slate-200">
-            <p className="text-base font-semibold text-[#111318]">No matching products found</p>
-            <p className="mt-1 text-sm text-neutral-500">
+          <div className="mt-10 rounded-2xl bg-[#0D1015] p-10 text-center border border-white/[0.09]">
+            <p className="text-base font-medium text-white">No matching products found</p>
+            <p className="mt-1 text-sm text-neutral-400">
               Adjust your search filters or publish a Buyer RFQ to invite quotations directly.
             </p>
             <div className="mt-5 flex justify-center gap-3">
@@ -236,12 +237,11 @@ export default async function ProductsPage({ searchParams }: Props) {
               return (
                 <div
                   key={p.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white border border-slate-200/90 hover:border-[#0D99FF] transition-colors duration-200"
+                  className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-[#0D1015] border border-white/[0.09] hover:border-[#0D99FF]/70 transition-colors duration-200"
                 >
-                  {/* Full-bleed Studio Product Image — zero inner card padding */}
                   <Link
                     href={`/products/${p.slug}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#F7F8FA]"
+                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#131720]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -253,7 +253,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     {p.isSample && (
-                      <span className="absolute top-2.5 left-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-neutral-700 border border-slate-200">
+                      <span className="absolute top-2.5 left-2.5 rounded-full bg-black/80 px-2 py-0.5 text-[10px] font-medium text-amber-300 border border-amber-500/30">
                         Sample
                       </span>
                     )}
@@ -261,7 +261,7 @@ export default async function ProductsPage({ searchParams }: Props) {
 
                   <div className="flex flex-1 flex-col justify-between p-3.5">
                     <div>
-                      <h2 className="text-sm sm:text-[15px] font-semibold leading-snug text-[#111318] line-clamp-2">
+                      <h2 className="text-sm sm:text-[15px] font-medium leading-snug text-white line-clamp-2">
                         <Link
                           href={`/products/${p.slug}`}
                           className="hover:text-[#0D99FF] transition-colors"
@@ -270,23 +270,22 @@ export default async function ProductsPage({ searchParams }: Props) {
                         </Link>
                       </h2>
 
-                      <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-500">
-                        <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
+                      <p className="mt-1 flex items-center gap-1.5 text-xs text-neutral-400">
+                        <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
                         <span className="truncate font-num">
                           {dispatchLabel} · MOQ {p.moq} {p.unit}
                         </span>
                       </p>
                     </div>
 
-                    {/* Bottom Price + Compact Circular Figma Blue Arrow Action Button */}
                     <div className="mt-3.5 flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="font-num text-sm sm:text-[16px] font-bold tracking-tight text-[#111318] truncate">
+                        <p className="font-num text-sm sm:text-[16px] font-semibold tracking-tight text-white truncate">
                           {p.indicativePrice
                             ? `${formatCurrency(p.indicativePrice, p.currency)}`
                             : "On RFQ"}
                         </p>
-                        <p className="font-num text-[11px] text-neutral-400 truncate">
+                        <p className="font-num text-[11px] text-neutral-500 truncate">
                           {p.indicativePrice
                             ? `per ${p.unit}`
                             : p.hsCode
@@ -319,7 +318,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                 </Link>
               </Button>
             )}
-            <span className="text-xs font-medium text-neutral-600">
+            <span className="font-num text-xs font-medium text-neutral-400">
               Page {page} of {totalPages}
             </span>
             {page < totalPages && (

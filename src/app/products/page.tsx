@@ -129,40 +129,40 @@ export default async function ProductsPage({ searchParams }: Props) {
   const activeCategoryObj = categories.find((c) => c.slug === category);
 
   return (
-    <div className="min-h-screen bg-[#100C21] text-white pb-16">
-      {/* Materialize Architectural Header Band */}
-      <section className="border-b border-white/[0.1] bg-[#151129] materialize-grid-bg pt-8 pb-8">
+    <div className="min-h-screen bg-black materialize-grid-bg text-white pb-16">
+      {/* Pure Black Architectural Grid Header Band */}
+      <section className="border-b border-white/[0.1] pt-8 pb-8">
         <div className="container-page">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
 
           <div className="mt-2 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-[4px] bg-[#16343A] border border-[#2DD4BF]/25 px-2.5 py-0.5 font-num text-[11px] font-medium uppercase tracking-[0.14em] text-[#5EEAD4]">
+              <span className="inline-block rounded-[4px] bg-[#0B1F24] border border-[#14F1D9]/30 px-2.5 py-0.5 font-num text-[11px] font-medium uppercase tracking-[0.14em] text-[#14F1D9]">
                 VERIFIED EXPORT CATALOGUE
               </span>
               <h1 className="mt-3 text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-white">
                 {activeCategoryObj ? activeCategoryObj.name : "Agricultural Products"}
               </h1>
-              <p className="mt-2 text-sm text-[#A8A3C2] leading-relaxed">
+              <p className="mt-2 text-sm text-neutral-400 leading-relaxed">
                 {activeCategoryObj?.description ||
                   "Direct wholesale export listings across spices, Arabica coffee, artisanal wooden toys, coconut products, cashew kernels, and Basmati rice with HS-6 classification."}
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
-              <div className="rounded-[6px] border border-white/[0.12] bg-[#1A162D] px-3.5 py-2.5">
+              <div className="rounded-[6px] border border-white/[0.12] bg-[#0B0A14] px-3.5 py-2.5">
                 <p className="font-num text-lg sm:text-xl font-semibold text-white">{total}</p>
-                <p className="text-[11px] text-[#A8A3C2]">Active lots</p>
+                <p className="text-[11px] text-neutral-400">Active lots</p>
               </div>
-              <div className="rounded-[6px] border border-white/[0.12] bg-[#1A162D] px-3.5 py-2.5">
+              <div className="rounded-[6px] border border-white/[0.12] bg-[#0B0A14] px-3.5 py-2.5">
                 <p className="font-num text-lg sm:text-xl font-semibold text-[#7BA4FF]">
                   {categories.length}
                 </p>
-                <p className="text-[11px] text-[#A8A3C2]">Categories</p>
+                <p className="text-[11px] text-neutral-400">Categories</p>
               </div>
-              <div className="rounded-[6px] border border-white/[0.12] bg-[#1A162D] px-3.5 py-2.5">
-                <p className="font-num text-lg sm:text-xl font-semibold text-[#5EEAD4]">FOB/CIF</p>
-                <p className="text-[11px] text-[#A8A3C2]">Direct RFQ</p>
+              <div className="rounded-[6px] border border-white/[0.12] bg-[#0B0A14] px-3.5 py-2.5">
+                <p className="font-num text-lg sm:text-xl font-semibold text-[#14F1D9]">FOB/CIF</p>
+                <p className="text-[11px] text-neutral-400">Direct RFQ</p>
               </div>
             </div>
           </div>
@@ -174,7 +174,7 @@ export default async function ProductsPage({ searchParams }: Props) {
               className={`rounded-[4px] px-3.5 py-1.5 text-xs font-medium transition-colors border ${
                 !category
                   ? "bg-[#2B59C3] border-[#2B59C3] text-white"
-                  : "bg-[#1A162D] text-[#D5D2E3] border-white/[0.14] hover:border-[#5B82E6] hover:text-white"
+                  : "bg-[#0B0A14] text-neutral-300 border-white/[0.14] hover:border-[#5B82E6] hover:text-white"
               }`}
             >
               All Categories
@@ -186,7 +186,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                 className={`rounded-[4px] px-3.5 py-1.5 text-xs font-medium transition-colors border ${
                   category === c.slug
                     ? "bg-[#2B59C3] border-[#2B59C3] text-white"
-                    : "bg-[#1A162D] text-[#D5D2E3] border-white/[0.14] hover:border-[#5B82E6] hover:text-white"
+                    : "bg-[#0B0A14] text-neutral-300 border-white/[0.14] hover:border-[#5B82E6] hover:text-white"
                 }`}
               >
                 {c.name}
@@ -197,23 +197,23 @@ export default async function ProductsPage({ searchParams }: Props) {
       </section>
 
       <div className="container-page pt-7">
-        {/* Clean Materialize Filter + Sort Bar — zero shadows */}
+        {/* Clean Pure-Black Surface Filter + Sort Bar — zero shadows */}
         <form
           method="GET"
           action="/products"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 rounded-[6px] bg-[#1A162D] p-3 border border-white/[0.12]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 rounded-[6px] bg-[#0B0A14] p-3 border border-white/[0.12]"
         >
           <div className="lg:col-span-2 relative">
             <Search
               strokeWidth={1.75}
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#767091]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500"
             />
             <input
               type="search"
               name="q"
               defaultValue={q}
               placeholder="Search coffee, wooden toys, pepper, W320, HS code..."
-              className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#151129] pl-10 pr-3 text-sm text-white placeholder:text-[#767091] focus:border-[#2B59C3] focus:outline-none"
+              className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-black pl-10 pr-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#2B59C3] focus:outline-none"
             />
           </div>
 
@@ -227,14 +227,14 @@ export default async function ProductsPage({ searchParams }: Props) {
             name="hs"
             defaultValue={hs}
             placeholder="HS Code (e.g. 090411)"
-            className="h-9 rounded-[4px] border border-white/[0.14] bg-[#151129] px-3 text-sm font-num text-white placeholder:text-[#767091] focus:border-[#2B59C3] focus:outline-none"
+            className="h-9 rounded-[4px] border border-white/[0.14] bg-black px-3 text-sm font-num text-white placeholder:text-neutral-500 focus:border-[#2B59C3] focus:outline-none"
           />
 
           <select
             name="sort"
             defaultValue={sort}
             aria-label="Sort products"
-            className="h-9 rounded-[4px] border border-white/[0.14] bg-[#151129] px-3 text-sm text-white focus:border-[#2B59C3] focus:outline-none"
+            className="h-9 rounded-[4px] border border-white/[0.14] bg-black px-3 text-sm text-white focus:border-[#2B59C3] focus:outline-none"
           >
             <option value="newest">Sort: Latest updated</option>
             <option value="moq_asc">Sort: Lowest MOQ</option>
@@ -253,12 +253,12 @@ export default async function ProductsPage({ searchParams }: Props) {
           </div>
         </form>
 
-        {/* Clean Dark Card Grid: flush edge-to-edge imagery, origin flag + HS tag, verified supplier, square arrow CTA */}
+        {/* Clean Dark Card Grid over Pure Black Grid Blocks */}
         {items.length === 0 ? (
-          <div className="mt-10 rounded-[6px] bg-[#1A162D] p-12 text-center border border-white/[0.12]">
+          <div className="mt-10 rounded-[6px] bg-[#0B0A14] p-12 text-center border border-white/[0.12]">
             <PackageCheck strokeWidth={1.5} className="h-8 w-8 text-[#7BA4FF] mx-auto" />
             <p className="mt-3 text-base font-medium text-white">No matching products found</p>
-            <p className="mt-1 text-sm text-[#A8A3C2] max-w-md mx-auto">
+            <p className="mt-1 text-sm text-neutral-400 max-w-md mx-auto">
               Adjust your search filters or publish a Buyer RFQ to invite verified Indian exporters
               to quote directly.
             </p>
@@ -280,11 +280,11 @@ export default async function ProductsPage({ searchParams }: Props) {
               return (
                 <article
                   key={p.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-[6px] bg-[#1A162D] border border-white/[0.13] hover:border-[#5B82E6] transition-colors duration-200"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[6px] bg-[#0B0A14] border border-white/[0.13] hover:border-[#5B82E6] transition-colors duration-200"
                 >
                   <Link
                     href={`/products/${p.slug}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#151129]"
+                    className="relative block aspect-[4/3] w-full overflow-hidden bg-black"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -297,17 +297,17 @@ export default async function ProductsPage({ searchParams }: Props) {
                     />
                     <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
                       {p.hsCode && (
-                        <span className="rounded-[4px] bg-[#100C21]/88 px-2 py-0.5 font-num text-[10px] font-medium text-white border border-white/20">
+                        <span className="rounded-[4px] bg-black/85 px-2 py-0.5 font-num text-[10px] font-medium text-white border border-white/20">
                           HS {p.hsCode}
                         </span>
                       )}
                       {p.isSample && (
-                        <span className="rounded-[4px] bg-[#100C21]/90 px-2 py-0.5 text-[10px] font-medium text-amber-300 border border-amber-500/35">
+                        <span className="rounded-[4px] bg-black/90 px-2 py-0.5 text-[10px] font-medium text-amber-300 border border-amber-500/35">
                           Sample
                         </span>
                       )}
                     </div>
-                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-[4px] bg-[#100C21]/88 px-2 py-0.5 text-[10px] font-medium text-[#EAE8F2] border border-white/15">
+                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-[4px] bg-black/85 px-2 py-0.5 text-[10px] font-medium text-neutral-100 border border-white/15">
                       <IN title={p.originCountryCode} className="h-2.5 w-3.5 rounded-[1px]" />
                       {p.originRegion || p.originCountryCode}
                     </span>
@@ -327,10 +327,10 @@ export default async function ProductsPage({ searchParams }: Props) {
                         </Link>
                       </h2>
 
-                      <div className="mt-2 space-y-1 text-xs text-[#A8A3C2]">
-                        {p.grade && <p className="truncate text-[#D5D2E3]">{p.grade}</p>}
+                      <div className="mt-2 space-y-1 text-xs text-neutral-400">
+                        {p.grade && <p className="truncate text-neutral-300">{p.grade}</p>}
                         <p className="flex items-center gap-1.5">
-                          <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-[#767091] shrink-0" />
+                          <Clock strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-500 shrink-0" />
                           <span className="truncate font-num">
                             {dispatchLabel} · MOQ {p.moq} {p.unit}
                           </span>
@@ -341,9 +341,9 @@ export default async function ProductsPage({ searchParams }: Props) {
                     <div className="mt-4 pt-3 border-t border-white/[0.1] space-y-3">
                       <Link
                         href={`/suppliers/${p.companySlug}`}
-                        className="flex items-center gap-1.5 text-[11px] text-[#A8A3C2] hover:text-white transition-colors"
+                        className="flex items-center gap-1.5 text-[11px] text-neutral-400 hover:text-white transition-colors"
                       >
-                        <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5 text-[#5EEAD4] shrink-0" />
+                        <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5 text-[#14F1D9] shrink-0" />
                         <span className="truncate">{p.companyName}</span>
                       </Link>
 
@@ -354,7 +354,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                               ? `${formatCurrency(p.indicativePrice, p.currency)}`
                               : "Quote on RFQ"}
                           </p>
-                          <p className="font-num text-[11px] text-[#767091] truncate">
+                          <p className="font-num text-[11px] text-neutral-500 truncate">
                             {p.indicativePrice
                               ? `per ${p.unit}`
                               : p.portOfLoading || "FOB / CIF India"}
@@ -378,7 +378,7 @@ export default async function ProductsPage({ searchParams }: Props) {
         )}
 
         {/* Bottom Direct Sourcing CTA Strip */}
-        <div className="mt-12 rounded-[6px] border border-white/[0.12] bg-[#151129] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-12 rounded-[6px] border border-white/[0.12] bg-[#0B0A14] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <Globe2 strokeWidth={1.75} className="h-5 w-5 text-[#7BA4FF] shrink-0 mt-0.5" />
             <div>

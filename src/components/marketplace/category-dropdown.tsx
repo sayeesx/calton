@@ -57,8 +57,8 @@ export function CategoryDropdown({
         onClick={() => setOpen((prev) => !prev)}
         className={`flex h-9 w-full items-center justify-between gap-2 rounded-[4px] border px-3 text-left text-sm transition-colors focus:outline-none ${
           open
-            ? "border-[#2B59C3] bg-[#1A162D] text-white"
-            : "border-white/[0.14] bg-[#151129] text-white hover:border-white/30"
+            ? "border-[#2B59C3] bg-[#0B0A14] text-white"
+            : "border-white/[0.14] bg-black text-white hover:border-white/30"
         }`}
       >
         <span className="truncate">{selectedLabel}</span>
@@ -74,7 +74,7 @@ export function CategoryDropdown({
         <div
           role="listbox"
           aria-label="Product categories"
-          className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-[6px] border border-white/[0.14] bg-[#1A162D] p-1"
+          className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-[6px] border border-white/[0.14] bg-[#0B0A14] p-1"
         >
           <button
             type="button"

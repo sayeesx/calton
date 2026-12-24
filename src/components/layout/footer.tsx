@@ -5,19 +5,19 @@ import { WeztenLogo } from "./wezten-logo";
 
 export function Footer() {
   return (
-    <footer className="bg-[#100C21] text-[#D5D2E3] mt-auto border-t border-white/[0.1]">
-      <div className="container-page py-16 lg:py-20">
+    <footer className="bg-[#0E0A1D] text-[#D5D2E3] mt-auto">
+      <div className="container-page pt-10 pb-16 lg:pt-12 lg:pb-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Left Column: Materialize-style Brand + Real Quick Catalogue Search */}
+          {/* Left Column: Reference-Exact Brand + Working Marketplace Search Input */}
           <div className="lg:col-span-4 space-y-6">
             <Link href="/" aria-label={SITE_NAME} className="inline-flex">
               <WeztenLogo variant="white" />
             </Link>
 
-            <form action="/products" method="GET" className="max-w-xs space-y-2.5">
+            <form action="/products" method="GET" className="max-w-[260px] space-y-2.5">
               <label
                 htmlFor="footer-product-search"
-                className="block font-num text-[11px] font-medium uppercase tracking-[0.14em] text-[#A8A3C2]"
+                className="block font-num text-[11px] font-medium uppercase tracking-[0.12em] text-[#D5D2E3]"
               >
                 SEARCH EXPORT CATALOGUE
               </label>
@@ -26,26 +26,26 @@ export function Footer() {
                 type="search"
                 name="q"
                 placeholder="Spices, coffee, toys, HS code..."
-                className="h-10 w-full rounded-[4px] border border-white/[0.2] bg-[#1A162D] px-3 text-sm text-white placeholder:text-[#767091] focus:border-[#2B59C3] focus:outline-none"
+                className="h-10 w-full rounded-[4px] border border-white/25 bg-[#3A374C]/60 px-3 text-sm text-white placeholder:text-[#A8A3C2] focus:border-[#2B59C3] focus:outline-none"
               />
               <button
                 type="submit"
                 className="flex h-10 w-full items-center justify-center rounded-[4px] bg-[#2B59C3] border border-[#2B59C3] text-xs sm:text-[13px] font-medium text-white hover:bg-[#3867D6] transition-colors"
               >
-                Search Marketplace
+                Submit
               </button>
             </form>
           </div>
 
           {/* 4-Column Materialize Uppercase Link Structure */}
           <div className="lg:col-span-2">
-            <h3 className="font-num text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EAE8F2]">
-              MARKETPLACE
+            <h3 className="font-num text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
+              PRODUCTS
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#A8A3C2]">
+            <ul className="mt-4 space-y-3 text-sm text-[#D5D2E3]">
               <li>
                 <Link href="/products" className="hover:text-white transition-colors">
-                  All Products
+                  Overview
                 </Link>
               </li>
               <li>
@@ -64,18 +64,18 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/categories/cashew" className="hover:text-white transition-colors">
-                  Cashew Kernels
+                <Link href="/register" className="hover:text-white transition-colors">
+                  Try {SITE_NAME}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-num text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EAE8F2]">
+            <h3 className="font-num text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
               CORRIDORS
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#A8A3C2]">
+            <ul className="mt-4 space-y-3 text-sm text-[#D5D2E3]">
               <li>
                 <Link href="/suppliers" className="hover:text-white transition-colors">
                   Verified Suppliers
@@ -88,35 +88,30 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/buyers/uae/black-pepper-importers" className="hover:text-white transition-colors">
-                  UAE Importers
+                  UAE &amp; GCC Lanes
                 </Link>
               </li>
               <li>
                 <Link href="/buyers/germany/cashew-importers" className="hover:text-white transition-colors">
-                  Germany Importers
-                </Link>
-              </li>
-              <li>
-                <Link href="/buyers/netherlands/coconut-product-importers" className="hover:text-white transition-colors">
-                  Netherlands Importers
+                  EU &amp; Germany Lanes
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-num text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EAE8F2]">
+            <h3 className="font-num text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
               RESOURCES
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#A8A3C2]">
+            <ul className="mt-4 space-y-3 text-sm text-[#D5D2E3]">
               <li>
-                <Link href="/trade-intelligence" className="hover:text-white transition-colors">
-                  Trade Intelligence
+                <Link href="/guides" className="hover:text-white transition-colors">
+                  Guides
                 </Link>
               </li>
               <li>
-                <Link href="/guides" className="hover:text-white transition-colors">
-                  Export Guides
+                <Link href="/trade-intelligence" className="hover:text-white transition-colors">
+                  Trade Intelligence
                 </Link>
               </li>
               <li>
@@ -133,23 +128,21 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h3 className="font-num text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EAE8F2]">
-              PLATFORM
+            <h3 className="font-num text-[12px] font-semibold uppercase tracking-[0.1em] text-white">
+              COMPANY
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#A8A3C2]">
+            <ul className="mt-4 space-y-3 text-sm text-[#D5D2E3]">
+              <li className="flex items-center gap-2 flex-wrap">
+                <Link href="/register?role=supplier" className="hover:text-white transition-colors">
+                  Exporters
+                </Link>
+                <span className="font-num text-[10px] font-semibold uppercase tracking-wider text-[#14F1D9]">
+                  ONBOARDING
+                </span>
+              </li>
               <li>
                 <Link href="/about" className="hover:text-white transition-colors">
-                  About {SITE_NAME}
-                </Link>
-              </li>
-              <li>
-                <Link href="/register?role=supplier" className="hover:text-white transition-colors">
-                  Supplier Onboarding
-                </Link>
-              </li>
-              <li>
-                <Link href="/register?role=buyer" className="hover:text-white transition-colors">
-                  Buyer RFQ Portal
+                  About
                 </Link>
               </li>
               <li>
@@ -159,14 +152,19 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/contact" className="hover:text-white transition-colors">
-                  Verification Support
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/register?role=buyer" className="hover:text-white transition-colors">
+                  Buyer RFQs
                 </Link>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/[0.1] pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#A8A3C2]">
+        <div className="mt-14 border-t border-white/[0.08] pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#A8A3C2]">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span className="inline-flex items-center gap-2 text-white font-medium">
               <IN title="India" className="h-3.5 w-5 rounded-[2px] object-cover" />

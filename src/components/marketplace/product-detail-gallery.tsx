@@ -49,7 +49,7 @@ export function ProductDetailGallery({
 
   return (
     <div className="space-y-3">
-      <div className="group relative aspect-square w-full overflow-hidden rounded-[6px] bg-[#1A162D] border border-white/[0.12]">
+      <div className="group relative aspect-square w-full overflow-hidden rounded-[6px] bg-[#0B0A14] border border-white/[0.12]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={active.url}

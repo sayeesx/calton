@@ -65,7 +65,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
   ];
 
   return (
-    <div className="rounded-[6px] bg-[#1A162D] border border-white/[0.12] overflow-hidden">
+    <div className="rounded-[6px] bg-[#0B0A14] border border-white/[0.12] overflow-hidden">
       {/* Clean Institutional 2-Tab Header */}
       <div className="grid grid-cols-2 border-b border-white/[0.1]">
         <button
@@ -73,8 +73,8 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           onClick={() => setTab("wholesale")}
           className={`relative py-3 text-sm font-medium transition-colors ${
             tab === "wholesale"
-              ? "bg-[#1A162D] text-white"
-              : "bg-[#151129] text-neutral-400 hover:text-white"
+              ? "bg-[#0B0A14] text-white"
+              : "bg-black text-neutral-400 hover:text-white"
           }`}
         >
           {tab === "wholesale" && (
@@ -87,8 +87,8 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           onClick={() => setTab("specs")}
           className={`relative py-3 text-sm font-medium transition-colors border-l border-white/[0.1] ${
             tab === "specs"
-              ? "bg-[#1A162D] text-white"
-              : "bg-[#151129] text-neutral-400 hover:text-white"
+              ? "bg-[#0B0A14] text-white"
+              : "bg-black text-neutral-400 hover:text-white"
           }`}
         >
           {tab === "specs" && (
@@ -127,7 +127,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           </div>
 
           {/* Clean Institutional Pricing Block — Zero Flashy AI Gradients */}
-          <div className="rounded-[6px] bg-[#151129] border border-white/[0.1] p-4 space-y-1.5">
+          <div className="rounded-[6px] bg-black border border-white/[0.1] p-4 space-y-1.5">
             <p className="text-[11px] font-medium uppercase tracking-wider text-[#7BA4FF]">
               Indicative Export Benchmark · {selectedIncoterm}
             </p>
@@ -148,7 +148,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           </div>
 
           {/* Packaging & Sample Action Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-white/[0.1] bg-[#151129] px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-white/[0.1] bg-black px-3.5 py-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <Package strokeWidth={1.75} className="h-4 w-4 text-neutral-400 shrink-0" />
               <p className="text-xs sm:text-[13px] text-neutral-200 truncate">
@@ -186,7 +186,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
                     className={`rounded-[4px] px-3 py-2 text-left border transition-colors ${
                       active
                         ? "border-[#2B59C3] bg-[#2B59C3]/18 text-white"
-                        : "border-white/[0.12] bg-[#151129] text-neutral-300 hover:border-white/30"
+                        : "border-white/[0.12] bg-black text-neutral-300 hover:border-white/30"
                     }`}
                   >
                     <span className="block text-xs font-medium text-white truncate">
@@ -202,14 +202,14 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           </div>
 
           {/* Interactive Bulk Order & Container Load Estimator */}
-          <div className="rounded-[6px] border border-white/[0.12] bg-[#151129] p-4 space-y-3">
+          <div className="rounded-[6px] border border-white/[0.12] bg-black p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white">
                 <Calculator strokeWidth={1.75} className="h-3.5 w-3.5 text-[#7BA4FF]" />
                 RFQ Order &amp; Load Estimator
               </span>
               {estFcl && (
-                <span className="font-num text-[11px] text-[#5EEAD4]">
+                <span className="font-num text-[11px] text-[#14F1D9]">
                   ≈ {estFcl} × 20ft FCL
                 </span>
               )}
@@ -219,7 +219,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
               <div>
                 <label
                   htmlFor="calc-qty"
-                  className="block text-[11px] text-[#A8A3C2] mb-1"
+                  className="block text-[11px] text-neutral-400 mb-1"
                 >
                   Order Quantity ({props.unit}, min {baseMoq})
                 </label>
@@ -229,13 +229,13 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
                   min={baseMoq}
                   value={calcQty}
                   onChange={(e) => setCalcQty(e.target.value)}
-                  className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#100C21] px-3 font-num text-sm text-white focus:border-[#2B59C3] focus:outline-none"
+                  className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#0B0A14] px-3 font-num text-sm text-white focus:border-[#2B59C3] focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="calc-rate"
-                  className="block text-[11px] text-[#A8A3C2] mb-1"
+                  className="block text-[11px] text-neutral-400 mb-1"
                 >
                   Target Budget ({props.currency || "USD"} / {props.unit})
                 </label>
@@ -247,13 +247,13 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
                   placeholder="Enter target unit rate"
                   value={targetRate}
                   onChange={(e) => setTargetRate(e.target.value)}
-                  className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#100C21] px-3 font-num text-sm text-white placeholder:text-[#767091] focus:border-[#2B59C3] focus:outline-none"
+                  className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#0B0A14] px-3 font-num text-sm text-white placeholder:text-neutral-500 focus:border-[#2B59C3] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.08] text-xs">
-              <span className="text-[#A8A3C2]">
+              <span className="text-neutral-400">
                 {selectedIncoterm} estimate ({qtyNum} {props.unit}):
               </span>
               <span className="font-num font-semibold text-white">
@@ -273,7 +273,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
             <h2 className="text-sm font-medium text-white">Key attributes</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-white/[0.1] bg-white/[0.1]">
               {keyAttributes.map((attr) => (
-                <div key={attr.label} className="bg-[#151129] p-3 min-w-0">
+                <div key={attr.label} className="bg-black p-3 min-w-0">
                   <p className="text-[11px] text-neutral-400">{attr.label}</p>
                   <p className="mt-0.5 font-num text-xs sm:text-[13px] font-medium text-neutral-100 break-words">
                     {attr.value}

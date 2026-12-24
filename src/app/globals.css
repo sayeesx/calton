@@ -5,42 +5,42 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --background: #000000;
-    --foreground: #f8fafc;
-    --muted: #11151c;
-    --muted-foreground: #94a3b8;
-    --card: #0d1015;
-    --border: rgba(255, 255, 255, 0.1);
+    --background: #100c21;
+    --foreground: #ffffff;
+    --muted: #1d1932;
+    --muted-foreground: #a8a3c2;
+    --card: #1a162d;
+    --border: rgba(255, 255, 255, 0.14);
     --destructive: #ef4444;
-    --primary: #0d99ff;
-    --primary-hover: #007be5;
-    --dark-canvas: #000000;
-    --dark-surface: #0d1015;
-    --lumesec: #0d99ff;
-    --lumesec-foreground: #fafafa;
-    --lumesec-soft: #60a5fa;
+    --primary: #2b59c3;
+    --primary-hover: #3867d6;
+    --dark-canvas: #100c21;
+    --dark-surface: #1a162d;
+    --lumesec: #2b59c3;
+    --lumesec-foreground: #ffffff;
+    --lumesec-soft: #5b82e6;
     --lumesec-shine: #ffffff;
     --lumesec-glint: #ffffff;
-    --lumesec-success: #22c55e;
+    --lumesec-success: #10b981;
     --lumesec-warning: #f59e0b;
-    --lumesec-info: #38bdf8;
+    --lumesec-info: #7ba4ff;
   }
 
   .dark,
   .wezten-globe-dark {
-    --foreground: #f8fafc;
-    --muted-foreground: #94a3b8;
-    --card: #060910;
-    --border: rgba(255, 255, 255, 0.12);
+    --foreground: #ffffff;
+    --muted-foreground: #a8a3c2;
+    --card: #151129;
+    --border: rgba(255, 255, 255, 0.16);
     --destructive: #ef4444;
-    --lumesec: #0d99ff;
-    --lumesec-foreground: #fafafa;
-    --lumesec-soft: #60a5fa;
+    --lumesec: #2b59c3;
+    --lumesec-foreground: #ffffff;
+    --lumesec-soft: #5b82e6;
     --lumesec-shine: #ffffff;
     --lumesec-glint: #ffffff;
-    --lumesec-success: #22c55e;
+    --lumesec-success: #10b981;
     --lumesec-warning: #f59e0b;
-    --lumesec-info: #38bdf8;
+    --lumesec-info: #7ba4ff;
   }
 
   html {
@@ -96,12 +96,19 @@
     @apply mx-auto w-full max-w-[1380px] px-4 sm:px-6 lg:px-10;
   }
 
+  .materialize-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(43, 89, 195, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43, 89, 195, 0.14) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
   .data-table-th {
-    @apply px-4 py-3 text-left text-[11px] font-medium uppercase tracking-wider text-neutral-400 bg-[#0A0D12] border-b border-white/[0.08];
+    @apply px-4 py-3 text-left text-[11px] font-medium uppercase tracking-wider text-[#A8A3C2] bg-[#151129] border-b border-white/[0.12];
   }
 
   .data-table-td {
-    @apply px-4 py-3 text-sm text-neutral-200 border-b border-white/[0.06];
+    @apply px-4 py-3 text-sm text-[#EAE8F2] border-b border-white/[0.08];
   }
 
   .reveal-hidden {

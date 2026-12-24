@@ -69,10 +69,10 @@ export function RegisterForm({ defaultRole = "supplier" }: { defaultRole?: "supp
             setRole("supplier");
             setCountryCode("IN");
           }}
-          className={`rounded-lg border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
+          className={`rounded-[4px] border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
             role === "supplier"
-              ? "border-[#0D99FF] bg-[#0D99FF]/15 text-white"
-              : "border-white/[0.1] bg-[#090B10] text-neutral-400 hover:border-white/25 hover:text-white"
+              ? "border-[#2B59C3] bg-[#2B59C3]/20 text-white"
+              : "border-white/[0.14] bg-[#151129] text-neutral-400 hover:border-white/30 hover:text-white"
           }`}
         >
           I am a Supplier / Exporter
@@ -83,10 +83,10 @@ export function RegisterForm({ defaultRole = "supplier" }: { defaultRole?: "supp
             setRole("buyer");
             setCountryCode("AE");
           }}
-          className={`rounded-lg border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
+          className={`rounded-[4px] border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
             role === "buyer"
-              ? "border-[#0D99FF] bg-[#0D99FF]/15 text-white"
-              : "border-white/[0.1] bg-[#090B10] text-neutral-400 hover:border-white/25 hover:text-white"
+              ? "border-[#2B59C3] bg-[#2B59C3]/20 text-white"
+              : "border-white/[0.14] bg-[#151129] text-neutral-400 hover:border-white/30 hover:text-white"
           }`}
         >
           I am an International Buyer

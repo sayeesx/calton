@@ -37,15 +37,15 @@ export function EnquiryTrigger({
   if (!isAuthenticated) {
     return (
       <div className="space-y-2">
-        <Button asChild variant="outline" className="w-full rounded-full h-9 text-xs font-semibold">
+        <Button asChild variant="outline" className="w-full h-9 text-xs font-semibold">
           <Link href="/register?role=buyer">
             <MessageSquare className="h-3.5 w-3.5" />
             Chat / Send Enquiry
           </Link>
         </Button>
-        <p className="text-[11px] text-neutral-500 text-center">
+        <p className="text-[11px] text-neutral-400 text-center">
           Already registered?{" "}
-          <Link href="/login" className="text-[#0D99FF] font-semibold hover:underline">
+          <Link href="/login" className="text-[#7BA4FF] font-semibold hover:underline">
             Sign in
           </Link>
         </p>
@@ -55,7 +55,7 @@ export function EnquiryTrigger({
 
   if (userRole === "supplier") {
     return (
-      <p className="text-xs text-neutral-400 rounded-xl border border-white/[0.09] bg-[#0A0D12] p-3">
+      <p className="text-xs text-neutral-400 rounded-[6px] border border-white/[0.12] bg-[#151129] p-3">
         Signed in as a Supplier. Switch to a Buyer account to send purchase enquiries or RFQs.
       </p>
     );
@@ -95,11 +95,11 @@ export function EnquiryTrigger({
 
   if (sent) {
     return (
-      <div className="rounded-xl border border-[#0D99FF]/30 bg-[#0D99FF]/10 p-3 text-xs text-neutral-200 space-y-2">
+      <div className="rounded-[6px] border border-[#2B59C3]/40 bg-[#2B59C3]/15 p-3 text-xs text-neutral-200 space-y-2">
         <p className="font-medium text-white">Enquiry sent to {supplierName}.</p>
         <Link
           href="/dashboard/buyer?tab=messages"
-          className="inline-block text-xs font-medium text-[#38BDF8] underline"
+          className="inline-block text-xs font-medium text-[#7BA4FF] underline"
         >
           View conversation in Buyer Portal →
         </Link>
@@ -112,7 +112,7 @@ export function EnquiryTrigger({
       <Button
         onClick={() => setOpen(true)}
         variant="outline"
-        className="w-full rounded-full h-9 text-xs font-semibold"
+        className="w-full h-9 text-xs font-semibold"
       >
         <Send className="h-3.5 w-3.5" />
         Send Direct Enquiry
@@ -121,7 +121,7 @@ export function EnquiryTrigger({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-white/[0.09] bg-[#0A0D12] p-4">
+    <form onSubmit={handleSubmit} className="space-y-3 rounded-[6px] border border-white/[0.12] bg-[#151129] p-4">
       <h4 className="text-sm font-medium text-white">Contact {supplierName}</h4>
       {error && (
         <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-300">

@@ -52,34 +52,34 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
   ];
 
   return (
-    <div className="rounded-2xl bg-[#0D1015] border border-white/[0.09] overflow-hidden">
+    <div className="rounded-[6px] bg-[#1A162D] border border-white/[0.12] overflow-hidden">
       {/* Clean Institutional 2-Tab Header */}
-      <div className="grid grid-cols-2 border-b border-white/[0.08]">
+      <div className="grid grid-cols-2 border-b border-white/[0.1]">
         <button
           type="button"
           onClick={() => setTab("wholesale")}
           className={`relative py-3 text-sm font-medium transition-colors ${
             tab === "wholesale"
-              ? "bg-[#0D1015] text-white"
-              : "bg-[#090B10] text-neutral-400 hover:text-white"
+              ? "bg-[#1A162D] text-white"
+              : "bg-[#151129] text-neutral-400 hover:text-white"
           }`}
         >
           {tab === "wholesale" && (
-            <span className="absolute inset-x-0 top-0 h-[2px] bg-[#0D99FF]" />
+            <span className="absolute inset-x-0 top-0 h-[2px] bg-[#2B59C3]" />
           )}
           Wholesale
         </button>
         <button
           type="button"
           onClick={() => setTab("specs")}
-          className={`relative py-3 text-sm font-medium transition-colors border-l border-white/[0.08] ${
+          className={`relative py-3 text-sm font-medium transition-colors border-l border-white/[0.1] ${
             tab === "specs"
-              ? "bg-[#0D1015] text-white"
-              : "bg-[#090B10] text-neutral-400 hover:text-white"
+              ? "bg-[#1A162D] text-white"
+              : "bg-[#151129] text-neutral-400 hover:text-white"
           }`}
         >
           {tab === "specs" && (
-            <span className="absolute inset-x-0 top-0 h-[2px] bg-[#0D99FF]" />
+            <span className="absolute inset-x-0 top-0 h-[2px] bg-[#2B59C3]" />
           )}
           Export Specifications
         </button>
@@ -95,17 +95,17 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
             <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs text-neutral-400">
               <Link
                 href={`/categories/${props.categorySlug}`}
-                className="rounded-md bg-[#0D99FF]/12 border border-[#0D99FF]/25 px-2 py-0.5 font-medium text-[#38BDF8] hover:bg-[#0D99FF]/20"
+                className="rounded-[4px] bg-[#2B59C3]/18 border border-[#2B59C3]/35 px-2 py-0.5 font-medium text-[#7BA4FF] hover:bg-[#2B59C3]/28"
               >
                 {props.categoryName}
               </Link>
               {props.hsCode && (
-                <span className="font-num rounded-md bg-white/[0.06] border border-white/[0.1] px-2 py-0.5 text-neutral-200">
+                <span className="font-num rounded-[4px] bg-white/[0.06] border border-white/[0.12] px-2 py-0.5 text-neutral-200">
                   HS {props.hsCode}
                 </span>
               )}
               {props.grade && (
-                <span className="rounded-md bg-white/[0.06] border border-white/[0.1] px-2 py-0.5 text-neutral-200">
+                <span className="rounded-[4px] bg-white/[0.06] border border-white/[0.12] px-2 py-0.5 text-neutral-200">
                   {props.grade}
                 </span>
               )}
@@ -114,8 +114,8 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           </div>
 
           {/* Clean Institutional Pricing Block — Zero Flashy AI Gradients */}
-          <div className="rounded-xl bg-[#11151C] border border-white/[0.08] p-4 space-y-1.5">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-[#38BDF8]">
+          <div className="rounded-[6px] bg-[#151129] border border-white/[0.1] p-4 space-y-1.5">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#7BA4FF]">
               Indicative Export Benchmark · {selectedIncoterm}
             </p>
             <div className="flex items-baseline gap-2 pt-0.5">
@@ -135,7 +135,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           </div>
 
           {/* Packaging & Sample Action Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#0A0D12] px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-white/[0.1] bg-[#151129] px-3.5 py-2.5">
             <div className="flex items-center gap-2.5 min-w-0">
               <Package strokeWidth={1.75} className="h-4 w-4 text-neutral-400 shrink-0" />
               <p className="text-xs sm:text-[13px] text-neutral-200 truncate">
@@ -147,7 +147,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
             </div>
             <Link
               href={props.rfqHref}
-              className="shrink-0 rounded-full border border-white/20 px-3 py-1 text-xs font-medium text-white hover:border-[#0D99FF] hover:text-[#38BDF8] transition-colors"
+              className="shrink-0 rounded-[4px] border border-white/60 bg-[#1B2A38] px-3 py-1 text-xs font-medium text-white hover:bg-white hover:text-[#100C21] transition-colors"
             >
               Request sample / RFQ
             </Link>
@@ -160,7 +160,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
                 <Layers strokeWidth={1.75} className="h-3.5 w-3.5 text-neutral-400" />
                 Trade Terms (Incoterms)
               </span>
-              <span className="text-xs font-medium text-[#38BDF8]">{selectedIncoterm}</span>
+              <span className="text-xs font-medium text-[#7BA4FF]">{selectedIncoterm}</span>
             </div>
             <div className="grid grid-cols-3 gap-2">
               {INCOTERM_OPTIONS.map((opt) => {
@@ -170,10 +170,10 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
                     key={opt.id}
                     type="button"
                     onClick={() => setSelectedIncoterm(opt.id)}
-                    className={`rounded-xl px-3 py-2 text-left border transition-colors ${
+                    className={`rounded-[4px] px-3 py-2 text-left border transition-colors ${
                       active
-                        ? "border-[#0D99FF] bg-[#0D99FF]/12 text-white"
-                        : "border-white/[0.09] bg-[#0A0D12] text-neutral-300 hover:border-white/25"
+                        ? "border-[#2B59C3] bg-[#2B59C3]/18 text-white"
+                        : "border-white/[0.12] bg-[#151129] text-neutral-300 hover:border-white/30"
                     }`}
                   >
                     <span className="block text-xs font-medium text-white truncate">
@@ -191,10 +191,10 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           {/* Key Attributes Structured Table-Grid */}
           <div className="space-y-2.5 pt-1">
             <h2 className="text-sm font-medium text-white">Key attributes</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-white/[0.1] bg-white/[0.1]">
               {keyAttributes.map((attr) => (
-                <div key={attr.label} className="bg-[#0A0D12] p-3 min-w-0">
-                  <p className="text-[11px] text-neutral-500">{attr.label}</p>
+                <div key={attr.label} className="bg-[#151129] p-3 min-w-0">
+                  <p className="text-[11px] text-neutral-400">{attr.label}</p>
                   <p className="mt-0.5 font-num text-xs sm:text-[13px] font-medium text-neutral-100 break-words">
                     {attr.value}
                   </p>
@@ -215,12 +215,12 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
           </div>
 
           {props.qualitySpecs.length > 0 ? (
-            <div className="overflow-hidden rounded-xl border border-white/[0.08]">
+            <div className="overflow-hidden rounded-[6px] border border-white/[0.1]">
               <table className="w-full text-sm">
                 <tbody>
                   {props.qualitySpecs.map(([k, v]) => (
-                    <tr key={k} className="border-b border-white/[0.06] last:border-0">
-                      <th className="w-2/5 bg-[#0A0D12] px-4 py-2.5 text-left text-[11px] font-medium uppercase tracking-wider text-neutral-400">
+                    <tr key={k} className="border-b border-white/[0.08] last:border-0">
+                      <th className="w-2/5 bg-[#151129] px-4 py-2.5 text-left text-[11px] font-medium uppercase tracking-wider text-neutral-400">
                         {k}
                       </th>
                       <td className="px-4 py-2.5 font-num text-xs sm:text-sm font-medium text-neutral-100">
@@ -232,7 +232,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
               </table>
             </div>
           ) : (
-            <p className="rounded-xl bg-[#0A0D12] border border-white/[0.08] p-4 text-xs text-neutral-400">
+            <p className="rounded-[6px] bg-[#151129] border border-white/[0.1] p-4 text-xs text-neutral-400">
               Detailed COA and moisture/grade specifications are provided by the exporter during
               quotation review.
             </p>
@@ -248,7 +248,7 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
                 {props.certifications.map((c) => (
                   <span
                     key={c.id}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-3 py-1 text-xs font-medium text-emerald-300"
+                    className="inline-flex items-center gap-1.5 rounded-[4px] bg-emerald-500/12 border border-emerald-500/25 px-3 py-1 text-xs font-medium text-emerald-300"
                   >
                     <FileCheck2 strokeWidth={1.75} className="h-3.5 w-3.5" />
                     {c.name}
@@ -263,10 +263,10 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
             )}
           </div>
 
-          <div className="border-t border-white/[0.08] pt-4">
+          <div className="border-t border-white/[0.1] pt-4">
             <Link
               href="/guides"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#38BDF8] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7BA4FF] hover:underline"
             >
               Review export documentation &amp; MRL compliance guides
               <ArrowUpRight className="h-3.5 w-3.5" />

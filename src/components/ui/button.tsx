@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full text-xs sm:text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D99FF] focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[4px] text-xs sm:text-[13px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B59C3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#100C21] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-[#0D99FF] text-white hover:bg-[#007BE5]",
-        white: "bg-white text-black hover:bg-neutral-200",
-        secondary: "bg-[#161B24] text-white border border-white/[0.1] hover:bg-[#1F2530]",
-        outline: "border border-white/[0.15] bg-transparent text-white hover:bg-white/[0.07] hover:border-white/25",
-        "outline-dark": "border border-white/[0.18] bg-white/[0.04] text-white hover:bg-white/[0.1]",
-        ghost: "text-neutral-300 hover:bg-white/[0.07] hover:text-white",
-        destructive: "bg-red-600 text-white hover:bg-red-700",
-        link: "text-[#0D99FF] underline-offset-4 hover:underline rounded-none",
+        default: "bg-[#2B59C3] border border-[#2B59C3] text-white hover:bg-[#3867D6] hover:border-[#3867D6]",
+        white: "bg-white border border-white text-[#100C21] hover:bg-[#EAE8F2]",
+        secondary: "bg-[#1B2A38] border border-white/80 text-white hover:bg-white hover:text-[#100C21]",
+        outline: "border border-white/75 bg-[#1B2A38]/80 text-white hover:bg-white hover:text-[#100C21]",
+        "outline-dark": "border border-white/75 bg-[#1B2A38]/80 text-white hover:bg-white hover:text-[#100C21]",
+        ghost: "text-[#D5D2E3] hover:bg-white/[0.08] hover:text-white",
+        destructive: "bg-red-600 border border-red-600 text-white hover:bg-red-700",
+        link: "text-[#7BA4FF] underline-offset-4 hover:underline rounded-none",
       },
       size: {
         default: "h-9 px-4 py-1.5",

@@ -134,19 +134,19 @@ export default async function BuyersDiscoveryPage({ searchParams }: Props) {
         <div className="flex flex-wrap gap-2 text-xs">
           <Link
             href="/buyers/uae/black-pepper-importers"
-            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
+            className="rounded-[4px] border border-white/[0.14] bg-[#1A162D] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#2B59C3] hover:text-white transition-colors"
           >
             UAE Black Pepper
           </Link>
           <Link
             href="/buyers/germany/cashew-importers"
-            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
+            className="rounded-[4px] border border-white/[0.14] bg-[#1A162D] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#2B59C3] hover:text-white transition-colors"
           >
             Germany Cashew
           </Link>
           <Link
             href="/buyers/netherlands/coconut-product-importers"
-            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
+            className="rounded-[4px] border border-white/[0.14] bg-[#1A162D] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#2B59C3] hover:text-white transition-colors"
           >
             Netherlands Coconut
           </Link>
@@ -154,8 +154,8 @@ export default async function BuyersDiscoveryPage({ searchParams }: Props) {
       </div>
 
       {/* Provenance Notice */}
-      <div className="mt-5 rounded-xl border border-white/[0.09] bg-[#0D1015] p-4 text-xs text-neutral-300 flex items-start gap-2.5">
-        <Info className="h-4 w-4 text-[#38BDF8] shrink-0 mt-0.5" />
+      <div className="mt-5 rounded-[6px] border border-white/[0.12] bg-[#1A162D] p-4 text-xs text-neutral-300 flex items-start gap-2.5">
+        <Info className="h-4 w-4 text-[#7BA4FF] shrink-0 mt-0.5" />
         <p>
           <strong className="text-white">Data Provenance Standard:</strong> We strictly distinguish officially verified
           businesses, public directory records, historical shipment records, and buyers with active
@@ -168,7 +168,7 @@ export default async function BuyersDiscoveryPage({ searchParams }: Props) {
       <form
         method="GET"
         action="/buyers"
-        className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-2xl border border-white/[0.09] bg-[#0D1015] p-3.5"
+        className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-[6px] border border-white/[0.12] bg-[#1A162D] p-3.5"
       >
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
@@ -177,13 +177,13 @@ export default async function BuyersDiscoveryPage({ searchParams }: Props) {
             name="q"
             defaultValue={q}
             placeholder="Company, city, industry..."
-            className="h-9 w-full rounded-xl border border-white/[0.12] bg-[#090B10] pl-9 pr-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#0D99FF] focus:outline-none"
+            className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#151129] pl-9 pr-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#2B59C3] focus:outline-none"
           />
         </div>
         <select
           name="country"
           defaultValue={country}
-          className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm text-white focus:border-[#0D99FF] focus:outline-none"
+          className="h-9 rounded-[4px] border border-white/[0.14] bg-[#151129] px-3 text-sm text-white focus:border-[#2B59C3] focus:outline-none"
         >
           <option value="">All Demand Markets</option>
           {demandCountries.map((c) => (
@@ -197,12 +197,12 @@ export default async function BuyersDiscoveryPage({ searchParams }: Props) {
           name="hs"
           defaultValue={hs}
           placeholder="HS Code (e.g. 090411)"
-          className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm font-num text-white placeholder:text-neutral-500 focus:border-[#0D99FF] focus:outline-none"
+          className="h-9 rounded-[4px] border border-white/[0.14] bg-[#151129] px-3 text-sm font-num text-white placeholder:text-neutral-500 focus:border-[#2B59C3] focus:outline-none"
         />
         <select
           name="provenance"
           defaultValue={provenance}
-          className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm text-white focus:border-[#0D99FF] focus:outline-none"
+          className="h-9 rounded-[4px] border border-white/[0.14] bg-[#151129] px-3 text-sm text-white focus:border-[#2B59C3] focus:outline-none"
         >
           <option value="">All Provenance Types</option>
           <option value="verified_business">Officially Verified Business</option>
@@ -283,12 +283,12 @@ export default async function BuyersDiscoveryPage({ searchParams }: Props) {
                 </div>
 
                 {imp.website && (
-                  <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.08] text-xs">
+                  <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.1] text-xs">
                     <a
                       href={imp.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#38BDF8] hover:underline"
+                      className="inline-flex items-center gap-1 text-[#7BA4FF] hover:underline"
                     >
                       <Globe className="h-3.5 w-3.5" /> Website
                     </a>
@@ -306,7 +306,7 @@ export default async function BuyersDiscoveryPage({ searchParams }: Props) {
       </div>
 
       {rows.length === 0 && (
-        <div className="mt-8 rounded-2xl border border-white/[0.09] bg-[#0D1015] p-10 text-center">
+        <div className="mt-8 rounded-[6px] border border-white/[0.12] bg-[#1A162D] p-10 text-center">
           <Building2 className="h-8 w-8 text-neutral-500 mx-auto" />
           <p className="mt-2 text-sm font-medium text-white">No matching importer records</p>
           <p className="mt-1 text-xs text-neutral-400">

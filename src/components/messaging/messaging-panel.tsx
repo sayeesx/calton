@@ -114,8 +114,8 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 min-h-[460px]">
       {/* Conversation List */}
-      <div className="rounded-xl border border-white/[0.09] bg-[#0D1015] flex flex-col">
-        <div className="p-3 border-b border-white/[0.08] flex items-center gap-2">
+      <div className="rounded-[6px] border border-white/[0.12] bg-[#1A162D] flex flex-col">
+        <div className="p-3 border-b border-white/[0.1] flex items-center gap-2">
           <Input
             placeholder="Search conversations..."
             value={search}
@@ -132,7 +132,7 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
             <RefreshCw className="h-4 w-4" />
           </Button>
         </div>
-        <div className="flex-1 overflow-y-auto divide-y divide-white/[0.06]">
+        <div className="flex-1 overflow-y-auto divide-y divide-white/[0.08]">
           {filtered.length === 0 ? (
             <div className="p-6 text-center text-xs text-neutral-500">
               <MessageSquare className="h-6 w-6 mx-auto text-neutral-600 mb-2" />
@@ -146,7 +146,7 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
                 onClick={() => setSelectedId(c.id)}
                 className={`w-full text-left p-3.5 transition-colors ${
                   selectedId === c.id
-                    ? "bg-[#0D99FF]/12 border-l-2 border-[#0D99FF]"
+                    ? "bg-[#2B59C3]/18 border-l-2 border-[#2B59C3]"
                     : "hover:bg-white/[0.04]"
                 }`}
               >
@@ -169,17 +169,17 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
       </div>
 
       {/* Active Thread */}
-      <div className="lg:col-span-2 rounded-xl border border-white/[0.09] bg-[#0D1015] flex flex-col">
+      <div className="lg:col-span-2 rounded-[6px] border border-white/[0.12] bg-[#1A162D] flex flex-col">
         {activeConv ? (
           <>
-            <div className="p-4 border-b border-white/[0.08]">
+            <div className="p-4 border-b border-white/[0.1]">
               <h3 className="text-sm font-medium text-white">{activeConv.subject}</h3>
               <p className="text-xs text-neutral-400">
                 {activeConv.buyerCompanyName} ↔ {activeConv.supplierCompanyName}
               </p>
             </div>
 
-            <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[340px] bg-[#090B10]">
+            <div className="flex-1 p-4 space-y-3 overflow-y-auto max-h-[340px] bg-[#151129]">
               {messages.map((m) => {
                 const isOwn = m.senderUserId === currentUserId;
                 return (
@@ -188,10 +188,10 @@ export function MessagingPanel({ currentUserId }: { currentUserId: string }) {
                     className={`flex flex-col ${isOwn ? "items-end" : "items-start"}`}
                   >
                     <div
-                      className={`max-w-[82%] rounded-xl px-3.5 py-2.5 text-sm ${
+                      className={`max-w-[82%] rounded-[6px] px-3.5 py-2.5 text-sm ${
                         isOwn
-                          ? "bg-[#0D99FF] text-white"
-                          : "border border-white/[0.1] bg-[#131720] text-neutral-100"
+                          ? "bg-[#2B59C3] text-white"
+                          : "border border-white/[0.12] bg-[#1A162D] text-neutral-100"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-3 text-[11px] opacity-80 mb-1">

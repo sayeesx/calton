@@ -55,17 +55,17 @@ export function CategoryDropdown({
         aria-haspopup="listbox"
         aria-label="Filter by product category"
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex h-9 w-full items-center justify-between gap-2 rounded-xl border px-3 text-left text-sm transition-colors focus:outline-none ${
+        className={`flex h-9 w-full items-center justify-between gap-2 rounded-[4px] border px-3 text-left text-sm transition-colors focus:outline-none ${
           open
-            ? "border-[#0D99FF] bg-[#11151C] text-white"
-            : "border-white/[0.12] bg-[#090B10] text-white hover:border-white/25"
+            ? "border-[#2B59C3] bg-[#1A162D] text-white"
+            : "border-white/[0.14] bg-[#151129] text-white hover:border-white/30"
         }`}
       >
         <span className="truncate">{selectedLabel}</span>
         <ChevronDown
           strokeWidth={1.75}
           className={`h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-150 ${
-            open ? "rotate-180 text-[#0D99FF]" : ""
+            open ? "rotate-180 text-[#7BA4FF]" : ""
           }`}
         />
       </button>
@@ -74,7 +74,7 @@ export function CategoryDropdown({
         <div
           role="listbox"
           aria-label="Product categories"
-          className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border border-white/[0.12] bg-[#11151C] p-1"
+          className="absolute left-0 right-0 top-full z-30 mt-1.5 overflow-hidden rounded-[6px] border border-white/[0.14] bg-[#1A162D] p-1"
         >
           <button
             type="button"
@@ -84,14 +84,14 @@ export function CategoryDropdown({
               setValue("");
               setOpen(false);
             }}
-            className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs sm:text-[13px] transition-colors ${
+            className={`flex w-full items-center justify-between rounded-[4px] px-2.5 py-2 text-left text-xs sm:text-[13px] transition-colors ${
               value === ""
-                ? "bg-[#0D99FF]/15 font-medium text-[#38BDF8]"
+                ? "bg-[#2B59C3]/20 font-medium text-[#7BA4FF]"
                 : "text-neutral-200 hover:bg-white/[0.06]"
             }`}
           >
             <span>All Categories</span>
-            {value === "" && <Check strokeWidth={2} className="h-3.5 w-3.5 text-[#0D99FF]" />}
+            {value === "" && <Check strokeWidth={2} className="h-3.5 w-3.5 text-[#7BA4FF]" />}
           </button>
 
           {options.map((opt) => {
@@ -106,14 +106,14 @@ export function CategoryDropdown({
                   setValue(opt.slug);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs sm:text-[13px] transition-colors ${
+                className={`flex w-full items-center justify-between rounded-[4px] px-2.5 py-2 text-left text-xs sm:text-[13px] transition-colors ${
                   active
-                    ? "bg-[#0D99FF]/15 font-medium text-[#38BDF8]"
+                    ? "bg-[#2B59C3]/20 font-medium text-[#7BA4FF]"
                     : "text-neutral-200 hover:bg-white/[0.06]"
                 }`}
               >
                 <span className="truncate">{opt.name}</span>
-                {active && <Check strokeWidth={2} className="h-3.5 w-3.5 text-[#0D99FF]" />}
+                {active && <Check strokeWidth={2} className="h-3.5 w-3.5 text-[#7BA4FF]" />}
               </button>
             );
           })}

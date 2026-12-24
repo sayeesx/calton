@@ -5,7 +5,7 @@ import { WeztenLogo } from "./wezten-logo";
 
 export function Footer() {
   return (
-    <footer className="bg-black text-neutral-300 mt-auto border-t border-white/[0.08]">
+    <footer className="bg-[#100C21] text-[#D5D2E3] mt-auto border-t border-white/[0.1]">
       <div className="container-page py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-1 flex flex-col justify-between gap-6">

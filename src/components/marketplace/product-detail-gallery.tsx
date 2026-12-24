@@ -49,7 +49,7 @@ export function ProductDetailGallery({
 
   return (
     <div className="space-y-3">
-      <div className="group relative aspect-square w-full overflow-hidden rounded-2xl bg-[#0D1015] border border-white/[0.09]">
+      <div className="group relative aspect-square w-full overflow-hidden rounded-[6px] bg-[#1A162D] border border-white/[0.12]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={active.url}
@@ -60,7 +60,7 @@ export function ProductDetailGallery({
         />
 
         {isSample && (
-          <span className="absolute top-3 left-3 rounded-full bg-black/80 px-2.5 py-0.5 text-[11px] font-medium text-amber-300 border border-amber-500/30">
+          <span className="absolute top-3 left-3 rounded-[4px] bg-[#100C21]/90 px-2.5 py-0.5 text-[11px] font-medium text-amber-300 border border-amber-500/30">
             Sample Listing
           </span>
         )}
@@ -70,10 +70,10 @@ export function ProductDetailGallery({
             type="button"
             onClick={copyLink}
             aria-label="Copy product link"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white border border-white/[0.14] hover:border-[#0D99FF] hover:text-[#38BDF8] transition-colors backdrop-blur-md"
+            className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#100C21]/80 text-white border border-white/[0.18] hover:border-[#2B59C3] hover:text-[#7BA4FF] transition-colors backdrop-blur-md"
           >
             {copied ? (
-              <Check strokeWidth={2} className="h-3.5 w-3.5 text-[#38BDF8]" />
+              <Check strokeWidth={2} className="h-3.5 w-3.5 text-[#7BA4FF]" />
             ) : (
               <Share2 strokeWidth={1.75} className="h-3.5 w-3.5" />
             )}
@@ -82,7 +82,7 @@ export function ProductDetailGallery({
             type="button"
             onClick={() => setZoomOpen(true)}
             aria-label="Inspect full-size product image"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white border border-white/[0.14] hover:border-[#0D99FF] hover:text-[#38BDF8] transition-colors backdrop-blur-md"
+            className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#100C21]/80 text-white border border-white/[0.18] hover:border-[#2B59C3] hover:text-[#7BA4FF] transition-colors backdrop-blur-md"
           >
             <Maximize2 strokeWidth={1.75} className="h-3.5 w-3.5" />
           </button>
@@ -94,7 +94,7 @@ export function ProductDetailGallery({
               type="button"
               onClick={prev}
               aria-label="Previous product image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white border border-white/[0.14] hover:bg-black transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#100C21]/80 text-white border border-white/[0.18] hover:bg-[#100C21] transition-colors"
             >
               <ChevronLeft strokeWidth={2} className="h-4 w-4" />
             </button>
@@ -102,7 +102,7 @@ export function ProductDetailGallery({
               type="button"
               onClick={next}
               aria-label="Next product image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/75 text-white border border-white/[0.14] hover:bg-black transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#100C21]/80 text-white border border-white/[0.18] hover:bg-[#100C21] transition-colors"
             >
               <ChevronRight strokeWidth={2} className="h-4 w-4" />
             </button>
@@ -117,10 +117,10 @@ export function ProductDetailGallery({
               key={img.id}
               type="button"
               onClick={() => setActiveIndex(i)}
-              className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border transition-colors ${
+              className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-[4px] border transition-colors ${
                 i === activeIndex
-                  ? "border-[#0D99FF]"
-                  : "border-white/[0.1] hover:border-white/25"
+                  ? "border-[#2B59C3]"
+                  : "border-white/[0.12] hover:border-white/30"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -135,14 +135,14 @@ export function ProductDetailGallery({
           role="dialog"
           aria-modal="true"
           aria-label={`Full size view of ${productName}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#100C21]/92 p-4 backdrop-blur-sm"
           onClick={() => setZoomOpen(false)}
         >
           <button
             type="button"
             aria-label="Close image preview"
             onClick={() => setZoomOpen(false)}
-            className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors"
+            className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-[4px] bg-white/10 text-white hover:bg-white/20 transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -150,7 +150,7 @@ export function ProductDetailGallery({
           <img
             src={active.url}
             alt={active.altText}
-            className="max-h-[88vh] max-w-[92vw] rounded-2xl object-contain"
+            className="max-h-[88vh] max-w-[92vw] rounded-[6px] object-contain"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

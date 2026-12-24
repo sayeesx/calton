@@ -81,7 +81,7 @@ export default async function HomePage() {
   );
 
   return (
-    <div className="bg-black text-white pt-[80px]">
+    <div className="bg-[#100C21] text-white pt-[80px]">
       {/* Fixed slim real-time international commodity price ticker pinned beneath 52px blurred navbar */}
       <MarketPriceTicker />
 

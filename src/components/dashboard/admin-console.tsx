@@ -77,7 +77,7 @@ export function AdminConsole({ companies, auditLogs }: AdminConsoleProps) {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-white/[0.1] pb-3">
         {(
           [
             ["verifications", `Company Verifications (${companies.length})`],
@@ -89,10 +89,10 @@ export function AdminConsole({ companies, auditLogs }: AdminConsoleProps) {
             key={k}
             type="button"
             onClick={() => setTab(k)}
-            className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+            className={`rounded-[4px] px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors border ${
               tab === k
-                ? "bg-[#0D99FF] text-white"
-                : "bg-[#0D1015] border border-white/[0.1] text-neutral-300 hover:border-white/25 hover:text-white"
+                ? "bg-[#2B59C3] border-[#2B59C3] text-white"
+                : "bg-[#1A162D] border-white/[0.14] text-neutral-300 hover:border-white/30 hover:text-white"
             }`}
           >
             {label}
@@ -101,12 +101,12 @@ export function AdminConsole({ companies, auditLogs }: AdminConsoleProps) {
       </div>
 
       {notice && (
-        <div className="rounded-xl border border-[#0D99FF]/30 bg-[#0D99FF]/10 px-4 py-2.5 text-sm text-[#BAE6FD]">
+        <div className="rounded-[6px] border border-[#2B59C3]/40 bg-[#2B59C3]/15 px-4 py-2.5 text-sm text-[#DCE7FF]">
           {notice}
         </div>
       )}
       {error && (
-        <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
+        <div role="alert" className="rounded-[6px] border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
           {error}
         </div>
       )}

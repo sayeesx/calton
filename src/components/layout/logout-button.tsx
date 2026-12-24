@@ -25,7 +25,7 @@ export function LogoutButton() {
       onClick={handleLogout}
       disabled={loading}
       title="Sign out"
-      className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-3.5 py-2 text-xs font-medium text-white/90 hover:bg-white/10 hover:text-white transition-colors disabled:opacity-50"
+      className="inline-flex h-8 items-center gap-1.5 rounded-[4px] border border-white/75 bg-[#1B2A38]/80 px-3 text-xs font-medium text-white hover:bg-white hover:text-[#100C21] transition-colors disabled:opacity-50"
     >
       <LogOut className="h-3.5 w-3.5" />
       <span>Sign out</span>

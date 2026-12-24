@@ -50,19 +50,19 @@ export default async function SuppliersDirectoryPage() {
         <div className="flex flex-wrap gap-2 text-xs">
           <Link
             href="/suppliers/india/spice-exporters"
-            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
+            className="rounded-[4px] border border-white/[0.14] bg-[#1A162D] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#2B59C3] hover:text-white transition-colors"
           >
             India Spice Exporters
           </Link>
           <Link
             href="/suppliers/india/coconut-products-exporters"
-            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
+            className="rounded-[4px] border border-white/[0.14] bg-[#1A162D] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#2B59C3] hover:text-white transition-colors"
           >
             India Coconut Exporters
           </Link>
           <Link
             href="/suppliers/india/cashew-exporters"
-            className="rounded-full border border-white/[0.1] bg-[#0D1015] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#0D99FF] hover:text-white transition-colors"
+            className="rounded-[4px] border border-white/[0.14] bg-[#1A162D] px-3 py-1.5 font-medium text-neutral-300 hover:border-[#2B59C3] hover:text-white transition-colors"
           >
             India Cashew Exporters
           </Link>
@@ -115,13 +115,13 @@ export default async function SuppliersDirectoryPage() {
                 </div>
               )}
 
-              <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs">
+              <div className="pt-3 border-t border-white/[0.1] flex items-center justify-between text-xs">
                 <span className="font-num text-neutral-400">
                   {company.yearEstablished ? `Est. ${company.yearEstablished}` : "Registered exporter"}
                 </span>
                 <Link
                   href={`/suppliers/${company.slug}`}
-                  className="font-medium text-[#38BDF8] hover:underline"
+                  className="font-medium text-[#7BA4FF] hover:underline"
                 >
                   View Profile &amp; Catalogue →
                 </Link>

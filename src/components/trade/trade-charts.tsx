@@ -40,10 +40,10 @@ export function TradeValueChart({ data }: { data: TradeChartPoint[] }) {
           <Tooltip
             cursor={{ fill: "rgba(255,255,255,0.04)" }}
             contentStyle={{
-              backgroundColor: "#0D1015",
-              border: "1px solid rgba(255,255,255,0.12)",
-              borderRadius: "10px",
-              color: "#F8FAFC",
+              backgroundColor: "#1A162D",
+              border: "1px solid rgba(255,255,255,0.16)",
+              borderRadius: "4px",
+              color: "#FFFFFF",
               fontSize: "12px",
             }}
             formatter={(val) =>
@@ -54,18 +54,18 @@ export function TradeValueChart({ data }: { data: TradeChartPoint[] }) {
               }).format(Number(val))
             }
           />
-          <Legend wrapperStyle={{ fontSize: "12px", color: "#CBD5E1" }} />
+          <Legend wrapperStyle={{ fontSize: "12px", color: "#D5D2E3" }} />
           <Bar
             dataKey="importValueUsd"
             name="Import Value (USD)"
-            fill="#38BDF8"
-            radius={[4, 4, 0, 0]}
+            fill="#7BA4FF"
+            radius={[2, 2, 0, 0]}
           />
           <Bar
             dataKey="exportValueUsd"
             name="Export Value (USD)"
-            fill="#0D99FF"
-            radius={[4, 4, 0, 0]}
+            fill="#2B59C3"
+            radius={[2, 2, 0, 0]}
           />
         </BarChart>
       </ResponsiveContainer>

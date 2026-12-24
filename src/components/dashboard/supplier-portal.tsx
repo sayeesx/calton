@@ -306,7 +306,7 @@ export function SupplierPortal({
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-white/[0.08] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-white/[0.1] pb-3">
         {(
           [
             ["overview", "Overview"],
@@ -320,10 +320,10 @@ export function SupplierPortal({
             key={key}
             type="button"
             onClick={() => setTab(key)}
-            className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors ${
+            className={`rounded-[4px] px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors border ${
               tab === key
-                ? "bg-[#0D99FF] text-white"
-                : "bg-[#0D1015] border border-white/[0.1] text-neutral-300 hover:border-white/25 hover:text-white"
+                ? "bg-[#2B59C3] border-[#2B59C3] text-white"
+                : "bg-[#1A162D] border-white/[0.14] text-neutral-300 hover:border-white/30 hover:text-white"
             }`}
           >
             {label}
@@ -332,12 +332,12 @@ export function SupplierPortal({
       </div>
 
       {notice && (
-        <div className="rounded-xl border border-[#0D99FF]/30 bg-[#0D99FF]/10 px-4 py-2.5 text-sm text-[#BAE6FD]">
+        <div className="rounded-[6px] border border-[#2B59C3]/40 bg-[#2B59C3]/15 px-4 py-2.5 text-sm text-[#DCE7FF]">
           {notice}
         </div>
       )}
       {error && (
-        <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
+        <div role="alert" className="rounded-[6px] border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
           {error}
         </div>
       )}
@@ -352,9 +352,9 @@ export function SupplierPortal({
               <p className="mt-1 font-num text-2xl font-semibold text-white">
                 {completeness.percentage}%
               </p>
-              <div className="mt-2 h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+              <div className="mt-2 h-1.5 w-full rounded-[2px] bg-white/[0.08] overflow-hidden">
                 <div
-                  className="h-full bg-[#0D99FF]"
+                  className="h-full bg-[#2B59C3]"
                   style={{ width: `${completeness.percentage}%` }}
                 />
               </div>
@@ -508,14 +508,14 @@ export function SupplierPortal({
                 </Button>
               </form>
 
-              <div className="border-t border-white/[0.08] pt-3 space-y-2">
+              <div className="border-t border-white/[0.1] pt-3 space-y-2">
                 {documents.length === 0 ? (
                   <p className="text-xs text-neutral-500">No documents uploaded yet.</p>
                 ) : (
                   documents.map((doc) => (
                     <div
                       key={doc.id}
-                      className="flex items-center justify-between text-xs border border-white/[0.08] bg-[#0A0D12] rounded-lg p-2.5"
+                      className="flex items-center justify-between text-xs border border-white/[0.1] bg-[#151129] rounded-[4px] p-2.5"
                     >
                       <div className="truncate">
                         <p className="font-medium text-navy-900 truncate">{doc.fileName}</p>
@@ -695,7 +695,7 @@ export function SupplierPortal({
                 <p className="text-sm text-navy-500">No open RFQs available right now.</p>
               ) : (
                 openRfqs.map((rfq) => (
-                  <div key={rfq.id} className="rounded-lg border border-white/[0.09] bg-[#0A0D12] p-4 space-y-3">
+                  <div key={rfq.id} className="rounded-lg border border-white/[0.12] bg-[#151129] p-4 space-y-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
@@ -721,7 +721,7 @@ export function SupplierPortal({
                     {quotingRfqId === rfq.id && (
                       <form
                         onSubmit={handleSubmitQuotation}
-                        className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl bg-[#11151C] p-4 border border-white/[0.09]"
+                        className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[6px] bg-[#1A162D] p-4 border border-white/[0.12]"
                       >
                         <div>
                           <Label>Offered Quantity</Label>

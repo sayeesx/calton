@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, ArrowRight, X } from "lucide-react";
+import { Parallax } from "@/components/ui/parallax";
 
 const ROTATING_PHRASES = [
   "global exporter",
@@ -60,9 +61,13 @@ export function ShopifyHero({
   const videoBase = isMobile ? "/videos/wezten-hero-mobile" : "/videos/wezten-hero-desktop";
 
   return (
-    <section className="relative min-h-[calc(100svh-80px)] w-full flex flex-col justify-end overflow-hidden bg-black text-white">
-      {/* Raw, unfiltered full-bleed CDN hero video — zero tinted overlay filters */}
-      <div className="absolute inset-0 z-0">
+    <section className="relative min-h-[calc(100svh-80px)] w-full flex flex-col justify-end overflow-hidden bg-[#100C21] text-white">
+      {/* Unfiltered full-bleed moving-vehicle hero video with smooth hardware-accelerated scroll parallax */}
+      <Parallax
+        speed={0.26}
+        maxOffset={110}
+        className="pointer-events-none absolute -inset-y-16 inset-x-0 z-0"
+      >
         {hasVideo && !reducedMotion ? (
           <video
             key={videoBase}
@@ -86,12 +91,12 @@ export function ShopifyHero({
             fetchPriority="high"
           />
         )}
-      </div>
+      </Parallax>
 
-      {/* Hero Foreground Content — crisp shadow on text only, zero veil on video */}
-      <div className="container-page relative z-10 pt-24 pb-16 sm:pb-20 lg:pb-24">
+      {/* Hero Foreground Content with gentle opposing parallax lift */}
+      <Parallax speed={-0.06} maxOffset={36} className="container-page relative z-10 pt-24 pb-16 sm:pb-20 lg:pb-24">
         <div className="max-w-4xl">
-          <h1 className="text-[44px] leading-[1.03] sm:text-[64px] lg:text-[84px] font-normal tracking-[-0.03em] text-white">
+          <h1 className="text-[44px] leading-[1.03] sm:text-[64px] lg:text-[80px] font-normal tracking-[-0.03em] text-white">
             <span className="block">Be the next</span>
             <span className="block overflow-hidden h-[1.12em] text-white">
               <span key={index} className="block animate-word-slide-in">
@@ -100,25 +105,25 @@ export function ShopifyHero({
             </span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg sm:text-xl text-white font-normal leading-relaxed">
+          <p className="mt-6 max-w-xl text-base sm:text-xl text-white font-normal leading-relaxed">
             Source direct and scale globally on Wezten.
             <br className="hidden sm:block" /> The B2B agricultural trade platform connecting India
             with the UAE, Saudi Arabia, Germany, and the Netherlands.
           </p>
         </div>
 
-        {/* Bottom Action Row — trim compact buttons, zero shadows */}
+        {/* Bottom Action Row — Materialize Square Rectangular Buttons */}
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/register"
-              className="inline-flex h-10 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-black hover:bg-neutral-100 transition-all active:scale-[0.98]"
+              className="inline-flex h-10 items-center justify-center rounded-[4px] border border-[#2B59C3] bg-[#2B59C3] px-5 text-sm font-medium text-white hover:bg-[#3867D6] hover:border-[#3867D6] transition-colors"
             >
               Start for free
             </Link>
             <Link
               href="/products"
-              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0D99FF] px-5 text-sm font-semibold text-white hover:bg-[#007BE5] transition-all active:scale-[0.98]"
+              className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-white/85 bg-[#1B2A38]/85 px-5 text-sm font-medium text-white hover:bg-white hover:text-[#100C21] transition-colors"
             >
               Explore catalogue <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -129,7 +134,7 @@ export function ShopifyHero({
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
-                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/60 bg-black/50 px-4 text-xs sm:text-[13px] font-medium text-white backdrop-blur-md hover:bg-black/70 transition-all"
+                className="inline-flex h-10 items-center gap-2 rounded-[4px] border border-white/70 bg-[#100C21]/75 px-4 text-xs sm:text-[13px] font-medium text-white backdrop-blur-md hover:bg-[#100C21]/95 transition-colors"
               >
                 <Search className="h-3.5 w-3.5 text-white" />
                 <span>Search HS codes &amp; products</span>
@@ -137,7 +142,7 @@ export function ShopifyHero({
             ) : (
               <form
                 onSubmit={handleSearch}
-                className="flex items-center gap-2 rounded-full border border-white/40 bg-black/85 p-1 pl-3.5 backdrop-blur-xl w-full sm:w-[350px]"
+                className="flex items-center gap-2 rounded-[4px] border border-white/60 bg-[#100C21]/90 p-1 pl-3.5 backdrop-blur-xl w-full sm:w-[350px]"
               >
                 <Search className="h-3.5 w-3.5 text-white shrink-0" />
                 <input
@@ -146,11 +151,11 @@ export function ShopifyHero({
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Black pepper, W320, 090411..."
-                  className="w-full bg-transparent text-xs sm:text-sm text-white placeholder:text-neutral-400 focus:outline-none"
+                  className="w-full bg-transparent text-xs sm:text-sm text-white placeholder:text-[#A8A3C2] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="rounded-full bg-[#0D99FF] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#007BE5] shrink-0"
+                  className="rounded-[4px] bg-[#2B59C3] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#3867D6] shrink-0"
                 >
                   Search
                 </button>
@@ -158,7 +163,7 @@ export function ShopifyHero({
                   type="button"
                   aria-label="Close search"
                   onClick={() => setSearchOpen(false)}
-                  className="rounded-full p-1 text-neutral-400 hover:text-white"
+                  className="rounded-[4px] p-1 text-[#A8A3C2] hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -166,10 +171,10 @@ export function ShopifyHero({
             )}
           </div>
         </div>
-      </div>
+      </Parallax>
 
-      {/* Signature Shopify rounded dark sheet overlapping hero bottom */}
-      <div className="relative z-20 h-8 sm:h-10 w-full rounded-t-[28px] sm:rounded-t-[40px] bg-black" />
+      {/* Crisp Materialize architectural transition seam */}
+      <div className="relative z-20 h-6 w-full bg-[#100C21] border-t border-white/[0.1]" />
     </section>
   );
 }

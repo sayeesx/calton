@@ -260,7 +260,7 @@ export default async function ProductDetailPage({
     .join("");
 
   return (
-    <div className="min-h-screen bg-black text-white pb-16 pt-6">
+    <div className="min-h-screen bg-[#100C21] text-white pb-16 pt-6">
       <JsonLd data={productJsonLd} />
 
       <div className="container-page">
@@ -274,7 +274,7 @@ export default async function ProductDetailPage({
         />
 
         {product.isSample && (
-          <div className="mb-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
+          <div className="mb-5 rounded-[6px] border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
             <strong>Sample Demonstration Listing:</strong> Illustrates structured B2B agricultural
             specifications and is not a live commercial offer.
           </div>
@@ -290,16 +290,16 @@ export default async function ProductDetailPage({
               isSample={product.isSample}
             />
 
-            <div className="rounded-2xl bg-[#0D1015] border border-white/[0.09] p-4 sm:p-5 space-y-4">
+            <div className="rounded-[6px] bg-[#1A162D] border border-white/[0.12] p-4 sm:p-5 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#11151C] border border-white/[0.12] text-xs font-semibold text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#151129] border border-white/[0.14] text-xs font-semibold text-white">
                     {initials || "WZ"}
                   </div>
                   <div className="min-w-0">
                     <Link
                       href={`/suppliers/${company.slug}`}
-                      className="block text-sm sm:text-[15px] font-medium text-white hover:text-[#38BDF8] truncate transition-colors"
+                      className="block text-sm sm:text-[15px] font-medium text-white hover:text-[#7BA4FF] truncate transition-colors"
                     >
                       {company.name}
                     </Link>
@@ -325,44 +325,44 @@ export default async function ProductDetailPage({
                 </div>
 
                 {company.verificationStatus === "verified" ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] bg-emerald-500/12 border border-emerald-500/25 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
                     <ShieldCheck strokeWidth={1.75} className="h-3.5 w-3.5" />
                     Verified
                   </span>
                 ) : (
-                  <span className="inline-flex shrink-0 items-center rounded-full bg-amber-500/12 border border-amber-500/25 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+                  <span className="inline-flex shrink-0 items-center rounded-[4px] bg-amber-500/12 border border-amber-500/25 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
                     Pending
                   </span>
                 )}
               </div>
 
-              <div className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08]">
-                <div className="bg-[#0A0D12] p-3">
+              <div className="grid grid-cols-3 gap-px overflow-hidden rounded-[6px] border border-white/[0.1] bg-white/[0.1]">
+                <div className="bg-[#151129] p-3">
                   <p className="font-num text-sm font-semibold text-white">
                     {company.yearEstablished || "—"}
                   </p>
-                  <p className="text-[11px] text-neutral-500">Established</p>
+                  <p className="text-[11px] text-neutral-400">Established</p>
                 </div>
-                <div className="bg-[#0A0D12] p-3">
+                <div className="bg-[#151129] p-3">
                   <p className="font-num text-sm font-semibold text-white">
                     {supplierProfile?.exportExperienceYears != null
                       ? `${supplierProfile.exportExperienceYears} yrs`
                       : "Active"}
                   </p>
-                  <p className="text-[11px] text-neutral-500">Export exp.</p>
+                  <p className="text-[11px] text-neutral-400">Export exp.</p>
                 </div>
-                <div className="bg-[#0A0D12] p-3">
+                <div className="bg-[#151129] p-3">
                   <p className="font-num text-sm font-semibold text-white">
                     {certs.length > 0 ? `${certs.length} certs` : `${complianceItems.length} docs`}
                   </p>
-                  <p className="text-[11px] text-neutral-500">Compliance</p>
+                  <p className="text-[11px] text-neutral-400">Compliance</p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-neutral-300">
                 {complianceItems.map((item) => (
                   <span key={item} className="inline-flex items-center gap-1">
-                    <CheckCircle2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#0D99FF]" />
+                    <CheckCircle2 strokeWidth={1.75} className="h-3.5 w-3.5 text-[#7BA4FF]" />
                     {item}
                   </span>
                 ))}
@@ -370,10 +370,10 @@ export default async function ProductDetailPage({
 
               <Link
                 href={`/suppliers/${company.slug}`}
-                className="flex items-center justify-between rounded-xl bg-[#11151C] px-3.5 py-2.5 text-xs font-medium text-neutral-200 border border-white/[0.08] hover:border-[#0D99FF] hover:text-white transition-colors"
+                className="flex items-center justify-between rounded-[4px] bg-[#151129] px-3.5 py-2.5 text-xs font-medium text-neutral-200 border border-white/[0.12] hover:border-[#2B59C3] hover:text-white transition-colors"
               >
                 <span>Supplier verification &amp; catalogue</span>
-                <span className="inline-flex items-center gap-0.5 text-[#38BDF8]">
+                <span className="inline-flex items-center gap-0.5 text-[#7BA4FF]">
                   View profile <ChevronRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
@@ -414,13 +414,13 @@ export default async function ProductDetailPage({
               rfqHref={rfqHref}
             />
 
-            <div className="rounded-2xl bg-[#0D1015] border border-white/[0.09] p-5 sm:p-6 space-y-4">
+            <div className="rounded-[6px] bg-[#1A162D] border border-white/[0.12] p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-medium text-white">At a glance</h2>
                 <Info strokeWidth={1.75} className="h-4 w-4 text-neutral-500" />
               </div>
 
-              <ul className="space-y-3 text-xs sm:text-sm text-neutral-300 leading-relaxed list-disc pl-4 marker:text-[#0D99FF]">
+              <ul className="space-y-3 text-xs sm:text-sm text-neutral-300 leading-relaxed list-disc pl-4 marker:text-[#7BA4FF]">
                 <li>
                   <strong className="font-medium text-white">Trade Overview: </strong>
                   {product.description}
@@ -450,14 +450,14 @@ export default async function ProductDetailPage({
                 )}
               </ul>
 
-              <div className="pt-3 border-t border-white/[0.08] space-y-2">
+              <div className="pt-3 border-t border-white/[0.1] space-y-2">
                 <p className="flex items-center gap-1.5 text-xs font-medium text-neutral-400">
                   <BarChart3 strokeWidth={1.75} className="h-3.5 w-3.5 text-white" />
                   Market analysis &amp; trade intelligence
                 </p>
                 <Link
                   href="/trade-intelligence"
-                  className="flex items-center justify-between rounded-xl bg-[#11151C] border border-white/[0.08] px-4 py-2.5 text-xs sm:text-[13px] font-medium text-neutral-200 hover:border-[#0D99FF] hover:text-white transition-colors"
+                  className="flex items-center justify-between rounded-[4px] bg-[#151129] border border-white/[0.12] px-4 py-2.5 text-xs sm:text-[13px] font-medium text-neutral-200 hover:border-[#2B59C3] hover:text-white transition-colors"
                 >
                   <span>
                     Explore country-wise import demand &amp; official trade statistics
@@ -471,20 +471,20 @@ export default async function ProductDetailPage({
 
           {/* RIGHT COLUMN (3 cols): Sticky Logistics & Action Sidebar */}
           <div className="lg:col-span-3 lg:sticky lg:top-[68px]">
-            <div className="rounded-2xl bg-[#0D1015] border border-white/[0.09] overflow-hidden">
-              <div className="bg-[#11151C] border-b border-white/[0.08] p-5 space-y-3">
+            <div className="rounded-[6px] bg-[#1A162D] border border-white/[0.12] overflow-hidden">
+              <div className="bg-[#151129] border-b border-white/[0.1] p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-medium text-white">Shipping &amp; Dispatch</h2>
                   <Link
                     href="/trade-intelligence"
-                    className="inline-flex items-center gap-0.5 text-xs font-medium text-[#38BDF8] hover:underline"
+                    className="inline-flex items-center gap-0.5 text-xs font-medium text-[#7BA4FF] hover:underline"
                   >
                     Corridors <ChevronRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
 
-                <div className="rounded-xl bg-[#0A0D12] p-3.5 space-y-2 border border-white/[0.08]">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 border border-emerald-500/25 px-2 py-0.5 font-num text-[11px] font-medium text-emerald-400">
+                <div className="rounded-[4px] bg-[#100C21] p-3.5 space-y-2 border border-white/[0.1]">
+                  <span className="inline-flex items-center gap-1 rounded-[4px] bg-emerald-500/12 border border-emerald-500/25 px-2 py-0.5 font-num text-[11px] font-medium text-emerald-400">
                     <Clock strokeWidth={2} className="h-3 w-3" />
                     {availability?.leadTimeDays
                       ? `${availability.leadTimeDays}-day dispatch`
@@ -559,10 +559,10 @@ export default async function ProductDetailPage({
                   </div>
                 </div>
 
-                <div className="space-y-2 border-t border-white/[0.08] pt-4">
+                <div className="space-y-2 border-t border-white/[0.1] pt-4">
                   <Link
                     href={rfqHref}
-                    className="flex h-9 w-full items-center justify-center rounded-full bg-[#0D99FF] px-4 text-xs sm:text-[13px] font-semibold text-white hover:bg-[#007BE5] transition-colors"
+                    className="flex h-9 w-full items-center justify-center rounded-[4px] bg-[#2B59C3] border border-[#2B59C3] px-4 text-xs sm:text-[13px] font-semibold text-white hover:bg-[#3867D6] transition-colors"
                   >
                     Request Quotation (RFQ)
                   </Link>
@@ -578,7 +578,7 @@ export default async function ProductDetailPage({
 
                   <Link
                     href={`/suppliers/${company.slug}`}
-                    className="flex h-9 w-full items-center justify-center rounded-full bg-[#11151C] px-4 text-xs font-medium text-neutral-200 border border-white/[0.1] hover:border-[#0D99FF] hover:text-white transition-colors"
+                    className="flex h-9 w-full items-center justify-center rounded-[4px] bg-[#151129] px-4 text-xs font-medium text-neutral-200 border border-white/[0.14] hover:border-[#2B59C3] hover:text-white transition-colors"
                   >
                     View Supplier Profile
                   </Link>
@@ -597,7 +597,7 @@ export default async function ProductDetailPage({
               </h2>
               <Link
                 href="/products"
-                className="text-xs sm:text-sm font-medium text-[#38BDF8] hover:underline"
+                className="text-xs sm:text-sm font-medium text-[#7BA4FF] hover:underline"
               >
                 Browse all →
               </Link>
@@ -616,11 +616,11 @@ export default async function ProductDetailPage({
                 return (
                   <div
                     key={item.id}
-                    className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-[#0D1015] border border-white/[0.09] hover:border-[#0D99FF]/70 transition-colors"
+                    className="group flex flex-col justify-between overflow-hidden rounded-[6px] bg-[#1A162D] border border-white/[0.12] hover:border-[#2B59C3] transition-colors"
                   >
                     <Link
                       href={`/products/${item.slug}`}
-                      className="relative block aspect-[4/3] w-full overflow-hidden bg-[#131720]"
+                      className="relative block aspect-[4/3] w-full overflow-hidden bg-[#151129]"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -638,7 +638,7 @@ export default async function ProductDetailPage({
                         <h3 className="text-sm sm:text-[15px] font-medium leading-snug text-white line-clamp-2">
                           <Link
                             href={`/products/${item.slug}`}
-                            className="hover:text-[#0D99FF] transition-colors"
+                            className="hover:text-[#7BA4FF] transition-colors"
                           >
                             {item.name}
                           </Link>
@@ -658,7 +658,7 @@ export default async function ProductDetailPage({
                               ? formatCurrency(item.indicativePrice, item.currency)
                               : "On RFQ"}
                           </p>
-                          <p className="font-num text-[11px] text-neutral-500 truncate">
+                          <p className="font-num text-[11px] text-neutral-400 truncate">
                             {item.indicativePrice
                               ? `per ${item.unit}`
                               : item.hsCode
@@ -669,7 +669,7 @@ export default async function ProductDetailPage({
                         <Link
                           href={`/products/${item.slug}`}
                           aria-label={`Inspect and enquire about ${item.name}`}
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0D99FF] text-white hover:bg-[#007BE5] transition-colors active:scale-95"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#2B59C3] text-white hover:bg-[#3867D6] transition-colors active:scale-95"
                         >
                           <ArrowRight strokeWidth={2} className="h-4 w-4" />
                         </Link>

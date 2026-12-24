@@ -126,7 +126,7 @@ export default async function ProductsPage({ searchParams }: Props) {
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
-    <div className="min-h-screen bg-black text-white py-8 sm:py-10">
+    <div className="min-h-screen bg-[#100C21] text-white py-8 sm:py-10">
       <div className="container-page">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
 
@@ -143,10 +143,10 @@ export default async function ProductsPage({ searchParams }: Props) {
           <div className="flex flex-wrap gap-2">
             <Link
               href="/products"
-              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-[4px] px-3.5 py-1.5 text-xs font-medium transition-colors border ${
                 !category
-                  ? "bg-white text-black"
-                  : "bg-[#0D1015] text-neutral-300 border border-white/[0.1] hover:border-[#0D99FF] hover:text-white"
+                  ? "bg-[#2B59C3] border-[#2B59C3] text-white"
+                  : "bg-[#1A162D] text-neutral-300 border-white/[0.14] hover:border-[#2B59C3] hover:text-white"
               }`}
             >
               All
@@ -155,10 +155,10 @@ export default async function ProductsPage({ searchParams }: Props) {
               <Link
                 key={c.id}
                 href={`/products?category=${c.slug}`}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`rounded-[4px] px-3.5 py-1.5 text-xs font-medium transition-colors border ${
                   category === c.slug
-                    ? "bg-[#0D99FF] text-white"
-                    : "bg-[#0D1015] text-neutral-300 border border-white/[0.1] hover:border-[#0D99FF] hover:text-white"
+                    ? "bg-[#2B59C3] border-[#2B59C3] text-white"
+                    : "bg-[#1A162D] text-neutral-300 border-white/[0.14] hover:border-[#2B59C3] hover:text-white"
                 }`}
               >
                 {c.name}
@@ -167,11 +167,11 @@ export default async function ProductsPage({ searchParams }: Props) {
           </div>
         </div>
 
-        {/* Clean Dark Search Bar — zero shadows */}
+        {/* Clean Materialize Dark Search Bar — zero shadows */}
         <form
           method="GET"
           action="/products"
-          className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-2xl bg-[#0D1015] p-3 border border-white/[0.09]"
+          className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 rounded-[6px] bg-[#1A162D] p-3 border border-white/[0.12]"
         >
           <div className="lg:col-span-2 relative">
             <Search
@@ -183,7 +183,7 @@ export default async function ProductsPage({ searchParams }: Props) {
               name="q"
               defaultValue={q}
               placeholder="Search black pepper, cardamom, W320, HS code..."
-              className="h-9 w-full rounded-xl border border-white/[0.12] bg-[#090B10] pl-10 pr-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#0D99FF] focus:outline-none"
+              className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#151129] pl-10 pr-3 text-sm text-white placeholder:text-neutral-500 focus:border-[#2B59C3] focus:outline-none"
             />
           </div>
           <CategoryDropdown
@@ -195,23 +195,23 @@ export default async function ProductsPage({ searchParams }: Props) {
             name="hs"
             defaultValue={hs}
             placeholder="HS Code (e.g. 090411)"
-            className="h-9 rounded-xl border border-white/[0.12] bg-[#090B10] px-3 text-sm font-num text-white placeholder:text-neutral-500 focus:border-[#0D99FF] focus:outline-none"
+            className="h-9 rounded-[4px] border border-white/[0.14] bg-[#151129] px-3 text-sm font-num text-white placeholder:text-neutral-500 focus:border-[#2B59C3] focus:outline-none"
           />
           <div className="flex gap-2">
-            <Button type="submit" className="flex-1 rounded-xl">
+            <Button type="submit" className="flex-1">
               Filter
             </Button>
             {(q || category || origin || hs) && (
-              <Button asChild variant="outline" className="rounded-xl">
+              <Button asChild variant="outline">
                 <Link href="/products">Reset</Link>
               </Button>
             )}
           </div>
         </form>
 
-        {/* Clean Dark Card Grid: flush edge-to-edge imagery, arrow action button, zero shadows */}
+        {/* Clean Dark Card Grid: flush edge-to-edge imagery, square arrow action button, zero shadows */}
         {items.length === 0 ? (
-          <div className="mt-10 rounded-2xl bg-[#0D1015] p-10 text-center border border-white/[0.09]">
+          <div className="mt-10 rounded-[6px] bg-[#1A162D] p-10 text-center border border-white/[0.12]">
             <p className="text-base font-medium text-white">No matching products found</p>
             <p className="mt-1 text-sm text-neutral-400">
               Adjust your search filters or publish a Buyer RFQ to invite quotations directly.
@@ -237,11 +237,11 @@ export default async function ProductsPage({ searchParams }: Props) {
               return (
                 <div
                   key={p.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-[#0D1015] border border-white/[0.09] hover:border-[#0D99FF]/70 transition-colors duration-200"
+                  className="group flex flex-col justify-between overflow-hidden rounded-[6px] bg-[#1A162D] border border-white/[0.12] hover:border-[#2B59C3] transition-colors duration-200"
                 >
                   <Link
                     href={`/products/${p.slug}`}
-                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#131720]"
+                    className="relative block aspect-[4/3] w-full overflow-hidden bg-[#151129]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -253,7 +253,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     {p.isSample && (
-                      <span className="absolute top-2.5 left-2.5 rounded-full bg-black/80 px-2 py-0.5 text-[10px] font-medium text-amber-300 border border-amber-500/30">
+                      <span className="absolute top-2.5 left-2.5 rounded-[4px] bg-[#100C21]/90 px-2 py-0.5 text-[10px] font-medium text-amber-300 border border-amber-500/30">
                         Sample
                       </span>
                     )}
@@ -264,7 +264,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                       <h2 className="text-sm sm:text-[15px] font-medium leading-snug text-white line-clamp-2">
                         <Link
                           href={`/products/${p.slug}`}
-                          className="hover:text-[#0D99FF] transition-colors"
+                          className="hover:text-[#7BA4FF] transition-colors"
                         >
                           {p.name}
                         </Link>
@@ -285,7 +285,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                             ? `${formatCurrency(p.indicativePrice, p.currency)}`
                             : "On RFQ"}
                         </p>
-                        <p className="font-num text-[11px] text-neutral-500 truncate">
+                        <p className="font-num text-[11px] text-neutral-400 truncate">
                           {p.indicativePrice
                             ? `per ${p.unit}`
                             : p.hsCode
@@ -297,7 +297,7 @@ export default async function ProductsPage({ searchParams }: Props) {
                       <Link
                         href={`/products/${p.slug}`}
                         aria-label={`Inspect and enquire about ${p.name}`}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0D99FF] text-white hover:bg-[#007BE5] transition-colors active:scale-95"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#2B59C3] text-white hover:bg-[#3867D6] transition-colors active:scale-95"
                       >
                         <ArrowRight strokeWidth={2} className="h-4 w-4" />
                       </Link>

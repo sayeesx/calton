@@ -12,9 +12,9 @@ import {
   type GlobeTone,
 } from "@/components/ui/geo-globe";
 import { Reveal } from "@/components/ui/reveal";
+import { Parallax } from "@/components/ui/parallax";
 import type { LiveTradeRoute } from "@/app/api/trade/routes/route";
 
-/** Real Wezten agricultural export origin ports (India) & international import gateways. */
 const TRADE_PORTS: readonly GlobeLocation[] = [
   { id: "in-cok", label: "Kochi Port, IN", lat: 9.93, lon: 76.26 },
   { id: "in-nsa", label: "Nhava Sheva, IN", lat: 18.95, lon: 72.95 },
@@ -83,7 +83,6 @@ export function BlueGlobeSection() {
   const metaMapRef = React.useRef<Map<string, string>>(new Map());
   const seqRef = React.useRef(0);
 
-  // Sync real PostgreSQL RFQ & product corridor routes from /api/trade/routes
   React.useEffect(() => {
     let active = true;
 
@@ -124,7 +123,6 @@ export function BlueGlobeSection() {
     };
   }, []);
 
-  // Stream export/import shipment & RFQ arcs smoothly onto the Connection Globe
   React.useEffect(() => {
     const portLabels = new Map(TRADE_PORTS.map((p) => [p.id, p.label]));
 
@@ -148,7 +146,6 @@ export function BlueGlobeSection() {
       });
     };
 
-    // Initial volley on mount so corridors are active immediately
     const t0 = window.setTimeout(() => {
       emitOne();
       emitOne();
@@ -172,10 +169,10 @@ export function BlueGlobeSection() {
   }, []);
 
   return (
-    <section className="wezten-globe-dark relative bg-black text-white py-20 sm:py-28">
+    <section className="wezten-globe-dark relative bg-[#100C21] text-white py-20 sm:py-28 border-t border-white/[0.08]">
       <div className="container-page relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left/Center: Interactive Dotted Connection Globe tailored for Agricultural Export & Import */}
-        <div className="lg:col-span-7 flex flex-col items-center">
+        {/* Left/Center: Parallax Interactive Dotted Connection Globe */}
+        <Parallax speed={0.08} maxOffset={38} className="lg:col-span-7 flex flex-col items-center">
           <div className="w-full max-w-[660px]">
             <GeoGlobe
               ref={globeRef}
@@ -196,7 +193,7 @@ export function BlueGlobeSection() {
             />
           </div>
 
-          {/* Interactive Port Focus Pills with Real Official Country SVG Flags */}
+          {/* Square Port Focus Buttons with Real Official Country SVG Flags */}
           <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5">
             {QUICK_PORTS.map(({ id, label, Flag, country }) => {
               const active = selectedPort === id;
@@ -209,10 +206,10 @@ export function BlueGlobeSection() {
                     setSelectedPort(next);
                     if (next) globeRef.current?.flyTo(next);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition-colors border ${
+                  className={`inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-[11px] font-medium transition-colors border ${
                     active
-                      ? "bg-[#0D99FF] border-[#0D99FF] text-white"
-                      : "bg-[#0D1015] border-white/12 text-neutral-300 hover:border-[#0D99FF] hover:text-white"
+                      ? "bg-[#2B59C3] border-[#2B59C3] text-white"
+                      : "bg-[#1A162D] border-white/[0.16] text-[#D5D2E3] hover:border-white/60 hover:text-white"
                   }`}
                 >
                   <Flag title={country} className="h-3 w-4 rounded-[2px] object-cover shrink-0" />
@@ -221,9 +218,9 @@ export function BlueGlobeSection() {
               );
             })}
           </div>
-        </div>
+        </Parallax>
 
-        {/* Right Column: Monumental Typography & Corridor Legend */}
+        {/* Right Column */}
         <div className="lg:col-span-5 space-y-5">
           <Reveal>
             <h2 className="text-[40px] sm:text-[54px] lg:text-[62px] font-normal leading-[1.04] tracking-[-0.03em] text-white">
@@ -234,34 +231,33 @@ export function BlueGlobeSection() {
           </Reveal>
 
           <Reveal delayMs={90}>
-            <p className="text-base sm:text-lg text-neutral-400 leading-relaxed max-w-md">
+            <p className="text-base sm:text-lg text-[#A8A3C2] leading-relaxed max-w-md">
               Click any port to isolate its live export and import corridors. Server-rendered
               catalogues, atomic quotations, and database-enforced RLS—built for global trade.
             </p>
           </Reveal>
 
-          {/* Compact Corridor Tone Legend + Latest Live Shipment Arrival */}
           <Reveal delayMs={120}>
-            <div className="space-y-3 rounded-2xl bg-[#0D1015] border border-white/[0.08] p-4 max-w-md">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-neutral-300">
+            <div className="space-y-3 rounded-[6px] bg-[#1A162D] border border-white/[0.14] p-4 max-w-md">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[#D5D2E3]">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#0D99FF]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#2B59C3]" />
                   Export Catalogues
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#F59E0B]" />
                   Live Buyer RFQs
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#22C55E]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#10B981]" />
                   Verified Corridors
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
+                  <span className="h-2 w-2 rounded-[2px] bg-[#7BA4FF]" />
                   EU / Global Gateways
                 </span>
               </div>
-              <div className="border-t border-white/[0.08] pt-2.5 text-xs text-neutral-400 truncate">
+              <div className="border-t border-white/[0.1] pt-2.5 text-xs text-[#A8A3C2] truncate">
                 <span className="text-white font-medium">Latest route: </span>
                 {lastEvent}
               </div>
@@ -272,13 +268,13 @@ export function BlueGlobeSection() {
             <div className="pt-2 flex flex-wrap gap-2.5">
               <Link
                 href="/suppliers"
-                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-[#0D99FF] px-4 text-xs sm:text-[13px] font-semibold text-white hover:bg-[#007BE5] transition-colors"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] bg-[#2B59C3] border border-[#2B59C3] px-4 text-xs sm:text-[13px] font-medium text-white hover:bg-[#3867D6] transition-colors"
               >
                 Explore Verified Suppliers <ArrowRight strokeWidth={1.75} className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/guides"
-                className="inline-flex h-9 items-center justify-center rounded-full border border-white/20 px-4 text-xs sm:text-[13px] font-semibold text-white hover:bg-white/10 transition-colors"
+                className="inline-flex h-9 items-center justify-center rounded-[4px] border border-white/80 bg-[#1B2A38] px-4 text-xs sm:text-[13px] font-medium text-white hover:bg-white hover:text-[#100C21] transition-colors"
               >
                 Read Export Guides
               </Link>

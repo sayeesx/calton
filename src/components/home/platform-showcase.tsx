@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { Parallax } from "@/components/ui/parallax";
+import { getProductImage } from "@/lib/product-images";
 
 export interface ShowcaseProduct {
   id: string;
@@ -23,51 +24,61 @@ export interface ShowcaseProduct {
   isSample: boolean;
 }
 
-const IMAGE_BY_SLUG: Record<string, string> = {
-  "indian-black-pepper": "/images/product-black-pepper.jpg",
-  "kerala-green-cardamom": "/images/product-cardamom.jpg",
-  "desiccated-coconut": "/images/product-coconut.jpg",
-  "indian-cashew-kernels": "/images/product-cashew.jpg",
-};
-
-const FALLBACK_BY_CAT: Record<string, string> = {
-  spices: "/images/product-black-pepper.jpg",
-  "coconut-products": "/images/product-coconut.jpg",
-  cashew: "/images/product-cashew.jpg",
-};
+export interface ShowcaseCategory {
+  slug: string;
+  name: string;
+}
 
 export function PlatformShowcase({
   products,
+  categories,
   verifiedSupplierCount,
 }: {
   products: ShowcaseProduct[];
+  categories: ShowcaseCategory[];
   verifiedSupplierCount: number;
 }) {
   const [activeCategory, setActiveCategory] = useState<string>("all");
 
+  // Build dynamic tabs from real DB categories that actually have products
   const tabs = [
     { slug: "all", label: "All", count: products.length },
-    {
-      slug: "spices",
-      label: "Indian Spices",
-      count: products.filter((p) => p.categorySlug === "spices").length,
-    },
-    {
-      slug: "coconut-products",
-      label: "Coconut Products",
-      count: products.filter((p) => p.categorySlug === "coconut-products").length,
-    },
-    {
-      slug: "cashew",
-      label: "Cashew Kernels",
-      count: products.filter((p) => p.categorySlug === "cashew").length,
-    },
+    ...categories
+      .map((c) => ({
+        slug: c.slug,
+        label: c.name,
+        count: products.filter((p) => p.categorySlug === c.slug).length,
+      }))
+      .filter((t) => t.count > 0),
   ];
 
-  const visibleProducts =
-    activeCategory === "all"
-      ? products
-      : products.filter((p) => p.categorySlug === activeCategory);
+  // In "All", interleave across categories so every category (spices, coffee, wooden toys, cashew, coconut, grains) appears up front
+  const visibleProducts = (() => {
+    if (activeCategory !== "all") {
+      return products.filter((p) => p.categorySlug === activeCategory).slice(0, 8);
+    }
+    const buckets = new Map<string, ShowcaseProduct[]>();
+    for (const p of products) {
+      const list = buckets.get(p.categorySlug) ?? [];
+      list.push(p);
+      buckets.set(p.categorySlug, list);
+    }
+    const ordered: ShowcaseProduct[] = [];
+    const keys = [...buckets.keys()];
+    let added = true;
+    while (added && ordered.length < 8) {
+      added = false;
+      for (const k of keys) {
+        const nextItem = buckets.get(k)?.shift();
+        if (nextItem) {
+          ordered.push(nextItem);
+          added = true;
+          if (ordered.length >= 8) break;
+        }
+      }
+    }
+    return ordered;
+  })();
 
   return (
     <section className="bg-[#100C21] text-white pt-14 pb-20 sm:pb-28">
@@ -78,10 +89,10 @@ export function PlatformShowcase({
               The one trade platform behind it all
             </h2>
             <p className="mt-5 text-base sm:text-xl leading-relaxed text-[#A8A3C2]">
-              <span className="text-white font-medium">Source verified supply</span>,{" "}
-              <span className="text-[#7BA4FF] font-medium">publish structured RFQs</span>, and{" "}
-              <span className="text-white font-medium">inspect official trade intelligence</span> —
-              built for exporters, processors, and international buyers.
+              <span className="text-white font-medium">Source verified supply</span> across spices,
+              Arabica coffee, artisanal wooden toys, coconut, cashew, and grains—{" "}
+              <span className="text-[#7BA4FF] font-medium">publish structured RFQs</span> and{" "}
+              <span className="text-white font-medium">inspect official trade intelligence</span>.
             </p>
           </div>
         </Reveal>
@@ -127,12 +138,9 @@ export function PlatformShowcase({
         <Parallax speed={0.05} maxOffset={28} className="mt-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {visibleProducts.map((p, idx) => {
-              const imgSrc =
-                IMAGE_BY_SLUG[p.slug] ||
-                FALLBACK_BY_CAT[p.categorySlug] ||
-                "/images/product-black-pepper.jpg";
+              const imgSrc = getProductImage(p.slug, p.categorySlug);
               return (
-                <Reveal key={p.id} delayMs={idx * 60}>
+                <Reveal key={p.id} delayMs={idx * 45}>
                   <div className="group h-full flex flex-col overflow-hidden rounded-[6px] border border-white/[0.14] bg-[#1A162D] hover:border-[#5B82E6] transition-colors duration-200">
                     <Link
                       href={`/products/${p.slug}`}
@@ -166,16 +174,16 @@ export function PlatformShowcase({
                         <p className="text-[11px] font-medium uppercase tracking-wider text-[#7BA4FF]">
                           {p.categoryName}
                         </p>
-                        <h3 className="mt-1 text-base font-medium text-white group-hover:text-[#7BA4FF] transition-colors">
+                        <h3 className="mt-1 text-base font-medium text-white group-hover:text-[#7BA4FF] transition-colors line-clamp-2">
                           <Link href={`/products/${p.slug}`}>{p.name}</Link>
                         </h3>
-                        <p className="mt-1.5 text-xs text-[#A8A3C2]">
+                        <p className="mt-1.5 text-xs text-[#A8A3C2] truncate">
                           {p.originRegion ? `${p.originRegion}, ` : ""}
                           {p.originCountryCode} {p.grade ? `• ${p.grade}` : ""}
                         </p>
                       </div>
 
-                      <div className="mt-4 pt-3.5 border-t border-white/[0.1] flex items-center justify-between text-xs">
+                      <div className="mt-4 pt-3.5 border-t border-white/[0.1] flex items-center justify-between text-xs gap-2">
                         <Link
                           href={`/suppliers/${p.companySlug}`}
                           className="inline-flex items-center gap-1 text-[#D5D2E3] hover:text-white truncate max-w-[165px]"

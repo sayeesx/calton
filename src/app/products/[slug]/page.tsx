@@ -35,19 +35,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { EnquiryTrigger } from "@/components/marketplace/enquiry-trigger";
 import { ProductDetailGallery } from "@/components/marketplace/product-detail-gallery";
 import { ProductDetailTabs } from "@/components/marketplace/product-detail-tabs";
-
-const IMAGE_BY_SLUG: Record<string, string> = {
-  "indian-black-pepper": "/images/product-black-pepper.jpg",
-  "kerala-green-cardamom": "/images/product-cardamom.jpg",
-  "desiccated-coconut": "/images/product-coconut.jpg",
-  "indian-cashew-kernels": "/images/product-cashew.jpg",
-};
-
-const FALLBACK_BY_CAT: Record<string, string> = {
-  spices: "/images/product-black-pepper.jpg",
-  "coconut-products": "/images/product-coconut.jpg",
-  cashew: "/images/product-cashew.jpg",
-};
+import { getProductImage } from "@/lib/product-images";
 
 const FLAG_MAP: Record<string, React.ComponentType<{ className?: string; title?: string }>> = {
   IN,
@@ -94,50 +82,52 @@ async function loadProductBySlug(slug: string) {
       return { redirectTo: redir?.newSlug ?? null, data: null, user };
     }
 
-    const [certs, availabilityRows, images, related] = await Promise.all([
-      tx
-        .select()
-        .from(productCertifications)
-        .where(eq(productCertifications.productId, row.product.id)),
-      tx
-        .select()
-        .from(productAvailability)
-        .where(eq(productAvailability.productId, row.product.id))
-        .limit(1),
-      tx
-        .select()
-        .from(productImages)
-        .where(eq(productImages.productId, row.product.id)),
-      tx
-        .select({
-          id: products.id,
-          name: products.name,
-          slug: products.slug,
-          hsCode: products.hsCode,
-          moq: products.moq,
-          unit: products.unit,
-          indicativePrice: products.indicativePrice,
-          currency: products.currency,
-          isSample: products.isSample,
-          originCountryCode: products.originCountryCode,
-          categorySlug: productCategories.slug,
-          leadTimeDays: productAvailability.leadTimeDays,
-        })
-        .from(products)
-        .innerJoin(companies, eq(products.companyId, companies.id))
-        .innerJoin(productCategories, eq(products.categoryId, productCategories.id))
-        .leftJoin(productAvailability, eq(productAvailability.productId, products.id))
-        .where(
-          and(
-            eq(products.status, "published"),
-            eq(companies.verificationStatus, "verified"),
-            eq(companies.isPublic, true),
-            ne(products.id, row.product.id)
-          )
+    // Execute sequentially on the single RLS transaction client (avoids pg@9 concurrent client.query deprecation warning)
+    const certs = await tx
+      .select()
+      .from(productCertifications)
+      .where(eq(productCertifications.productId, row.product.id));
+
+    const availabilityRows = await tx
+      .select()
+      .from(productAvailability)
+      .where(eq(productAvailability.productId, row.product.id))
+      .limit(1);
+
+    const images = await tx
+      .select()
+      .from(productImages)
+      .where(eq(productImages.productId, row.product.id));
+
+    const related = await tx
+      .select({
+        id: products.id,
+        name: products.name,
+        slug: products.slug,
+        hsCode: products.hsCode,
+        moq: products.moq,
+        unit: products.unit,
+        indicativePrice: products.indicativePrice,
+        currency: products.currency,
+        isSample: products.isSample,
+        originCountryCode: products.originCountryCode,
+        categorySlug: productCategories.slug,
+        leadTimeDays: productAvailability.leadTimeDays,
+      })
+      .from(products)
+      .innerJoin(companies, eq(products.companyId, companies.id))
+      .innerJoin(productCategories, eq(products.categoryId, productCategories.id))
+      .leftJoin(productAvailability, eq(productAvailability.productId, products.id))
+      .where(
+        and(
+          eq(products.status, "published"),
+          eq(companies.verificationStatus, "verified"),
+          eq(companies.isPublic, true),
+          ne(products.id, row.product.id)
         )
-        .orderBy(desc(products.updatedAt))
-        .limit(4),
-    ]);
+      )
+      .orderBy(desc(products.updatedAt))
+      .limit(4);
 
     return {
       redirectTo: null,
@@ -223,10 +213,7 @@ export default async function ProductDetailPage({
       : {}),
   };
 
-  const fallbackImg =
-    IMAGE_BY_SLUG[product.slug] ||
-    FALLBACK_BY_CAT[category.slug] ||
-    "/images/product-black-pepper.jpg";
+  const fallbackImg = getProductImage(product.slug, category.slug);
 
   const galleryImages =
     images.length > 0
@@ -393,6 +380,8 @@ export default async function ProductDetailPage({
               priceDisplay={priceDisplay}
               unit={product.unit}
               moq={String(product.moq)}
+              indicativePriceNumber={product.indicativePrice ? Number(product.indicativePrice) : null}
+              currency={product.currency}
               packagingInfo={product.packagingInfo}
               shelfLife={product.shelfLife}
               productionCapacity={product.productionCapacity}
@@ -605,10 +594,7 @@ export default async function ProductDetailPage({
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5">
               {related.map((item) => {
-                const imgSrc =
-                  IMAGE_BY_SLUG[item.slug] ||
-                  FALLBACK_BY_CAT[item.categorySlug] ||
-                  "/images/product-black-pepper.jpg";
+                const imgSrc = getProductImage(item.slug, item.categorySlug);
                 const dispatchText = item.leadTimeDays
                   ? `${item.leadTimeDays} days`
                   : "Ready to ship";

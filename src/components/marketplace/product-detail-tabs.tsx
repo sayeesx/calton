@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Package, Award, FileCheck2, ArrowUpRight, Layers } from "lucide-react";
+import { Package, Award, FileCheck2, ArrowUpRight, Layers, Calculator } from "lucide-react";
 
 const INCOTERM_OPTIONS = [
   { id: "FOB India", sub: "Origin port" },
@@ -19,6 +19,8 @@ export interface ProductDetailTabsProps {
   grade: string | null;
   originDisplay: string;
   priceDisplay: string;
+  indicativePriceNumber?: number | null;
+  currency?: string;
   unit: string;
   moq: string;
   packagingInfo: string | null;
@@ -38,6 +40,17 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
   const [tab, setTab] = useState<"wholesale" | "specs">("wholesale");
   const [selectedIncoterm, setSelectedIncoterm] =
     useState<(typeof INCOTERM_OPTIONS)[number]["id"]>("FOB India");
+  const baseMoq = Math.max(1, Number(props.moq) || 1);
+  const [calcQty, setCalcQty] = useState<string>(String(baseMoq));
+  const [targetRate, setTargetRate] = useState<string>(
+    props.indicativePriceNumber ? String(props.indicativePriceNumber) : ""
+  );
+
+  const qtyNum = Math.max(baseMoq, Number(calcQty) || baseMoq);
+  const rateNum = Number(targetRate) || 0;
+  const estTotal = rateNum > 0 ? qtyNum * rateNum : null;
+  const estFcl =
+    props.unit.toUpperCase() === "MT" ? (qtyNum / 20).toFixed(2) : null;
 
   const keyAttributes = [
     { label: "Place of Origin", value: props.originDisplay },
@@ -185,6 +198,73 @@ export function ProductDetailTabs(props: ProductDetailTabsProps) {
                   </button>
                 );
               })}
+            </div>
+          </div>
+
+          {/* Interactive Bulk Order & Container Load Estimator */}
+          <div className="rounded-[6px] border border-white/[0.12] bg-[#151129] p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-white">
+                <Calculator strokeWidth={1.75} className="h-3.5 w-3.5 text-[#7BA4FF]" />
+                RFQ Order &amp; Load Estimator
+              </span>
+              {estFcl && (
+                <span className="font-num text-[11px] text-[#5EEAD4]">
+                  ≈ {estFcl} × 20ft FCL
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label
+                  htmlFor="calc-qty"
+                  className="block text-[11px] text-[#A8A3C2] mb-1"
+                >
+                  Order Quantity ({props.unit}, min {baseMoq})
+                </label>
+                <input
+                  id="calc-qty"
+                  type="number"
+                  min={baseMoq}
+                  value={calcQty}
+                  onChange={(e) => setCalcQty(e.target.value)}
+                  className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#100C21] px-3 font-num text-sm text-white focus:border-[#2B59C3] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="calc-rate"
+                  className="block text-[11px] text-[#A8A3C2] mb-1"
+                >
+                  Target Budget ({props.currency || "USD"} / {props.unit})
+                </label>
+                <input
+                  id="calc-rate"
+                  type="number"
+                  min={0}
+                  step="any"
+                  placeholder="Enter target unit rate"
+                  value={targetRate}
+                  onChange={(e) => setTargetRate(e.target.value)}
+                  className="h-9 w-full rounded-[4px] border border-white/[0.14] bg-[#100C21] px-3 font-num text-sm text-white placeholder:text-[#767091] focus:border-[#2B59C3] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.08] text-xs">
+              <span className="text-[#A8A3C2]">
+                {selectedIncoterm} estimate ({qtyNum} {props.unit}):
+              </span>
+              <span className="font-num font-semibold text-white">
+                {estTotal !== null
+                  ? new Intl.NumberFormat("en-US", {
+                      style: "currency",
+                      currency: props.currency || "USD",
+                      maximumFractionDigits: 0,
+                    }).format(estTotal)
+                  : "Enter target rate or request live RFQ"}
+              </span>
             </div>
           </div>
 

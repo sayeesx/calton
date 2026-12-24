@@ -32,6 +32,8 @@ test.describe("SEO, Public Pages & Access Control", () => {
 
     await expect(page.locator("text=Grow around the world")).toBeVisible();
     await expect(page.locator("text=Rock steady.")).toBeVisible();
+    await expect(page.locator('[data-slot="geo-globe"]')).toBeVisible();
+    await page.getByRole("button", { name: "Kochi (IN)" }).click();
 
     // Verify zero horizontal overflow on desktop
     const desktopOverflow = await page.evaluate(

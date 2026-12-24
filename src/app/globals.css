@@ -7,11 +7,40 @@
     --background: #ffffff;
     --foreground: #111318;
     --muted: #f8fafc;
+    --muted-foreground: #64748b;
+    --card: #ffffff;
     --border: #e2e8f0;
+    --destructive: #ef4444;
     --primary: #0d99ff;
     --primary-hover: #007be5;
     --dark-canvas: #000000;
     --dark-surface: #0d1117;
+    /* Connection Globe tokens tuned to Wezten Figma Blue */
+    --lumesec: #0d99ff;
+    --lumesec-foreground: #fafafa;
+    --lumesec-soft: #60a5fa;
+    --lumesec-shine: #0062b8;
+    --lumesec-glint: #bae6fd;
+    --lumesec-success: #16a34a;
+    --lumesec-warning: #f59e0b;
+    --lumesec-info: #0284c7;
+  }
+
+  .dark,
+  .wezten-globe-dark {
+    --foreground: #f8fafc;
+    --muted-foreground: #94a3b8;
+    --card: #060910;
+    --border: rgba(255, 255, 255, 0.14);
+    --destructive: #ef4444;
+    --lumesec: #0d99ff;
+    --lumesec-foreground: #fafafa;
+    --lumesec-soft: #60a5fa;
+    --lumesec-shine: #ffffff;
+    --lumesec-glint: #ffffff;
+    --lumesec-success: #22c55e;
+    --lumesec-warning: #f59e0b;
+    --lumesec-info: #38bdf8;
   }
 
   html {
